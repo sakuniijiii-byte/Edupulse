@@ -4975,27 +4975,956 @@ const TOTAL_CHAPTERS = Object.values(data).reduce((n, l) => n + l.length, 0);
 
 // Structured Vault Resources Array
 const RESOURCE_VAULT_ITEMS = [
-  { id: "sp999", title: "Allen NEET Portal", category: "JEE & NEET", subtag: "Batches", badge: "StudyPanda", url: "http://Amity18.carrd.co" },
-  { id: "sp99", title: "Allen JEE Hub", category: "JEE", subtag: "Batches", badge: "JEE", url: "https://dusra-aur.github.io/alien-jaddu//" },
-  { id: "sp0", title: "Unacademy Portal", category: "JEE & NEET", subtag: "Batches", badge: "Unacademy", url: "http://studyuk.online" },
-  { id: "sp1", title: "StudyPanda Live", category: "JEE & NEET", subtag: "Batches", badge: "StudyPanda", url: "https://studypanda.live/" },
-  { id: "jn1", title: "Allen Test Series", category: "JEE & NEET", subtag: "Tests", badge: "Allen Tests", url: "http://test.neetxnoah1.workers.dev" },
-  { id: "jn2", title: "Pikachu PW Books", category: "JEE & NEET", subtag: "Books", badge: "PW Books", url: "https://pikachu-books.vercel.app/" },
-  { id: "jn3", title: "PW Thor Engine", category: "JEE & NEET", subtag: "Batches", badge: "PW Batches", url: "https://pwthor.live" },
-  { id: "jn5", title: "Pikachu CBT Tests", category: "JEE & NEET", subtag: "Tests", badge: "CBT Portal", url: "https://pikachuxcbt.vercel.app/" },
-  { id: "jn6", title: "PDF to CBT Converter", category: "JEE & NEET", subtag: "Tests", badge: "CBT Converter", url: "http://newtcbt.vercel.app" },
-  { id: "jn7", title: "Pikachu JEE CBT (PYQs)", category: "JEE & NEET", subtag: "PYQs", badge: "JEE PYQs", url: "https://pikachu-jee-cbt.vercel.app/" },
-  { id: "jn8", title: "Marks App (MathonGo)", category: "JEE & NEET", subtag: "PYQs", badge: "PYQ App", url: "https://web.getmarks.app/" },
-  { id: "jn10", title: "Delta Study Portal", category: "JEE & NEET", subtag: "Batches", badge: "Reddit Pick", url: "https://deltastudy.site" },
-  { id: "jn11", title: "Ved Study Hub", category: "JEE & NEET", subtag: "Batches", badge: "Free Batches", url: "https://vedstudy.site" },
-  { id: "jn13", title: "PW4Free Portal", category: "JEE & NEET", subtag: "Batches", badge: "Keyless Player", url: "https://pw4free.com" },
-  { id: "pwe1", title: "PW Eduvibe CC Portal", category: "JEE & NEET", subtag: "Batches", badge: "Eduvibe", url: "https://pw.eduvibe.cc.cd/" },
-  { id: "ev1", title: "Eduvibe Hub", category: "JEE & NEET", subtag: "Batches", badge: "Eduvibe", url: "https://eduvibe.cc.cd/" },
-  { id: "rd1", title: "Anna's Archive Library", category: "Free Books", subtag: "Books", badge: "Shadow Library", url: "https://annas-archive.org/" },
-  { id: "rd2", title: "FMHY Educational Megathread", category: "Productivity", subtag: "Books", badge: "Megathread", url: "https://fmhy.net/edupiracy" },
-  { id: "26", title: "Perplexity AI Copilot", category: "AI & Study", subtag: "AI", badge: "Free Tier", url: "https://www.perplexity.ai" },
-  { id: "cd3", title: "GitHub Developer Ecosystem", category: "Coding & Tech", subtag: "Books", badge: "Version Control", url: "https://github.com/" },
-  { id: "fun1", title: "Wotaku Wiki Hub", category: "Fun & Media", subtag: "Fun", badge: "Wotaku", url: "https://wotaku.wiki/" }
+  {
+    "id": "su-sarvam-1",
+    "title": "CodeXStudys Sarvam",
+    "platform": "Sarvam",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Kota 2026",
+    "desc": "Sarvam Institute Kota batch lectures & chapter playlists",
+    "url": "https://codexstudys.cc.cd/sarvam/"
+  },
+  {
+    "id": "su-sarvam-2",
+    "title": "Sarvamcc2026 Portal",
+    "platform": "Sarvam",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Free \u00b7 No Login",
+    "desc": "Web player for Sarvam Kota 2026 crash course & regular batches",
+    "url": "https://sarvamcc2026.netlify.app/"
+  },
+  {
+    "id": "su-sarvam-3",
+    "title": "Sarvam Kota 2026",
+    "platform": "Sarvam",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Live Player",
+    "desc": "Direct batch streaming portal for Class 11, 12 and Dropper",
+    "url": "https://sarvamkota26.netlify.app/"
+  },
+  {
+    "id": "su-sarvam-4",
+    "title": "Sarvam Institute Telegram",
+    "platform": "Sarvam",
+    "category": "NEET & JEE",
+    "subtag": "Community",
+    "badge": "Telegram",
+    "desc": "Official community channel for Sarvam Kota lecture notes, DPPs and PDFs",
+    "url": "https://t.me/Sarvaminstitutekota"
+  },
+  {
+    "id": "su-hub-main",
+    "title": "Study Universe Free Course Hub",
+    "platform": "Study Universe",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Hub Portal",
+    "desc": "Study Universe central repository of free courses, books and batches",
+    "url": "https://studyuniverse.vercel.app/free-course#sarvam"
+  },
+  {
+    "id": "su-hub-tg",
+    "title": "Study Universe Telegram Community",
+    "platform": "Study Universe",
+    "category": "NEET & JEE",
+    "subtag": "Community",
+    "badge": "Telegram",
+    "desc": "Daily updates, free doubt resolution, notes, PDFs and live links",
+    "url": "https://t.me/studyunivarse"
+  },
+  {
+    "id": "su-hub-yt",
+    "title": "Study Universe Lectures (YouTube)",
+    "platform": "Study Universe",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "YouTube Live",
+    "desc": "Free video lectures, chapter marathons and concept explanations",
+    "url": "https://youtube.com/@tejalwarrior?si=zylX-EjorxYRwdmu"
+  },
+  {
+    "id": "sp999",
+    "title": "Allen NEET Portal",
+    "platform": "Allen",
+    "category": "NEET",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "Allen Career Institute NEET batch mirrors and study portals",
+    "url": "http://Amity18.carrd.co"
+  },
+  {
+    "id": "sp99",
+    "title": "Allen JEE Hub",
+    "platform": "Allen",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "JEE Kota",
+    "desc": "Allen JEE Main and Advanced lectures, notes and sheets",
+    "url": "https://dusra-aur.github.io/alien-jaddu//"
+  },
+  {
+    "id": "jn1",
+    "title": "Allen Test Series Portal",
+    "platform": "Allen",
+    "category": "NEET & JEE",
+    "subtag": "Tests",
+    "badge": "Test Series",
+    "desc": "Allen Major and Minor test papers with answer keys",
+    "url": "http://test.neetxnoah1.workers.dev"
+  },
+  {
+    "id": "su-allen-1",
+    "title": "Allen Kota Test CBT",
+    "platform": "Allen",
+    "category": "NEET & JEE",
+    "subtag": "Tests",
+    "badge": "CBT Mocks",
+    "desc": "Online CBT test portal for Allen Kota test series",
+    "url": "https://allenkotatest.netlify.app/"
+  },
+  {
+    "id": "su-allen-2",
+    "title": "CodeXStudys Allen",
+    "platform": "Allen",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Kota Batches",
+    "desc": "Stream Allen Kota classroom lectures and revision modules",
+    "url": "https://codexstudys.cc.cd/allen/"
+  },
+  {
+    "id": "su-allen-3",
+    "title": "NextHope Allen Hub",
+    "platform": "Allen",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Free Mirror",
+    "desc": "Fast mirror for Allen Kota study material and batch player",
+    "url": "https://nexthope.cc.cd/Allen/"
+  },
+  {
+    "id": "su-allen-4",
+    "title": "StreamFiles Allen Drive",
+    "platform": "Allen",
+    "category": "NEET & JEE",
+    "subtag": "Books",
+    "badge": "PDFs & Sheets",
+    "desc": "Allen Kota modules, race sheets, exercise solutions and PDFs",
+    "url": "https://others.streamfiles.eu.org/allen/"
+  },
+  {
+    "id": "su-allen-5",
+    "title": "PW Nexus Allen Portal",
+    "platform": "Allen",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Nexus Mirror",
+    "desc": "PW Nexus gateway to Allen Kota recorded lectures and batches",
+    "url": "https://pwnexus.eu.cc/allen"
+  },
+  {
+    "id": "jn3",
+    "title": "PW Thor Engine",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "PW Batches",
+    "desc": "Dedicated PW high-speed player engine for Yakeen, Lakshya & Arjuna",
+    "url": "https://pwthor.live"
+  },
+  {
+    "id": "pwe1",
+    "title": "PW Eduvibe CC Portal",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "EduVibe CC",
+    "desc": "Direct EduVibe cloud portal for all Physics Wallah batches",
+    "url": "https://pw.eduvibe.cc.cd/"
+  },
+  {
+    "id": "ev1",
+    "title": "Eduvibe Hub",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Multi-Batch",
+    "desc": "Full EduVibe batch explorer with timetable, DPPs and videos",
+    "url": "https://eduvibe.cc.cd/"
+  },
+  {
+    "id": "jn2",
+    "title": "Pikachu PW Books",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Books",
+    "badge": "PW Books",
+    "desc": "Complete collection of Physics Wallah module books and solutions",
+    "url": "https://pikachu-books.vercel.app/"
+  },
+  {
+    "id": "jn13",
+    "title": "PW4Free Portal",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Keyless Player",
+    "desc": "Keyless, ad-free web player for Physics Wallah lectures",
+    "url": "https://pw4free.com"
+  },
+  {
+    "id": "su-pw-1",
+    "title": "PW ExamCrushers",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Fast Mirror",
+    "desc": "ExamCrushers web portal for all PW batches with daily DPP tracker",
+    "url": "http://pw.examcrushers.in/"
+  },
+  {
+    "id": "su-pw-2",
+    "title": "PWSphere Player",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Vercel App",
+    "desc": "Lightweight PWSphere web player for live and recorded sessions",
+    "url": "http://pwsphere.vercel.app/"
+  },
+  {
+    "id": "su-pw-3",
+    "title": "CodeXStudys PW",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "CodeX Hub",
+    "desc": "CodeXStudys PW batch viewer with topic-wise video listings",
+    "url": "https://codexstudys.cc.cd/pw/"
+  },
+  {
+    "id": "su-pw-4",
+    "title": "CodeXStudys PW Books",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Books",
+    "badge": "PW Modules",
+    "desc": "PDF library of all PW books, study material and practice sheets",
+    "url": "https://codexstudys.cc.cd/pw/books/"
+  },
+  {
+    "id": "su-pw-5",
+    "title": "EduZex PW Batches",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Pages Dev",
+    "desc": "EduZex cloud mirror with chapter tests and batch schedules",
+    "url": "https://eduzex-pw.pages.dev/batches"
+  },
+  {
+    "id": "su-pw-6",
+    "title": "Invalid Study PW",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "No Login",
+    "desc": "Stream PW lectures with no credentials required",
+    "url": "https://invalidstudy.vercel.app/PW"
+  },
+  {
+    "id": "su-pw-7",
+    "title": "NextHope PW Hub",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Cloud Hub",
+    "desc": "NextHope CDN mirror for PW video lessons and slides",
+    "url": "https://nexthope.cc.cd/PW/"
+  },
+  {
+    "id": "su-pw-8",
+    "title": "Nexus Learnings PW",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "AI Studio",
+    "desc": "Nexus Learnings PW batch interface with speed controls and notes",
+    "url": "https://nexuslearnings.ai.studio/pw"
+  },
+  {
+    "id": "su-pw-9",
+    "title": "StudyPanda PW Live",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "StudyPanda high-speed PW streaming player",
+    "url": "https://physicswalla.studypanda.live/auth"
+  },
+  {
+    "id": "su-pw-10",
+    "title": "Thunder Study PW",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Thunder Player",
+    "desc": "Thunder Study PW portal with minimal buffering and chapter bookmarks",
+    "url": "https://physicswallah.thunderstudy.site/auth"
+  },
+  {
+    "id": "su-pw-11",
+    "title": "PrepPro PW Network",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "PrepPro",
+    "desc": "PrepPro batch directory for PW 11th, 12th, and Repeater batches",
+    "url": "https://preppronetworkpw.xyz/study/batches"
+  },
+  {
+    "id": "su-pw-12",
+    "title": "Delta Verse PW",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Delta Verse",
+    "desc": "Delta Verse comprehensive PW portal with multi-stream support",
+    "url": "https://pw.delta-verse.xyz/study/batches"
+  },
+  {
+    "id": "su-pw-13",
+    "title": "StudyBear PW Portal",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyBear",
+    "desc": "StudyBear PW batch interface with clean dark mode",
+    "url": "https://pw.studybear.study/study/batches"
+  },
+  {
+    "id": "su-pw-14",
+    "title": "PW Marco Batches",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Marco Mirror",
+    "desc": "PW Marco player with direct video download links and lecture notes",
+    "url": "https://pwmarco.xyz/study/batches"
+  },
+  {
+    "id": "su-pw-15",
+    "title": "PWX Infinite Practice",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Tests",
+    "badge": "CBT Drill",
+    "desc": "PW Infinite practice portal with question generator & timed CBT",
+    "url": "https://pwx.pages.dev/batch/infinite-practice"
+  },
+  {
+    "id": "su-pw-16",
+    "title": "PWX Books Library",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Books",
+    "badge": "Pages Dev",
+    "desc": "Full library of PW books and solution keys hosted on Cloudflare Pages",
+    "url": "https://pwxbooks.pages.dev/"
+  },
+  {
+    "id": "su-pw-17",
+    "title": "LearnX PW Batches",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "LearnX",
+    "desc": "LearnX PW batch dashboard with lecture progress tracking",
+    "url": "https://www.learnxpw.site/study/batches"
+  },
+  {
+    "id": "su-pw-18",
+    "title": "ScholarVerse PW",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "ScholarVerse",
+    "desc": "ScholarVerse collection of PW Yakeen, Arjuna, and Prayas batches",
+    "url": "https://thescholarverse.in/study/pw/batches"
+  },
+  {
+    "id": "su-nt-1",
+    "title": "NextToppers ExamCrushers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "ExamCrushers",
+    "desc": "Next Toppers official batches player mirror for JEE, NEET & Class 11-12",
+    "url": "http://nexttoppers.examcrushers.in/"
+  },
+  {
+    "id": "su-nt-2",
+    "title": "NT MTaiirus Hub",
+    "platform": "Next Toppers",
+    "category": "Boards (11-12)",
+    "subtag": "Batches",
+    "badge": "Live Stream",
+    "desc": "NT high-performance streaming server with daily lecture updates",
+    "url": "http://nt.mtaiirus.site/"
+  },
+  {
+    "id": "su-nt-3",
+    "title": "NT Rex App",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Lovable App",
+    "desc": "Clean modern player for Next Toppers video lectures and DPPs",
+    "url": "https://nt-rex.lovable.app/"
+  },
+  {
+    "id": "su-nt-4",
+    "title": "CodeXStudys Next Toppers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "CodeX Hub",
+    "desc": "CodeXStudys mirror for Next Toppers live classroom courses",
+    "url": "https://nt.codexstudys.cc.cd/"
+  },
+  {
+    "id": "su-nt-5",
+    "title": "DeltaStudy Next Toppers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "DeltaStudy",
+    "desc": "DeltaStudy player for Next Toppers full-length lectures",
+    "url": "https://deltastudy.fun/nexttoppers"
+  },
+  {
+    "id": "su-nt-6",
+    "title": "NextMate Next Toppers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "NextMate",
+    "desc": "NextMate web app with Next Toppers video library & notes",
+    "url": "https://nexttoppers.nextmate.site/"
+  },
+  {
+    "id": "su-nt-7",
+    "title": "EduVibe Next Toppers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "EduVibe",
+    "desc": "EduVibe platform integration for Next Toppers courses",
+    "url": "https://nt.eduvibe.cc.cd/"
+  },
+  {
+    "id": "su-nt-8",
+    "title": "StreamFiles Next Toppers",
+    "platform": "Next Toppers",
+    "category": "Boards (11-12)",
+    "subtag": "Books",
+    "badge": "PDF Drive",
+    "desc": "Next Toppers study materials, notes and question sheets",
+    "url": "https://nt.streamfiles.eu.org/"
+  },
+  {
+    "id": "su-nt-9",
+    "title": "Thunder Study NT",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Thunder Player",
+    "desc": "Thunder Study lightning-fast portal for Next Toppers lectures",
+    "url": "https://nt.thunderstudy.site/"
+  },
+  {
+    "id": "su-nt-10",
+    "title": "ScholarVerse Next Toppers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "ScholarVerse",
+    "desc": "ScholarVerse indexed directory of Next Toppers batches",
+    "url": "https://thescholarverse.in/study/nexttoppers"
+  },
+  {
+    "id": "su-nt-11",
+    "title": "StudyPanda Next Toppers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "StudyPanda mirror for all Next Toppers classroom recordings",
+    "url": "https://www.studypanda.live/nexttoppers"
+  },
+  {
+    "id": "su-mj-1",
+    "title": "CodeXStudys Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "CodeX Hub",
+    "desc": "Mission Jeet complete batches, DPPs and test discussions",
+    "url": "https://codexstudys.cc.cd/mj/"
+  },
+  {
+    "id": "su-mj-2",
+    "title": "DeltaStudy Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "DeltaStudy",
+    "desc": "DeltaStudy web player for Mission Jeet NEET & JEE batches",
+    "url": "https://deltastudy.fun/missionjeet"
+  },
+  {
+    "id": "su-mj-3",
+    "title": "EduZex Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "EduZex",
+    "desc": "EduZex high-speed streaming server for Mission Jeet",
+    "url": "https://eduzex.is-great.org/mj/"
+  },
+  {
+    "id": "su-mj-4",
+    "title": "Mission Jeet AI Studio",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "AI Studio",
+    "desc": "Mission Jeet batches on AI Studio with chapter indexing",
+    "url": "https://missionjeet.ai.studio/study/batches"
+  },
+  {
+    "id": "su-mj-5",
+    "title": "StudyBison Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyBison",
+    "desc": "StudyBison mirror for Mission Jeet video lectures",
+    "url": "https://mj-studybison.space-z.ai/#/"
+  },
+  {
+    "id": "su-mj-6",
+    "title": "EduVibe Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "EduVibe",
+    "desc": "EduVibe platform portal for Mission Jeet batch enrollment",
+    "url": "https://mj.eduvibe.cc.cd/"
+  },
+  {
+    "id": "su-mj-7",
+    "title": "StreamFiles Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Books",
+    "badge": "PDFs & DPPs",
+    "desc": "Mission Jeet assignment PDFs, class notes and test papers",
+    "url": "https://mj.streamfiles.eu.org/"
+  },
+  {
+    "id": "su-mj-8",
+    "title": "StudyPanda Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "StudyPanda full streaming portal for Mission Jeet",
+    "url": "https://www.studypanda.live/missionjeet"
+  },
+  {
+    "id": "sp0",
+    "title": "Unacademy Portal",
+    "platform": "Unacademy",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyUK",
+    "desc": "Unacademy Plus and Iconic batch recordings and notes portal",
+    "url": "http://studyuk.online"
+  },
+  {
+    "id": "su-un-1",
+    "title": "CodeXStudys Unacademy",
+    "platform": "Unacademy",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "CodeX Hub",
+    "desc": "CodeXStudys gateway for Unacademy online batches and educators",
+    "url": "https://codexstudys.cc.cd/un/"
+  },
+  {
+    "id": "su-un-2",
+    "title": "CodeXStudys UN Offline",
+    "platform": "Unacademy",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Kota Offline",
+    "desc": "Unacademy Kota centre offline classroom recordings and sheets",
+    "url": "https://codexstudys.cc.cd/unoffline/"
+  },
+  {
+    "id": "su-un-3",
+    "title": "NextHope Unacademy",
+    "platform": "Unacademy",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "NextHope",
+    "desc": "NextHope mirror for Unacademy Plus top educator lectures",
+    "url": "https://nexthope.cc.cd/unacademy/"
+  },
+  {
+    "id": "su-un-4",
+    "title": "PW Nexus Unacademy Offline",
+    "platform": "Unacademy",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Offline Centre",
+    "desc": "PW Nexus hub for Unacademy offline Kota centre lectures",
+    "url": "https://pwnexus.eu.cc/unacademy-offline"
+  },
+  {
+    "id": "su-un-5",
+    "title": "Unacademy Test CBT",
+    "platform": "Unacademy",
+    "category": "NEET & JEE",
+    "subtag": "Tests",
+    "badge": "CBT Mocks",
+    "desc": "Unacademy simulated CBT mock tests for NEET & JEE",
+    "url": "https://unacademytest.netlify.app/"
+  },
+  {
+    "id": "su-un-6",
+    "title": "Unacademy NEET Offline",
+    "platform": "Unacademy",
+    "category": "NEET",
+    "subtag": "Batches",
+    "badge": "NEET Offline",
+    "desc": "Dedicated portal for Unacademy NEET offline classroom batches",
+    "url": "https://unacademy-neet-offline.vercel.app/"
+  },
+  {
+    "id": "su-un-7",
+    "title": "Unacademy JEE Offline",
+    "platform": "Unacademy",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "JEE Offline",
+    "desc": "Dedicated portal for Unacademy JEE offline classroom batches",
+    "url": "https://unacademy-jee-offline.vercel.app/"
+  },
+  {
+    "id": "su-vb-1",
+    "title": "MTaiirus Vibrant Kota",
+    "platform": "Vibrant",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "Kota Directors",
+    "desc": "Vibrant Academy Kota legendary directors lectures for JEE Advanced",
+    "url": "http://mtaiirus.pages.dev/vb"
+  },
+  {
+    "id": "su-vb-2",
+    "title": "CodeXStudys Vibrant",
+    "platform": "Vibrant",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "CodeX Hub",
+    "desc": "CodeXStudys mirror for Vibrant Academy Kota classroom sheets & videos",
+    "url": "https://codexstudys.cc.cd/vb/"
+  },
+  {
+    "id": "su-vb-3",
+    "title": "DeltaStudy Vibrant",
+    "platform": "Vibrant",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "DeltaStudy",
+    "desc": "DeltaStudy web player for Vibrant Academy video lectures",
+    "url": "https://deltastudy.fun/vibrant"
+  },
+  {
+    "id": "su-vb-4",
+    "title": "StudyPanda Vibrant Live",
+    "platform": "Vibrant",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "StudyPanda mirror for Vibrant Academy Kota batches",
+    "url": "https://studypanda.live/vibrant"
+  },
+  {
+    "id": "su-vb-5",
+    "title": "NextMate Vibrant",
+    "platform": "Vibrant",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "NextMate",
+    "desc": "NextMate streaming portal for Vibrant Academy courses",
+    "url": "https://vibrant.nextmate.site/"
+  },
+  {
+    "id": "su-rwa-1",
+    "title": "RWA EduLearnX Portal",
+    "platform": "RWA",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "Govt Exam",
+    "desc": "Rojgar With Ankit batches for SSC CGL, CHSL, GD and UP Police",
+    "url": "http://rwa-edulearnx.netlify.app/"
+  },
+  {
+    "id": "su-rwa-2",
+    "title": "CodeXStudys RWA",
+    "platform": "RWA",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "CodeX Hub",
+    "desc": "CodeXStudys portal for all RWA competitive exam courses",
+    "url": "https://codexstudys.cc.cd/rwa/"
+  },
+  {
+    "id": "su-rwa-3",
+    "title": "DeltaStudy RWA",
+    "platform": "RWA",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "DeltaStudy",
+    "desc": "DeltaStudy player for Rojgar With Ankit video lessons",
+    "url": "https://deltastudy.fun/rojgarwithankit"
+  },
+  {
+    "id": "su-rwa-4",
+    "title": "Rojgar With Ankit Direct",
+    "platform": "RWA",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "Vercel App",
+    "desc": "Fast web player for RWA daily batches and mock analysis",
+    "url": "https://rojgarwithankitt.vercel.app/"
+  },
+  {
+    "id": "su-rwa-5",
+    "title": "StudyPanda RWA Live",
+    "platform": "RWA",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "StudyPanda portal for RWA SSC and State exam batches",
+    "url": "https://www.studypanda.live/rwa"
+  },
+  {
+    "id": "su-sf-1",
+    "title": "Science & Fun DeltaStudy",
+    "platform": "Science & Fun",
+    "category": "Boards (11-12)",
+    "subtag": "Batches",
+    "badge": "Class 9-12",
+    "desc": "Science & Fun complete board prep batches by Ashu Sir & team",
+    "url": "https://deltastudy.fun/scienceandfun"
+  },
+  {
+    "id": "su-sf-2",
+    "title": "Science & Fun Space-Z",
+    "platform": "Science & Fun",
+    "category": "Boards (11-12)",
+    "subtag": "Batches",
+    "badge": "Space-Z",
+    "desc": "Science & Fun interactive portal with video animations and notes",
+    "url": "https://science-and-fun.space-z.ai/"
+  },
+  {
+    "id": "su-sf-3",
+    "title": "StudyPanda Science & Fun",
+    "platform": "Science & Fun",
+    "category": "Boards (11-12)",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "StudyPanda mirror for Science & Fun Class 9th, 10th, 11th & 12th",
+    "url": "https://www.studypanda.live/scienceandfun"
+  },
+  {
+    "id": "su-kg-1",
+    "title": "Khan Global Studies Hub",
+    "platform": "Khan Global",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "Khan Sir",
+    "desc": "Khan Global Studies batches for UPSC, BPSC, SSC and General Studies",
+    "url": "https://khanglobal.vercel.app/"
+  },
+  {
+    "id": "su-kg-2",
+    "title": "PW Nexus Khan Global",
+    "platform": "Khan Global",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "PW Nexus",
+    "desc": "PW Nexus mirror for Khan Global Studies recorded lectures",
+    "url": "https://pwnexus.eu.cc/khan-global"
+  },
+  {
+    "id": "su-ac-1",
+    "title": "Apna College NextMate",
+    "platform": "Apna College",
+    "category": "Coding & Tech",
+    "subtag": "Coding",
+    "badge": "Alpha & Delta",
+    "desc": "Apna College complete Java DSA, Alpha, Sigma and Web Dev Delta",
+    "url": "https://apnaclg.nextmate.site/"
+  },
+  {
+    "id": "su-ac-2",
+    "title": "Delta Verse Apna College",
+    "platform": "Apna College",
+    "category": "Coding & Tech",
+    "subtag": "Coding",
+    "badge": "Full Stack",
+    "desc": "Delta Verse full web development and DSA course player",
+    "url": "https://delta-verse.xyz/apnacollege"
+  },
+  {
+    "id": "su-ac-3",
+    "title": "PW Nexus Apna College",
+    "platform": "Apna College",
+    "category": "Coding & Tech",
+    "subtag": "Coding",
+    "badge": "Nexus Mirror",
+    "desc": "PW Nexus mirror for Apna College programming batches",
+    "url": "https://pwnexus.eu.cc/apna-college"
+  },
+  {
+    "id": "jn8",
+    "title": "Marks App (MathonGo)",
+    "platform": "Study Tools",
+    "category": "NEET & JEE",
+    "subtag": "PYQs",
+    "badge": "PYQ App",
+    "desc": "Comprehensive chapterwise PYQ practice app for JEE Main, Adv and NEET",
+    "url": "https://web.getmarks.app/"
+  },
+  {
+    "id": "jn5",
+    "title": "Pikachu CBT Tests",
+    "platform": "Study Tools",
+    "category": "NEET & JEE",
+    "subtag": "Tests",
+    "badge": "CBT Portal",
+    "desc": "Full mock test simulation environment with instant scorecard",
+    "url": "https://pikachuxcbt.vercel.app/"
+  },
+  {
+    "id": "jn7",
+    "title": "Pikachu JEE CBT (PYQs)",
+    "platform": "Study Tools",
+    "category": "JEE",
+    "subtag": "PYQs",
+    "badge": "JEE PYQs",
+    "desc": "Computer-based test simulation strictly for JEE past year questions",
+    "url": "https://pikachu-jee-cbt.vercel.app/"
+  },
+  {
+    "id": "jn6",
+    "title": "PDF to CBT Converter",
+    "platform": "Study Tools",
+    "category": "NEET & JEE",
+    "subtag": "Tests",
+    "badge": "CBT Converter",
+    "desc": "Convert any question paper PDF directly into an interactive CBT quiz",
+    "url": "http://newtcbt.vercel.app"
+  },
+  {
+    "id": "sp1",
+    "title": "StudyPanda Live Multi-Hub",
+    "platform": "Study Tools",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "Multi-platform live batch mirror connecting top coaching institutes",
+    "url": "https://studypanda.live/"
+  },
+  {
+    "id": "jn10",
+    "title": "Delta Study Portal",
+    "platform": "Study Tools",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Reddit Pick",
+    "desc": "Community-curated free study material and batch directory",
+    "url": "https://deltastudy.site"
+  },
+  {
+    "id": "jn11",
+    "title": "Ved Study Hub",
+    "platform": "Study Tools",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Free Batches",
+    "desc": "Free batches aggregator with study plans and chapter tracking",
+    "url": "https://vedstudy.site"
+  },
+  {
+    "id": "rd1",
+    "title": "Anna's Archive Library",
+    "platform": "Study Tools",
+    "category": "Free Books",
+    "subtag": "Books",
+    "badge": "Shadow Library",
+    "desc": "Largest open-access library for medical, science and engineering books",
+    "url": "https://annas-archive.org/"
+  },
+  {
+    "id": "rd2",
+    "title": "FMHY Educational Megathread",
+    "platform": "Study Tools",
+    "category": "Productivity",
+    "subtag": "Books",
+    "badge": "Megathread",
+    "desc": "Vetted directory of free educational and study resources",
+    "url": "https://fmhy.net/edupiracy"
+  },
+  {
+    "id": "26",
+    "title": "Perplexity AI Copilot",
+    "platform": "Study Tools",
+    "category": "AI & Study",
+    "subtag": "AI",
+    "badge": "Free Tier",
+    "desc": "AI search engine for deep concept explanations with citations",
+    "url": "https://www.perplexity.ai"
+  },
+  {
+    "id": "cd3",
+    "title": "GitHub Developer Ecosystem",
+    "platform": "Study Tools",
+    "category": "Coding & Tech",
+    "subtag": "Coding",
+    "badge": "Code & Git",
+    "desc": "Open-source code repositories, development tools and learning projects",
+    "url": "https://github.com/"
+  },
+  {
+    "id": "fun1",
+    "title": "Wotaku Wiki Hub",
+    "platform": "Study Tools",
+    "category": "Fun & Media",
+    "subtag": "Community",
+    "badge": "Media Hub",
+    "desc": "Curated entertainment, relaxation and community index",
+    "url": "https://wotaku.wiki/"
+  }
 ];
 let currentTab = 'dashboard', previousTab = 'dashboard', subject = 'Biology';
 let userProgress = StorageModule.get(STORAGE_KEYS.progress, {});
@@ -13562,7 +14491,7 @@ try{if(document.readyState==='loading')document.addEventListener('DOMContentLoad
 </script>
 
 <style id="ep-vault-v5">
-/* ===== Resource Vault v5 + in-app viewer ===== */
+/* ===== Resource Vault v6 + Multi-Category Index (Powered by Study Universe #sarvam) ===== */
 .vt-wrap{max-width:1152px;margin:0 auto;display:flex;flex-direction:column;gap:18px;animation:ep-rise .45s var(--ep-ease,ease) both}
 .vt-hero{position:relative;overflow:hidden;border-radius:28px;padding:26px 28px;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg,var(--ep-a,#0d9488) 0%,var(--ep-b,#6366f1) 100%);box-shadow:0 18px 40px -20px color-mix(in srgb,var(--ep-a,#0d9488) 70%,transparent)}
 .vt-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at 90% -10%,rgba(255,255,255,.28),transparent 65%),radial-gradient(300px 200px at 0% 120%,rgba(255,255,255,.16),transparent 70%);pointer-events:none}
@@ -13570,55 +14499,121 @@ try{if(document.readyState==='loading')document.addEventListener('DOMContentLoad
 .vt-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}
 .vt-hero h2{margin:12px 0 6px;font-size:clamp(22px,3.4vw,32px);line-height:1.1;font-weight:900;letter-spacing:-.03em;text-wrap:balance}
 .vt-hero h2 em{font-style:normal;opacity:.85}
-.vt-hero p{margin:0;max-width:520px;font-size:12.5px;line-height:1.55;font-weight:600;opacity:.88}
+.vt-hero p{margin:0;max-width:560px;font-size:12.5px;line-height:1.55;font-weight:600;opacity:.88}
 .vt-stats{display:flex;gap:10px}
-.vt-stats div{min-width:78px;padding:11px 14px;border-radius:18px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:center}
+.vt-stats div{min-width:74px;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:center}
 .vt-stats b{display:block;font-size:22px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
-.vt-stats span{display:block;margin-top:5px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.vt-stats span{display:block;margin-top:5px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 
+/* Sarvam spotlight banner */
+.vt-spotlight-banner{position:relative;overflow:hidden;border-radius:22px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,color-mix(in srgb,#f59e0b 16%,var(--card-bg)),color-mix(in srgb,#ea580c 10%,var(--card-bg)));border:1.5px solid color-mix(in srgb,#f59e0b 35%,var(--border-color));box-shadow:0 8px 24px -12px rgba(245,158,11,.3)}
+.vt-spotlight-banner .sb-left{display:flex;align-items:center;gap:14px;min-width:0}
+.vt-spotlight-banner .sb-icon{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-size:18px;box-shadow:0 8px 18px -6px #ea580c}
+.vt-spotlight-banner .sb-text b{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:900;color:var(--text-primary)}
+.vt-spotlight-banner .sb-badge{font-size:10px;font-weight:900;padding:2px 7px;border-radius:99px;background:#f59e0b;color:#fff;letter-spacing:.05em}
+.vt-spotlight-banner .sb-text p{margin:3px 0 0;font-size:12px;font-weight:600;color:var(--text-muted);line-height:1.45}
+.vt-spotlight-banner .sb-btn{flex:none;height:38px;padding:0 16px;border-radius:12px;border:0;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:7px;cursor:pointer;box-shadow:0 8px 18px -8px #ea580c;transition:filter .2s,transform .2s}
+.vt-spotlight-banner .sb-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+@media (max-width:680px){.vt-spotlight-banner{flex-direction:column;align-items:stretch}.vt-spotlight-banner .sb-btn{justify-content:center}}
+
+/* Platform Carousel Shelf */
+.vt-platform-shelf{display:flex;flex-direction:column;gap:8px}
+.vt-shelf-header{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:800;color:var(--text-muted)}
+.vt-shelf-header span{display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.vt-platform-grid{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px 1px 6px}
+.vt-platform-grid::-webkit-scrollbar{display:none}
+.vt-pcard{flex:none;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 9px;border-radius:16px;border:1.5px solid var(--border-color);background:var(--card-bg);color:var(--text-primary);cursor:pointer;font-size:12px;font-weight:800;transition:all .2s var(--ep-ease,ease);user-select:none;-webkit-tap-highlight-color:transparent}
+.vt-pcard:hover{transform:translateY(-2px);border-color:var(--k1,#0d9488);box-shadow:0 8px 18px -8px var(--k1,rgba(0,0,0,.15))}
+.vt-pcard.on{background:linear-gradient(135deg,var(--k1,#0d9488),var(--k2,#6366f1));color:#fff;border-color:transparent;box-shadow:0 8px 20px -8px var(--k1,#0d9488)}
+.vt-pcard.on small{background:rgba(255,255,255,.25);color:#fff}
+.vt-pcard.sarvam-spotlight{border-color:#f59e0b;background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(234,88,12,.06))}
+.vt-pcard.sarvam-spotlight.on{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff}
+.vt-pcard .p-ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:900;background:rgba(100,116,139,.12);color:inherit}
+.vt-pcard.on .p-ico{background:rgba(255,255,255,.25)}
+.vt-pcard small{font-size:10.5px;padding:2px 6px;border-radius:99px;background:rgba(100,116,139,.12);font-variant-numeric:tabular-nums}
+
+/* Tools & Filtering */
 .vt-tools{display:flex;flex-direction:column;gap:12px}
 .vt-search{position:relative}
 .vt-search i{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--text-muted)}
 .vt-search input{width:100%;height:50px;padding:0 16px 0 42px;border-radius:18px;border:1px solid var(--border-color);background:var(--card-bg);color:var(--text-primary);font-size:13.5px;font-weight:600;outline:none;transition:border-color .2s,box-shadow .2s}
 .vt-search input:focus{border-color:var(--ep-a,#0d9488);box-shadow:0 0 0 4px color-mix(in srgb,var(--ep-a,#0d9488) 16%,transparent)}
-.vt-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 1px}
-.vt-chips::-webkit-scrollbar{display:none}
-.vt-chip{flex:none;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--border-color);background:var(--card-bg);color:var(--text-muted);font-size:12px;font-weight:800;cursor:pointer;transition:all .2s var(--ep-ease,ease)}
-.vt-chip small{font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px;background:rgba(100,116,139,.14);font-variant-numeric:tabular-nums}
-.vt-chip:hover{color:var(--text-primary);transform:translateY(-1px)}
+
+/* Filter row: Exam category + Subtag types */
+.vt-filter-row{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 1px}
+.vt-filter-row::-webkit-scrollbar{display:none}
+.vt-frow-label{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;gap:5px;padding-right:4px}
+.vt-chip{flex:none;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--border-color);background:var(--card-bg);color:var(--text-muted);font-size:12px;font-weight:800;cursor:pointer;transition:all .2s var(--ep-ease,ease)}
+.vt-chip small{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:99px;background:rgba(100,116,139,.14);font-variant-numeric:tabular-nums}
+.vt-chip:hover{color:var(--text-primary);transform:translateY(-1px);border-color:var(--k1,#0d9488)}
 .vt-chip.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--ep-a,#0d9488),var(--ep-b,#6366f1));box-shadow:0 8px 18px -10px var(--ep-a,#0d9488)}
 .vt-chip.on small{background:rgba(255,255,255,.25)}
 
+/* Active Filters summary bar */
+.vt-active-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-radius:14px;background:color-mix(in srgb,var(--ep-a,#0d9488) 8%,var(--card-bg));border:1px solid color-mix(in srgb,var(--ep-a,#0d9488) 22%,var(--border-color));font-size:12px;font-weight:700;color:var(--text-primary)}
+.vt-active-tags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vt-atag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--ep-a,#0d9488) 18%,transparent);color:var(--ep-a,#0d9488)}
+.vt-clear-btn{border:0;background:transparent;color:var(--ep-a,#0d9488);font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:8px;transition:background .15s}
+.vt-clear-btn:hover{background:color-mix(in srgb,var(--ep-a,#0d9488) 12%,transparent)}
+
+/* Recent resume row */
 .vt-label{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
 .vt-recent{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 1px 4px}
 .vt-recent::-webkit-scrollbar{display:none}
 .vt-rc{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:16px;border:1px solid var(--border-color);background:var(--card-bg);cursor:pointer;transition:transform .2s var(--ep-ease,ease),border-color .2s;max-width:240px}
-.vt-rc:hover{transform:translateY(-2px);border-color:var(--k1)}
+.vt-rc:hover{transform:translateY(-2px);border-color:var(--k1,#0d9488)}
 .vt-rc b{display:block;font-size:12px;font-weight:800;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vt-rc small{display:block;font-size:11px;font-weight:600;color:var(--text-muted)}
 
+/* Platform brand themes */
+[data-k]{--k1:#0d9488;--k2:#6366f1}
+[data-k="Batches"]{--k1:#0d9488;--k2:#6366f1}
+[data-k="Tests"]{--k1:#f59e0b;--k2:#ef4444}
+[data-k="Books"]{--k1:#10b981;--k2:#84cc16}
+[data-k="PYQs"]{--k1:#8b5cf6;--k2:#6366f1}
+[data-k="AI"]{--k1:#0ea5e9;--k2:#8b5cf6}
+[data-k="Coding"]{--k1:#ec4899;--k2:#f43f5e}
+[data-k="Community"]{--k1:#0284c7;--k2:#6366f1}
+[data-k="Fun"]{--k1:#ec4899;--k2:#f97316}
+
+[data-p="Sarvam"]{--k1:#f59e0b;--k2:#ea580c}
+[data-p="PW"]{--k1:#1e3a8a;--k2:#3b82f6}
+[data-p="Allen"]{--k1:#0284c7;--k2:#06b6d4}
+[data-p="Next Toppers"]{--k1:#7c3aed;--k2:#ec4899}
+[data-p="Mission Jeet"]{--k1:#dc2626;--k2:#f97316}
+[data-p="Unacademy"]{--k1:#059669;--k2:#10b981}
+[data-p="Vibrant"]{--k1:#d97706;--k2:#f59e0b}
+[data-p="RWA"]{--k1:#0369a1;--k2:#38bdf8}
+[data-p="Science & Fun"]{--k1:#65a30d;--k2:#84cc16}
+[data-p="Khan Global"]{--k1:#4f46e5;--k2:#818cf8}
+[data-p="Apna College"]{--k1:#db2777;--k2:#f472b6}
+[data-p="Study Universe"]{--k1:#0d9488;--k2:#6366f1}
+[data-p="Study Tools"]{--k1:#0d9488;--k2:#0284c7}
+
+/* Grid & Cards */
 .vt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media (max-width:1023px){.vt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.vt-grid{grid-template-columns:1fr}.vt-hero{padding:22px 20px;border-radius:24px}.vt-stats{width:100%}.vt-stats div{flex:1}}
-[data-k]{--k1:#0d9488;--k2:#6366f1}
-[data-k="Batches"]{--k1:#0d9488;--k2:#6366f1}[data-k="Tests"]{--k1:#f59e0b;--k2:#ef4444}[data-k="Books"]{--k1:#10b981;--k2:#84cc16}
-[data-k="PYQs"]{--k1:#8b5cf6;--k2:#6366f1}[data-k="AI"]{--k1:#0ea5e9;--k2:#8b5cf6}[data-k="Fun"]{--k1:#ec4899;--k2:#f97316}
+
 .vt-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:22px;border:1px solid var(--border-color);background:linear-gradient(160deg,color-mix(in srgb,var(--k1) 9%,var(--card-bg)),var(--card-bg) 55%);cursor:pointer;outline:none;transition:transform .25s var(--ep-ease,ease),box-shadow .25s,border-color .25s;-webkit-tap-highlight-color:transparent}
 .vt-card:hover,.vt-card:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--k1) 55%,var(--border-color));box-shadow:0 16px 30px -18px var(--k1)}
 .vt-card:active{transform:scale(.985)}
-.vt-card-top{display:flex;align-items:flex-start;justify-content:space-between}
-.vt-ico{position:relative;flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;background:linear-gradient(135deg,var(--k1),var(--k2));box-shadow:0 8px 16px -10px var(--k1);overflow:hidden}
+.vt-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.vt-ico{position:relative;flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:17px;background:linear-gradient(135deg,var(--k1),var(--k2));box-shadow:0 8px 16px -10px var(--k1);overflow:hidden}
 .vt-ico.sm{width:34px;height:34px;border-radius:11px;font-size:14px}
 .vt-ico img{position:absolute;inset:0;margin:auto;width:60%;height:60%;border-radius:6px;background:#fff;padding:2px;object-fit:contain}
+.vt-card-pbadge{margin-right:auto;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:8px;background:color-mix(in srgb,var(--k1) 14%,transparent);color:var(--k1);border:1px solid color-mix(in srgb,var(--k1) 25%,transparent)}
 .vt-pin{width:34px;height:34px;border-radius:11px;border:1px solid transparent;background:transparent;color:var(--text-muted);cursor:pointer;display:grid;place-items:center;transition:all .2s}
 .vt-pin:hover{background:rgba(100,116,139,.12);color:#f59e0b}
 .vt-pin.on{color:#f59e0b}
 .vt-card h4{margin:2px 0 0;font-size:15px;line-height:1.25;font-weight:800;letter-spacing:-.01em;color:var(--text-primary)}
+.vt-desc{margin:0;font-size:12px;line-height:1.45;color:var(--text-muted);font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .vt-host{margin:0;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--text-muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .vt-host i{font-size:11px;opacity:.7}
 .vt-meta{display:flex;flex-wrap:wrap;gap:6px}
-.vt-tag,.vt-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;letter-spacing:.04em}
+.vt-tag,.vt-cat,.vt-badge{font-size:10.5px;font-weight:800;padding:2.5px 8px;border-radius:99px;letter-spacing:.04em}
 .vt-tag{text-transform:uppercase;color:var(--k1);background:color-mix(in srgb,var(--k1) 13%,transparent);border:1px solid color-mix(in srgb,var(--k1) 28%,transparent)}
+.vt-cat{color:var(--text-muted);background:rgba(100,116,139,.1)}
 .vt-badge{color:var(--text-muted);background:rgba(100,116,139,.12)}
 .vt-actions{display:flex;gap:8px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--border-color)}
 .vt-open{flex:1;height:40px;border:0;border-radius:13px;color:#fff;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:linear-gradient(135deg,var(--k1),var(--k2));box-shadow:0 10px 20px -12px var(--k1);transition:filter .2s,transform .2s}
@@ -13631,8 +14626,10 @@ try{if(document.readyState==='loading')document.addEventListener('DOMContentLoad
 .vt-empty i{font-size:28px;opacity:.5;margin-bottom:10px;display:block}
 .vt-empty b{display:block;font-size:14px;color:var(--text-primary)}
 .vt-empty span{font-size:12px;font-weight:600}
+.vt-empty-btn{margin-top:12px;padding:8px 16px;border-radius:12px;border:1px solid var(--border-color);background:var(--card-bg);font-size:12px;font-weight:800;color:var(--text-primary);cursor:pointer}
+.vt-empty-btn:hover{border-color:var(--k1,#0d9488);color:var(--k1,#0d9488)}
 
-/* ----- viewer (opens inside the app shell) ----- */
+/* Viewer modal styles (inside app shell) */
 .vt-viewer{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:none;flex-direction:column;background:var(--card-bg);color:var(--text-primary);padding-bottom:env(safe-area-inset-bottom)}
 .vt-viewer.open{display:flex;animation:vt-in .28s var(--ep-ease,ease) both}
 @keyframes vt-in{from{opacity:0;transform:translateY(14px) scale(.992)}to{opacity:1;transform:none}}
@@ -13678,7 +14675,7 @@ body:has(.vt-viewer.open) #toast-container{z-index:80!important}
 </style>
 
 <script id="ep-vault-v5-js">
-/* EduPulse Resource Vault v5 — redesigned cards + in-app viewer (links unchanged: RESOURCE_VAULT_ITEMS) */
+/* EduPulse Resource Vault v6 — Multi-Category Course Index powered by Study Universe (#sarvam) */
 (function () {
   if (window.epVault) return;
   const ITEMS = () => (typeof RESOURCE_VAULT_ITEMS !== 'undefined' ? RESOURCE_VAULT_ITEMS : []);
@@ -13687,88 +14684,303 @@ body:has(.vt-viewer.open) #toast-container{z-index:80!important}
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
   const PK = 'ep_vault_pins', RK = 'ep_vault_recent';
-  const ORDER = ['Batches', 'Tests', 'Books', 'PYQs', 'AI', 'Fun'];
-  /* sites that are known to refuse being shown inside other apps (X-Frame-Options / frame-ancestors) */
-  const NO_EMBED = ['github.com', 'perplexity.ai'];
+
+  // Active filter state
+  const state = {
+    platform: 'All', // 'All', 'Sarvam', 'PW', 'Allen', 'Next Toppers', etc.
+    exam: 'All',     // 'All', 'NEET & JEE', 'NEET', 'JEE', 'SSC & Govt', 'Boards (11-12)', 'Coding & Tech', 'Productivity & AI'
+    type: 'All',     // 'All', 'Pinned', 'Batches', 'Tests', 'Books', 'PYQs', 'AI', 'Coding', 'Community'
+    q: ''
+  };
+
+  const PLATFORMS_META = [
+    { id: 'All', label: 'All Platforms', icon: 'fa-globe' },
+    { id: 'Sarvam', label: '✦ Sarvam Kota', icon: 'fa-graduation-cap', spotlight: true },
+    { id: 'PW', label: 'PW (Physics Wallah)', icon: 'fa-atom' },
+    { id: 'Allen', label: 'Allen Kota', icon: 'fa-shapes' },
+    { id: 'Next Toppers', label: 'Next Toppers', icon: 'fa-rocket' },
+    { id: 'Mission Jeet', label: 'Mission Jeet', icon: 'fa-bullseye' },
+    { id: 'Unacademy', label: 'Unacademy', icon: 'fa-chalkboard-user' },
+    { id: 'Vibrant', label: 'Vibrant Kota', icon: 'fa-compass' },
+    { id: 'RWA', label: 'RWA (Govt)', icon: 'fa-shield-halved' },
+    { id: 'Science & Fun', label: 'Science & Fun', icon: 'fa-flask' },
+    { id: 'Khan Global', label: 'Khan Global', icon: 'fa-book-open' },
+    { id: 'Apna College', label: 'Apna College', icon: 'fa-code' },
+    { id: 'Study Tools', label: 'Tools & CBT', icon: 'fa-wrench' },
+    { id: 'Study Universe', label: 'Study Universe', icon: 'fa-infinity' }
+  ];
+
+  const EXAM_CATEGORIES = [
+    'All',
+    'NEET & JEE',
+    'NEET',
+    'JEE',
+    'SSC & Govt',
+    'Boards (11-12)',
+    'Coding & Tech',
+    'Productivity & AI'
+  ];
+
+  const TYPE_SUBTAGS = [
+    'All',
+    'Pinned',
+    'Batches',
+    'Tests',
+    'Books',
+    'PYQs',
+    'AI',
+    'Coding',
+    'Community'
+  ];
+
+  /* sites that block iframe embeds */
+  const NO_EMBED = ['github.com', 'perplexity.ai', 't.me'];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return String(u); } };
   const byId = id => ITEMS().find(x => x.id === id);
   const $ = id => document.getElementById(id);
   const toast = (m, t) => { try { showToast(m, t); } catch (e) {} };
-  const icon = (it, cls) => `<span class="vt-ico ${cls || ''}" data-k="${esc(it.subtag)}"><span>${esc((it.title || '?').trim().charAt(0).toUpperCase())}</span><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(it.url))}&sz=64" onerror="this.remove()"></span>`;
-  const matchCat = (it, cat, pins) => cat === 'All' ? true : cat === 'Pinned' ? pins.includes(it.id) : (it.subtag === cat || String(it.category).includes(cat));
+  const icon = (it, cls) => `<span class="vt-ico ${cls || ''}" data-k="${esc(it.subtag)}" data-p="${esc(it.platform || '')}"><span>${esc((it.platform || it.title || '?').trim().charAt(0).toUpperCase())}</span><img alt="" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(it.url))}&sz=64" onerror="this.remove()"></span>`;
+
+  function checkUrlHash() {
+    const h = (window.location.hash || '').toLowerCase();
+    if (h.includes('sarvam')) {
+      state.platform = 'Sarvam';
+    }
+  }
+
+  function matchesItem(it, pins, q) {
+    if (state.platform !== 'All' && it.platform !== state.platform) return false;
+    if (state.exam !== 'All') {
+      const cat = String(it.category || '');
+      if (state.exam === 'NEET & JEE' && !cat.includes('NEET') && !cat.includes('JEE')) return false;
+      else if (state.exam !== 'NEET & JEE' && !cat.includes(state.exam)) return false;
+    }
+    if (state.type === 'Pinned') {
+      if (!pins.includes(it.id)) return false;
+    } else if (state.type !== 'All') {
+      if (it.subtag !== state.type && !String(it.category).includes(state.type)) return false;
+    }
+    if (q) {
+      const haystack = [it.title, it.platform, it.category, it.subtag, it.badge, it.desc || '', host(it.url)].join(' ').toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+    return true;
+  }
 
   /* ---------- Vault page ---------- */
   function render(main) {
+    checkUrlHash();
     const all = ITEMS();
-    const cats = ORDER.filter(c => all.some(i => i.subtag === c)).concat([...new Set(all.map(i => i.subtag))].filter(c => !ORDER.includes(c)));
-    window.__vtCats = cats;
+    const pins = LS.get(PK, []);
+    const platforms = [...new Set(all.map(i => i.platform).filter(Boolean))];
+
     main.innerHTML = `
 <div class="vt-wrap">
   <section class="vt-hero">
     <div>
-      <span class="vt-eyebrow"><i class="fa-solid fa-book-bookmark"></i> Resource Vault</span>
-      <h2>Every study portal, <em>right inside EduPulse.</em></h2>
-      <p>Browse batches, test series, books and PYQs in one place. These are third-party portals; some require sign-in or open only in a new browser tab.</p>
+      <span class="vt-eyebrow"><i class="fa-solid fa-book-bookmark"></i> Resource Vault &amp; Free Course Index</span>
+      <h2>Every study portal &amp; free batch, <em>right inside EduPulse.</em></h2>
+      <p>Direct access to Sarvam Institute Kota, PW, Allen, Next Toppers, Unacademy, Vibrant, RWA and verified free study portals. Curated with categories, fast search and in-app viewing.</p>
     </div>
     <div class="vt-stats">
       <div><b>${all.length}</b><span>Portals</span></div>
-      <div><b id="vtPinCount">0</b><span>Pinned</span></div>
-      <div><b>${cats.length}</b><span>Types</span></div>
+      <div><b>${platforms.length}</b><span>Platforms</span></div>
+      <div><b id="vtPinCount">${pins.filter(byId).length}</b><span>Pinned</span></div>
+      <div><b id="vtFilterCount">${all.length}</b><span>Showing</span></div>
     </div>
   </section>
+
+  <!-- Sarvam Spotlight Callout (Study Universe #sarvam) -->
+  <div class="vt-spotlight-banner" id="vtSarvamBanner">
+    <div class="sb-left">
+      <div class="sb-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="sb-text">
+        <b>Sarvam Institute • Kota Batches <span class="sb-badge">Study Universe #sarvam</span></b>
+        <p>CodeXStudys Sarvam, Sarvamcc2026 web player, Sarvam Kota 2026 streaming portal and Telegram channel notes.</p>
+      </div>
+    </div>
+    <button type="button" class="sb-btn" onclick="epVault.platform('Sarvam')"><i class="fa-solid fa-bolt"></i> View 4 Sarvam Portals</button>
+  </div>
+
+  <!-- Platform Carousel Shelf -->
+  <section class="vt-platform-shelf" aria-label="Platforms">
+    <div class="vt-shelf-header">
+      <span><i class="fa-solid fa-layer-group text-teal-600 dark:text-teal-400"></i> Course Platforms &amp; Coaching Institutes</span>
+      <span class="text-[11px] font-semibold text-slate-400">Click to filter platform</span>
+    </div>
+    <div class="vt-platform-grid" id="vtPlatformGrid" role="tablist" aria-label="Platform selection"></div>
+  </section>
+
+  <!-- Search & Two-tier Filters -->
   <div class="vt-tools">
     <label class="vt-search"><i class="fa-solid fa-magnifying-glass"></i>
-      <input type="search" id="vaultSearchInput" oninput="debouncedVaultSearch()" placeholder="Search portals, badges or tags…" autocomplete="off" aria-label="Search resources">
+      <input type="search" id="vaultSearchInput" oninput="debouncedVaultSearch()" placeholder="Search Sarvam, PW, Allen, NEET, batches, test series or hosts…" autocomplete="off" aria-label="Search resources" value="${esc(state.q)}">
     </label>
-    <div class="vt-chips" id="vtChips" role="tablist" aria-label="Resource type"></div>
+
+    <!-- Row 1: Exam Track Categories -->
+    <div class="vt-filter-row" id="vtExamFilters" role="tablist" aria-label="Exam track">
+      <span class="vt-frow-label"><i class="fa-solid fa-graduation-cap text-teal-600"></i> Exam:</span>
+    </div>
+
+    <!-- Row 2: Resource Format Subtags -->
+    <div class="vt-filter-row" id="vtTypeFilters" role="tablist" aria-label="Resource format">
+      <span class="vt-frow-label"><i class="fa-solid fa-filter text-indigo-500"></i> Type:</span>
+    </div>
+
+    <!-- Active filter summary bar (if any filter is applied) -->
+    <div id="vtActiveBar" style="display:none"></div>
   </div>
+
   <div id="vtRecentWrap"></div>
   <div id="vaultGridContainer" class="vt-grid"></div>
 </div>`;
-    chips(); window.renderVaultList();
+
+    renderPlatformShelf();
+    renderExamFilters();
+    renderTypeFilters();
+    window.renderVaultList();
   }
 
-  function chips() {
-    const box = $('vtChips'); if (!box) return;
-    const pins = LS.get(PK, []), cur = window.currentVaultCat || 'All', all = ITEMS();
-    const list = ['All', 'Pinned'].concat(window.__vtCats || []);
-    box.innerHTML = list.map(c => {
-      const n = all.filter(i => matchCat(i, c, pins)).length;
-      return `<button type="button" role="tab" aria-selected="${c === cur}" class="vt-chip ${c === cur ? 'on' : ''}" onclick="epVault.cat('${c}')">${c === 'Pinned' ? '<i class="fa-solid fa-star" style="font-size:11px"></i>' : ''}${c}<small>${n}</small></button>`;
+  function renderPlatformShelf() {
+    const box = $('vtPlatformGrid'); if (!box) return;
+    const all = ITEMS();
+    box.innerHTML = PLATFORMS_META.map(p => {
+      const isSel = state.platform === p.id;
+      const count = p.id === 'All' ? all.length : all.filter(i => i.platform === p.id).length;
+      if (p.id !== 'All' && count === 0) return '';
+      return `<button type="button" role="tab" aria-selected="${isSel}" class="vt-pcard ${isSel ? 'on' : ''} ${p.spotlight ? 'sarvam-spotlight' : ''}" data-p="${esc(p.id)}" onclick="epVault.platform('${p.id}')">
+        <span class="p-ico"><i class="fa-solid ${p.icon}"></i></span>
+        <span>${esc(p.label)}</span>
+        <small>${count}</small>
+      </button>`;
     }).join('');
-    const pc = $('vtPinCount'); if (pc) pc.textContent = pins.filter(id => byId(id)).length;
+  }
+
+  function renderExamFilters() {
+    const box = $('vtExamFilters'); if (!box) return;
+    const all = ITEMS();
+    const pins = LS.get(PK, []);
+    box.innerHTML = `<span class="vt-frow-label"><i class="fa-solid fa-graduation-cap text-teal-600"></i> Exam:</span>` + EXAM_CATEGORIES.map(e => {
+      const isSel = state.exam === e;
+      const n = e === 'All' ? all.length : all.filter(i => {
+        const cat = String(i.category || '');
+        return e === 'NEET & JEE' ? (cat.includes('NEET') || cat.includes('JEE')) : cat.includes(e);
+      }).length;
+      return `<button type="button" role="tab" aria-selected="${isSel}" class="vt-chip ${isSel ? 'on' : ''}" onclick="epVault.exam('${e}')">${esc(e)}<small>${n}</small></button>`;
+    }).join('');
+  }
+
+  function renderTypeFilters() {
+    const box = $('vtTypeFilters'); if (!box) return;
+    const all = ITEMS();
+    const pins = LS.get(PK, []);
+    box.innerHTML = `<span class="vt-frow-label"><i class="fa-solid fa-filter text-indigo-500"></i> Format:</span>` + TYPE_SUBTAGS.map(t => {
+      const isSel = state.type === t;
+      const n = t === 'All' ? all.length : t === 'Pinned' ? pins.filter(byId).length : all.filter(i => i.subtag === t || String(i.category).includes(t)).length;
+      return `<button type="button" role="tab" aria-selected="${isSel}" class="vt-chip ${isSel ? 'on' : ''}" onclick="epVault.type('${t}')">${t === 'Pinned' ? '<i class="fa-solid fa-star text-amber-400" style="font-size:11px"></i>' : ''}${esc(t)}<small>${n}</small></button>`;
+    }).join('');
   }
 
   let timer = null;
-  window.debouncedVaultSearch = function () { clearTimeout(timer); timer = setTimeout(() => window.renderVaultList(), 150); };
+  window.debouncedVaultSearch = function () {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      state.q = ($('vaultSearchInput')?.value || '').trim().toLowerCase();
+      window.renderVaultList();
+    }, 120);
+  };
+
   window.renderVaultList = function () {
     const grid = $('vaultGridContainer'); if (!grid) return;
-    const q = ($('vaultSearchInput')?.value || '').trim().toLowerCase();
-    const cat = window.currentVaultCat || 'All', pins = LS.get(PK, []);
-    let items = ITEMS().filter(it => {
-      if (q && ![it.title, it.badge, it.category, it.subtag, host(it.url)].join(' ').toLowerCase().includes(q)) return false;
-      return matchCat(it, cat, pins);
-    });
-    if (cat === 'All' && !q) items = items.slice().sort((a, b) => pins.includes(b.id) - pins.includes(a.id));
+    const q = state.q;
+    const pins = LS.get(PK, []);
+    let items = ITEMS().filter(it => matchesItem(it, pins, q));
+
+    // Pinned items bubble to top in default view
+    if (state.type === 'All' && !q) {
+      items = items.slice().sort((a, b) => {
+        const pinDiff = pins.includes(b.id) - pins.includes(a.id);
+        if (pinDiff !== 0) return pinDiff;
+        // Sarvam items get elevated visibility when in All or Sarvam
+        if (a.platform === 'Sarvam' && b.platform !== 'Sarvam') return -1;
+        if (b.platform === 'Sarvam' && a.platform !== 'Sarvam') return 1;
+        return 0;
+      });
+    }
+
+    // Update counts
+    const fc = $('vtFilterCount'); if (fc) fc.textContent = items.length;
+    const pc = $('vtPinCount'); if (pc) pc.textContent = pins.filter(byId).length;
+
+    // Active filters summary
+    const activeBar = $('vtActiveBar');
+    if (activeBar) {
+      const isFiltered = state.platform !== 'All' || state.exam !== 'All' || state.type !== 'All' || q;
+      if (isFiltered) {
+        activeBar.style.display = 'block';
+        activeBar.innerHTML = `<div class="vt-active-bar">
+          <div class="vt-active-tags">
+            <span class="text-slate-500 font-bold">Filtered by:</span>
+            ${state.platform !== 'All' ? `<span class="vt-atag"><i class="fa-solid fa-shapes mr-1"></i>${esc(state.platform)}</span>` : ''}
+            ${state.exam !== 'All' ? `<span class="vt-atag"><i class="fa-solid fa-graduation-cap mr-1"></i>${esc(state.exam)}</span>` : ''}
+            ${state.type !== 'All' ? `<span class="vt-atag"><i class="fa-solid fa-tag mr-1"></i>${esc(state.type)}</span>` : ''}
+            ${q ? `<span class="vt-atag"><i class="fa-solid fa-magnifying-glass mr-1"></i>"${esc(q)}"</span>` : ''}
+            <span class="text-slate-400 font-semibold text-[11px] ml-1">(${items.length} result${items.length === 1 ? '' : 's'})</span>
+          </div>
+          <button type="button" class="vt-clear-btn" onclick="epVault.reset()"><i class="fa-solid fa-rotate-left"></i> Reset all</button>
+        </div>`;
+      } else {
+        activeBar.style.display = 'none';
+        activeBar.innerHTML = '';
+      }
+    }
+
+    // Recent items bar (only in default All view)
     const rec = $('vtRecentWrap');
     if (rec) {
       const ids = LS.get(RK, []).filter(byId).slice(0, 6);
-      rec.innerHTML = (cat === 'All' && !q && ids.length) ? `<div class="vt-label" style="margin-bottom:8px"><i class="fa-solid fa-clock-rotate-left"></i> Continue where you left off</div><div class="vt-recent">${ids.map(id => { const it = byId(id); return `<div class="vt-rc" data-k="${esc(it.subtag)}" onclick="epVault.open('${it.id}')">${icon(it, 'sm')}<div style="min-width:0"><b>${esc(it.title)}</b><small>${esc(host(it.url))}</small></div></div>`; }).join('')}</div>` : '';
+      rec.innerHTML = (state.platform === 'All' && state.exam === 'All' && state.type === 'All' && !q && ids.length) ? `
+        <div class="vt-label" style="margin-bottom:8px"><i class="fa-solid fa-clock-rotate-left"></i> Continue where you left off</div>
+        <div class="vt-recent">${ids.map(id => {
+          const it = byId(id);
+          return `<div class="vt-rc" data-k="${esc(it.subtag)}" data-p="${esc(it.platform || '')}" onclick="epVault.open('${it.id}')">
+            ${icon(it, 'sm')}
+            <div style="min-width:0"><b>${esc(it.title)}</b><small>${esc(host(it.url))}</small></div>
+          </div>`;
+        }).join('')}</div>` : '';
     }
+
+    // Empty state
     if (!items.length) {
-      grid.innerHTML = `<div class="vt-empty"><i class="fa-solid ${cat === 'Pinned' && !q ? 'fa-star' : 'fa-magnifying-glass'}"></i><b>${cat === 'Pinned' && !q ? 'Nothing pinned yet' : 'No resources match'}</b><span>${cat === 'Pinned' && !q ? 'Tap the star on any portal to keep it here.' : 'Try a different word or switch the type filter.'}</span></div>`;
+      grid.innerHTML = `
+        <div class="vt-empty">
+          <i class="fa-solid ${state.type === 'Pinned' && !q ? 'fa-star text-amber-400' : 'fa-magnifying-glass'}"></i>
+          <b>${state.type === 'Pinned' && !q ? 'Nothing pinned yet' : 'No study resources match your filters'}</b>
+          <span>${state.type === 'Pinned' && !q ? 'Tap the star on any portal card to keep it pinned here.' : 'Try changing the platform, exam track, or search keywords.'}</span>
+          <br><button type="button" class="vt-empty-btn" onclick="epVault.reset()"><i class="fa-solid fa-rotate-left mr-1.5"></i>Reset filters</button>
+        </div>`;
       return;
     }
+
+    // Render cards
     grid.innerHTML = items.map(it => {
       const on = pins.includes(it.id);
-      return `<article class="vt-card" data-k="${esc(it.subtag)}" tabindex="0" role="button" aria-label="Open ${esc(it.title)} inside EduPulse" onclick="epVault.open('${it.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();epVault.open('${it.id}')}">
-  <div class="vt-card-top">${icon(it)}
+      return `
+<article class="vt-card" data-k="${esc(it.subtag)}" data-p="${esc(it.platform || '')}" tabindex="0" role="button" aria-label="Open ${esc(it.title)} inside EduPulse" onclick="epVault.open('${it.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();epVault.open('${it.id}')}">
+  <div class="vt-card-top">
+    ${icon(it)}
+    <span class="vt-card-pbadge">${esc(it.platform || 'Portal')}</span>
     <button type="button" class="vt-pin ${on ? 'on' : ''}" data-pin="${it.id}" aria-pressed="${on}" aria-label="${on ? 'Unpin' : 'Pin'} ${esc(it.title)}" onclick="event.stopPropagation();epVault.pin('${it.id}')"><i class="fa-${on ? 'solid' : 'regular'} fa-star"></i></button>
   </div>
   <h4>${esc(it.title)}</h4>
-  <p class="vt-host"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>External · ${esc(host(it.url))}</p>
-  <div class="vt-meta"><span class="vt-tag">${esc(it.subtag)}</span><span class="vt-badge">${esc(it.badge)}</span></div>
+  ${it.desc ? `<p class="vt-desc">${esc(it.desc)}</p>` : ''}
+  <p class="vt-host"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>${esc(host(it.url))}</p>
+  <div class="vt-meta">
+    <span class="vt-tag">${esc(it.subtag)}</span>
+    <span class="vt-cat">${esc(it.category)}</span>
+    <span class="vt-badge">${esc(it.badge)}</span>
+  </div>
   <div class="vt-actions">
     <button type="button" class="vt-open" tabindex="-1"><span>Open in app</span><i class="fa-solid fa-arrow-right text-[11px]"></i></button>
     <a class="vt-sq" href="${it.url}" target="_blank" rel="noopener noreferrer" title="Open in browser" aria-label="Open ${esc(it.title)} in browser" onclick="event.stopPropagation()"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -13802,7 +15014,7 @@ body:has(.vt-viewer.open) #toast-container{z-index:80!important}
 <div class="vt-stage" id="vtStage">
   <div class="vt-skel" id="vtSkel"><div class="vt-spin"></div><b id="vtSkelT"></b><span id="vtSkelH"></span></div>
   <div class="vt-block" id="vtBlock" hidden></div>
-  <div class="vt-hint" id="vtHint" hidden><span>Blank page or “refused to connect”? Some sites don’t allow in-app viewing.</span><a id="vtHintA" target="_blank" rel="noopener noreferrer">Open in browser</a><button type="button" id="vtHintX" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="vt-hint" id="vtHint" hidden><span>Blank page or "refused to connect"? Some sites don't allow in-app viewing.</span><a id="vtHintA" target="_blank" rel="noopener noreferrer">Open in browser</a><button type="button" id="vtHintX" aria-label="Dismiss"><i class="fa-solid fa-xmark"></i></button></div>
 </div>`;
     document.body.appendChild(d); V.el = d;
     $('vtBack').onclick = $('vtClose').onclick = () => close();
@@ -13815,7 +15027,7 @@ body:has(.vt-viewer.open) #toast-container{z-index:80!important}
     window.addEventListener('popstate', () => { if (V.open) { V.pushed = false; hide(); } });
   }
 
-  function place() { /* sit beside the sidebar so it feels like part of the app */
+  function place() {
     if (!V.el) return;
     const c = document.querySelector('.content');
     const l = (!V.full && c && innerWidth >= 1024) ? Math.max(0, Math.round(c.getBoundingClientRect().left)) : 0;
@@ -13824,7 +15036,7 @@ body:has(.vt-viewer.open) #toast-container{z-index:80!important}
 
   function hop() {
     const pins = LS.get(PK, []), list = ITEMS().slice().sort((a, b) => pins.includes(b.id) - pins.includes(a.id));
-    $('vtHop').innerHTML = list.map(it => `<button type="button" class="vt-hp ${V.cur && V.cur.id === it.id ? 'on' : ''}" data-k="${esc(it.subtag)}" onclick="epVault.open('${it.id}')">${icon(it)}${esc(it.title)}</button>`.replace('class="vt-ico "', 'class="vt-ico sm"')).join('');
+    $('vtHop').innerHTML = list.map(it => `<button type="button" class="vt-hp ${V.cur && V.cur.id === it.id ? 'on' : ''}" data-k="${esc(it.subtag)}" data-p="${esc(it.platform || '')}" onclick="epVault.open('${it.id}')">${icon(it)}${esc(it.title)}</button>`.replace('class="vt-ico "', 'class="vt-ico sm"')).join('');
     const on = $('vtHop').querySelector('.on'); if (on && on.scrollIntoView) { try { on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) {} }
   }
 
@@ -13840,6 +15052,7 @@ body:has(.vt-viewer.open) #toast-container{z-index:80!important}
     V.cur = it; V.forced = !!force;
     const stage = $('vtStage'), h = host(it.url);
     V.el.setAttribute('data-k', it.subtag);
+    V.el.setAttribute('data-p', it.platform || '');
     stage.setAttribute('data-k', it.subtag);
     $('vtVIco').innerHTML = icon(it, 'sm');
     $('vtVTitle').textContent = it.title;
@@ -13852,7 +15065,7 @@ body:has(.vt-viewer.open) #toast-container{z-index:80!important}
     if (!force && blocked(h)) {
       skel.classList.add('off'); prog.className = 'vt-prog';
       block.hidden = false;
-      block.innerHTML = `${icon(it)}<b>${esc(it.title)} can’t open inside the app</b><p>${esc(h)} doesn’t allow other apps to show it, so it has to open in your browser. You can still try it here.</p><div class="vt-brow"><a class="vt-btn pri" href="${it.url}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open in browser</a><button type="button" class="vt-btn" id="vtTry"><i class="fa-solid fa-window-restore"></i> Try in app anyway</button></div>`;
+      block.innerHTML = `${icon(it)}<b>${esc(it.title)} can't open inside the app</b><p>${esc(h)} doesn't allow other apps to show it inside an iframe, so it opens best in your browser.</p><div class="vt-brow"><a class="vt-btn pri" href="${it.url}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open in browser</a><button type="button" class="vt-btn" id="vtTry"><i class="fa-solid fa-window-restore"></i> Try in app anyway</button></div>`;
       $('vtTry').onclick = () => load(it, true);
       return;
     }
@@ -13866,7 +15079,6 @@ body:has(.vt-viewer.open) #toast-container{z-index:80!important}
     f.setAttribute('allow', 'fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write; clipboard-read');
     f.setAttribute('allowfullscreen', '');
     f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-    /* no allow-top-navigation: a portal can never redirect EduPulse itself away */
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads allow-presentation');
     f.addEventListener('load', () => {
       if (V.cur !== it) return;
@@ -13898,8 +15110,14 @@ body:has(.vt-viewer.open) #toast-container{z-index:80!important}
     V.open = false; clearTimeout(V.slow); hideHint();
     V.el.classList.remove('open'); V.cur = null;
     const f = $('vtStage').querySelector('iframe'); if (f) f.remove();
-    if (typeof currentTab !== 'undefined' && currentTab === 'directory') { chips(); window.renderVaultList(); }
+    if (typeof currentTab !== 'undefined' && currentTab === 'directory') {
+      renderPlatformShelf();
+      renderExamFilters();
+      renderTypeFilters();
+      window.renderVaultList();
+    }
   }
+
   function close() {
     if (!V.open) return;
     hide();
@@ -13909,23 +15127,65 @@ body:has(.vt-viewer.open) #toast-container{z-index:80!important}
   function pin(id) {
     let p = LS.get(PK, []);
     const on = !p.includes(id); p = on ? [id].concat(p) : p.filter(x => x !== id); LS.set(PK, p);
-    document.querySelectorAll('[data-pin="' + id + '"]').forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.innerHTML = `<i class="fa-${on ? 'solid' : 'regular'} fa-star"></i>`; });
-    chips();
-    if ((window.currentVaultCat || 'All') === 'Pinned') window.renderVaultList();
+    document.querySelectorAll('[data-pin="' + id + '"]').forEach(b => {
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+      b.innerHTML = `<i class="fa-${on ? 'solid' : 'regular'} fa-star"></i>`;
+    });
+    renderTypeFilters();
+    if (state.type === 'Pinned') window.renderVaultList();
     toast(on ? 'Pinned to the top' : 'Unpinned');
   }
+
   function copy(id) {
     const it = byId(id); if (!it) return;
     const done = () => toast('Link copied to clipboard!');
     try { navigator.clipboard.writeText(it.url).then(done, () => toast('Could not copy', 'warning')); } catch (e) { toast('Could not copy', 'warning'); }
   }
-  function cat(c) { window.currentVaultCat = c; chips(); window.renderVaultList(); }
+
+  function platform(p) {
+    state.platform = p;
+    renderPlatformShelf();
+    window.renderVaultList();
+  }
+
+  function exam(e) {
+    state.exam = e;
+    renderExamFilters();
+    window.renderVaultList();
+  }
+
+  function type(t) {
+    state.type = t;
+    window.currentVaultCat = t;
+    renderTypeFilters();
+    window.renderVaultList();
+  }
+
+  function reset() {
+    state.platform = 'All';
+    state.exam = 'All';
+    state.type = 'All';
+    state.q = '';
+    window.currentVaultCat = 'All';
+    const inp = $('vaultSearchInput'); if (inp) inp.value = '';
+    renderPlatformShelf();
+    renderExamFilters();
+    renderTypeFilters();
+    window.renderVaultList();
+    toast('Filters reset to show all portals');
+  }
+
+  // Backwards compatibility for legacy calls
+  function cat(c) {
+    type(c);
+  }
 
   /* leaving the Vault (sidebar, shortcuts, palette) closes the viewer */
   const _sw = window.switchTab;
   if (typeof _sw === 'function') window.switchTab = function () { if (V.open) close(); return _sw.apply(this, arguments); };
 
-  window.epVault = { render, open, close, pin, copy, cat };
+  window.epVault = { render, open, close, pin, copy, cat, platform, exam, type, reset };
 })();
 </script>
 
@@ -20434,27 +21694,956 @@ const TOTAL_CHAPTERS = Object.values(data).reduce((n, l) => n + l.length, 0);
 
 // Structured Vault Resources Array
 const RESOURCE_VAULT_ITEMS = [
-  { id: "sp999", title: "Allen NEET Portal", category: "JEE & NEET", subtag: "Batches", badge: "StudyPanda", url: "http://Amity18.carrd.co" },
-  { id: "sp99", title: "Allen JEE Hub", category: "JEE", subtag: "Batches", badge: "JEE", url: "https://dusra-aur.github.io/alien-jaddu//" },
-  { id: "sp0", title: "Unacademy Portal", category: "JEE & NEET", subtag: "Batches", badge: "Unacademy", url: "http://studyuk.online" },
-  { id: "sp1", title: "StudyPanda Live", category: "JEE & NEET", subtag: "Batches", badge: "StudyPanda", url: "https://studypanda.live/" },
-  { id: "jn1", title: "Allen Test Series", category: "JEE & NEET", subtag: "Tests", badge: "Allen Tests", url: "http://test.neetxnoah1.workers.dev" },
-  { id: "jn2", title: "Pikachu PW Books", category: "JEE & NEET", subtag: "Books", badge: "PW Books", url: "https://pikachu-books.vercel.app/" },
-  { id: "jn3", title: "PW Thor Engine", category: "JEE & NEET", subtag: "Batches", badge: "PW Batches", url: "https://pwthor.live" },
-  { id: "jn5", title: "Pikachu CBT Tests", category: "JEE & NEET", subtag: "Tests", badge: "CBT Portal", url: "https://pikachuxcbt.vercel.app/" },
-  { id: "jn6", title: "PDF to CBT Converter", category: "JEE & NEET", subtag: "Tests", badge: "CBT Converter", url: "http://newtcbt.vercel.app" },
-  { id: "jn7", title: "Pikachu JEE CBT (PYQs)", category: "JEE & NEET", subtag: "PYQs", badge: "JEE PYQs", url: "https://pikachu-jee-cbt.vercel.app/" },
-  { id: "jn8", title: "Marks App (MathonGo)", category: "JEE & NEET", subtag: "PYQs", badge: "PYQ App", url: "https://web.getmarks.app/" },
-  { id: "jn10", title: "Delta Study Portal", category: "JEE & NEET", subtag: "Batches", badge: "Reddit Pick", url: "https://deltastudy.site" },
-  { id: "jn11", title: "Ved Study Hub", category: "JEE & NEET", subtag: "Batches", badge: "Free Batches", url: "https://vedstudy.site" },
-  { id: "jn13", title: "PW4Free Portal", category: "JEE & NEET", subtag: "Batches", badge: "Keyless Player", url: "https://pw4free.com" },
-  { id: "pwe1", title: "PW Eduvibe CC Portal", category: "JEE & NEET", subtag: "Batches", badge: "Eduvibe", url: "https://pw.eduvibe.cc.cd/" },
-  { id: "ev1", title: "Eduvibe Hub", category: "JEE & NEET", subtag: "Batches", badge: "Eduvibe", url: "https://eduvibe.cc.cd/" },
-  { id: "rd1", title: "Anna's Archive Library", category: "Free Books", subtag: "Books", badge: "Shadow Library", url: "https://annas-archive.org/" },
-  { id: "rd2", title: "FMHY Educational Megathread", category: "Productivity", subtag: "Books", badge: "Megathread", url: "https://fmhy.net/edupiracy" },
-  { id: "26", title: "Perplexity AI Copilot", category: "AI & Study", subtag: "AI", badge: "Free Tier", url: "https://www.perplexity.ai" },
-  { id: "cd3", title: "GitHub Developer Ecosystem", category: "Coding & Tech", subtag: "Books", badge: "Version Control", url: "https://github.com/" },
-  { id: "fun1", title: "Wotaku Wiki Hub", category: "Fun & Media", subtag: "Fun", badge: "Wotaku", url: "https://wotaku.wiki/" }
+  {
+    "id": "su-sarvam-1",
+    "title": "CodeXStudys Sarvam",
+    "platform": "Sarvam",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Kota 2026",
+    "desc": "Sarvam Institute Kota batch lectures & chapter playlists",
+    "url": "https://codexstudys.cc.cd/sarvam/"
+  },
+  {
+    "id": "su-sarvam-2",
+    "title": "Sarvamcc2026 Portal",
+    "platform": "Sarvam",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Free \u00b7 No Login",
+    "desc": "Web player for Sarvam Kota 2026 crash course & regular batches",
+    "url": "https://sarvamcc2026.netlify.app/"
+  },
+  {
+    "id": "su-sarvam-3",
+    "title": "Sarvam Kota 2026",
+    "platform": "Sarvam",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Live Player",
+    "desc": "Direct batch streaming portal for Class 11, 12 and Dropper",
+    "url": "https://sarvamkota26.netlify.app/"
+  },
+  {
+    "id": "su-sarvam-4",
+    "title": "Sarvam Institute Telegram",
+    "platform": "Sarvam",
+    "category": "NEET & JEE",
+    "subtag": "Community",
+    "badge": "Telegram",
+    "desc": "Official community channel for Sarvam Kota lecture notes, DPPs and PDFs",
+    "url": "https://t.me/Sarvaminstitutekota"
+  },
+  {
+    "id": "su-hub-main",
+    "title": "Study Universe Free Course Hub",
+    "platform": "Study Universe",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Hub Portal",
+    "desc": "Study Universe central repository of free courses, books and batches",
+    "url": "https://studyuniverse.vercel.app/free-course#sarvam"
+  },
+  {
+    "id": "su-hub-tg",
+    "title": "Study Universe Telegram Community",
+    "platform": "Study Universe",
+    "category": "NEET & JEE",
+    "subtag": "Community",
+    "badge": "Telegram",
+    "desc": "Daily updates, free doubt resolution, notes, PDFs and live links",
+    "url": "https://t.me/studyunivarse"
+  },
+  {
+    "id": "su-hub-yt",
+    "title": "Study Universe Lectures (YouTube)",
+    "platform": "Study Universe",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "YouTube Live",
+    "desc": "Free video lectures, chapter marathons and concept explanations",
+    "url": "https://youtube.com/@tejalwarrior?si=zylX-EjorxYRwdmu"
+  },
+  {
+    "id": "sp999",
+    "title": "Allen NEET Portal",
+    "platform": "Allen",
+    "category": "NEET",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "Allen Career Institute NEET batch mirrors and study portals",
+    "url": "http://Amity18.carrd.co"
+  },
+  {
+    "id": "sp99",
+    "title": "Allen JEE Hub",
+    "platform": "Allen",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "JEE Kota",
+    "desc": "Allen JEE Main and Advanced lectures, notes and sheets",
+    "url": "https://dusra-aur.github.io/alien-jaddu//"
+  },
+  {
+    "id": "jn1",
+    "title": "Allen Test Series Portal",
+    "platform": "Allen",
+    "category": "NEET & JEE",
+    "subtag": "Tests",
+    "badge": "Test Series",
+    "desc": "Allen Major and Minor test papers with answer keys",
+    "url": "http://test.neetxnoah1.workers.dev"
+  },
+  {
+    "id": "su-allen-1",
+    "title": "Allen Kota Test CBT",
+    "platform": "Allen",
+    "category": "NEET & JEE",
+    "subtag": "Tests",
+    "badge": "CBT Mocks",
+    "desc": "Online CBT test portal for Allen Kota test series",
+    "url": "https://allenkotatest.netlify.app/"
+  },
+  {
+    "id": "su-allen-2",
+    "title": "CodeXStudys Allen",
+    "platform": "Allen",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Kota Batches",
+    "desc": "Stream Allen Kota classroom lectures and revision modules",
+    "url": "https://codexstudys.cc.cd/allen/"
+  },
+  {
+    "id": "su-allen-3",
+    "title": "NextHope Allen Hub",
+    "platform": "Allen",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Free Mirror",
+    "desc": "Fast mirror for Allen Kota study material and batch player",
+    "url": "https://nexthope.cc.cd/Allen/"
+  },
+  {
+    "id": "su-allen-4",
+    "title": "StreamFiles Allen Drive",
+    "platform": "Allen",
+    "category": "NEET & JEE",
+    "subtag": "Books",
+    "badge": "PDFs & Sheets",
+    "desc": "Allen Kota modules, race sheets, exercise solutions and PDFs",
+    "url": "https://others.streamfiles.eu.org/allen/"
+  },
+  {
+    "id": "su-allen-5",
+    "title": "PW Nexus Allen Portal",
+    "platform": "Allen",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Nexus Mirror",
+    "desc": "PW Nexus gateway to Allen Kota recorded lectures and batches",
+    "url": "https://pwnexus.eu.cc/allen"
+  },
+  {
+    "id": "jn3",
+    "title": "PW Thor Engine",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "PW Batches",
+    "desc": "Dedicated PW high-speed player engine for Yakeen, Lakshya & Arjuna",
+    "url": "https://pwthor.live"
+  },
+  {
+    "id": "pwe1",
+    "title": "PW Eduvibe CC Portal",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "EduVibe CC",
+    "desc": "Direct EduVibe cloud portal for all Physics Wallah batches",
+    "url": "https://pw.eduvibe.cc.cd/"
+  },
+  {
+    "id": "ev1",
+    "title": "Eduvibe Hub",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Multi-Batch",
+    "desc": "Full EduVibe batch explorer with timetable, DPPs and videos",
+    "url": "https://eduvibe.cc.cd/"
+  },
+  {
+    "id": "jn2",
+    "title": "Pikachu PW Books",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Books",
+    "badge": "PW Books",
+    "desc": "Complete collection of Physics Wallah module books and solutions",
+    "url": "https://pikachu-books.vercel.app/"
+  },
+  {
+    "id": "jn13",
+    "title": "PW4Free Portal",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Keyless Player",
+    "desc": "Keyless, ad-free web player for Physics Wallah lectures",
+    "url": "https://pw4free.com"
+  },
+  {
+    "id": "su-pw-1",
+    "title": "PW ExamCrushers",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Fast Mirror",
+    "desc": "ExamCrushers web portal for all PW batches with daily DPP tracker",
+    "url": "http://pw.examcrushers.in/"
+  },
+  {
+    "id": "su-pw-2",
+    "title": "PWSphere Player",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Vercel App",
+    "desc": "Lightweight PWSphere web player for live and recorded sessions",
+    "url": "http://pwsphere.vercel.app/"
+  },
+  {
+    "id": "su-pw-3",
+    "title": "CodeXStudys PW",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "CodeX Hub",
+    "desc": "CodeXStudys PW batch viewer with topic-wise video listings",
+    "url": "https://codexstudys.cc.cd/pw/"
+  },
+  {
+    "id": "su-pw-4",
+    "title": "CodeXStudys PW Books",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Books",
+    "badge": "PW Modules",
+    "desc": "PDF library of all PW books, study material and practice sheets",
+    "url": "https://codexstudys.cc.cd/pw/books/"
+  },
+  {
+    "id": "su-pw-5",
+    "title": "EduZex PW Batches",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Pages Dev",
+    "desc": "EduZex cloud mirror with chapter tests and batch schedules",
+    "url": "https://eduzex-pw.pages.dev/batches"
+  },
+  {
+    "id": "su-pw-6",
+    "title": "Invalid Study PW",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "No Login",
+    "desc": "Stream PW lectures with no credentials required",
+    "url": "https://invalidstudy.vercel.app/PW"
+  },
+  {
+    "id": "su-pw-7",
+    "title": "NextHope PW Hub",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Cloud Hub",
+    "desc": "NextHope CDN mirror for PW video lessons and slides",
+    "url": "https://nexthope.cc.cd/PW/"
+  },
+  {
+    "id": "su-pw-8",
+    "title": "Nexus Learnings PW",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "AI Studio",
+    "desc": "Nexus Learnings PW batch interface with speed controls and notes",
+    "url": "https://nexuslearnings.ai.studio/pw"
+  },
+  {
+    "id": "su-pw-9",
+    "title": "StudyPanda PW Live",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "StudyPanda high-speed PW streaming player",
+    "url": "https://physicswalla.studypanda.live/auth"
+  },
+  {
+    "id": "su-pw-10",
+    "title": "Thunder Study PW",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Thunder Player",
+    "desc": "Thunder Study PW portal with minimal buffering and chapter bookmarks",
+    "url": "https://physicswallah.thunderstudy.site/auth"
+  },
+  {
+    "id": "su-pw-11",
+    "title": "PrepPro PW Network",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "PrepPro",
+    "desc": "PrepPro batch directory for PW 11th, 12th, and Repeater batches",
+    "url": "https://preppronetworkpw.xyz/study/batches"
+  },
+  {
+    "id": "su-pw-12",
+    "title": "Delta Verse PW",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Delta Verse",
+    "desc": "Delta Verse comprehensive PW portal with multi-stream support",
+    "url": "https://pw.delta-verse.xyz/study/batches"
+  },
+  {
+    "id": "su-pw-13",
+    "title": "StudyBear PW Portal",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyBear",
+    "desc": "StudyBear PW batch interface with clean dark mode",
+    "url": "https://pw.studybear.study/study/batches"
+  },
+  {
+    "id": "su-pw-14",
+    "title": "PW Marco Batches",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Marco Mirror",
+    "desc": "PW Marco player with direct video download links and lecture notes",
+    "url": "https://pwmarco.xyz/study/batches"
+  },
+  {
+    "id": "su-pw-15",
+    "title": "PWX Infinite Practice",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Tests",
+    "badge": "CBT Drill",
+    "desc": "PW Infinite practice portal with question generator & timed CBT",
+    "url": "https://pwx.pages.dev/batch/infinite-practice"
+  },
+  {
+    "id": "su-pw-16",
+    "title": "PWX Books Library",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Books",
+    "badge": "Pages Dev",
+    "desc": "Full library of PW books and solution keys hosted on Cloudflare Pages",
+    "url": "https://pwxbooks.pages.dev/"
+  },
+  {
+    "id": "su-pw-17",
+    "title": "LearnX PW Batches",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "LearnX",
+    "desc": "LearnX PW batch dashboard with lecture progress tracking",
+    "url": "https://www.learnxpw.site/study/batches"
+  },
+  {
+    "id": "su-pw-18",
+    "title": "ScholarVerse PW",
+    "platform": "PW",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "ScholarVerse",
+    "desc": "ScholarVerse collection of PW Yakeen, Arjuna, and Prayas batches",
+    "url": "https://thescholarverse.in/study/pw/batches"
+  },
+  {
+    "id": "su-nt-1",
+    "title": "NextToppers ExamCrushers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "ExamCrushers",
+    "desc": "Next Toppers official batches player mirror for JEE, NEET & Class 11-12",
+    "url": "http://nexttoppers.examcrushers.in/"
+  },
+  {
+    "id": "su-nt-2",
+    "title": "NT MTaiirus Hub",
+    "platform": "Next Toppers",
+    "category": "Boards (11-12)",
+    "subtag": "Batches",
+    "badge": "Live Stream",
+    "desc": "NT high-performance streaming server with daily lecture updates",
+    "url": "http://nt.mtaiirus.site/"
+  },
+  {
+    "id": "su-nt-3",
+    "title": "NT Rex App",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Lovable App",
+    "desc": "Clean modern player for Next Toppers video lectures and DPPs",
+    "url": "https://nt-rex.lovable.app/"
+  },
+  {
+    "id": "su-nt-4",
+    "title": "CodeXStudys Next Toppers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "CodeX Hub",
+    "desc": "CodeXStudys mirror for Next Toppers live classroom courses",
+    "url": "https://nt.codexstudys.cc.cd/"
+  },
+  {
+    "id": "su-nt-5",
+    "title": "DeltaStudy Next Toppers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "DeltaStudy",
+    "desc": "DeltaStudy player for Next Toppers full-length lectures",
+    "url": "https://deltastudy.fun/nexttoppers"
+  },
+  {
+    "id": "su-nt-6",
+    "title": "NextMate Next Toppers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "NextMate",
+    "desc": "NextMate web app with Next Toppers video library & notes",
+    "url": "https://nexttoppers.nextmate.site/"
+  },
+  {
+    "id": "su-nt-7",
+    "title": "EduVibe Next Toppers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "EduVibe",
+    "desc": "EduVibe platform integration for Next Toppers courses",
+    "url": "https://nt.eduvibe.cc.cd/"
+  },
+  {
+    "id": "su-nt-8",
+    "title": "StreamFiles Next Toppers",
+    "platform": "Next Toppers",
+    "category": "Boards (11-12)",
+    "subtag": "Books",
+    "badge": "PDF Drive",
+    "desc": "Next Toppers study materials, notes and question sheets",
+    "url": "https://nt.streamfiles.eu.org/"
+  },
+  {
+    "id": "su-nt-9",
+    "title": "Thunder Study NT",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Thunder Player",
+    "desc": "Thunder Study lightning-fast portal for Next Toppers lectures",
+    "url": "https://nt.thunderstudy.site/"
+  },
+  {
+    "id": "su-nt-10",
+    "title": "ScholarVerse Next Toppers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "ScholarVerse",
+    "desc": "ScholarVerse indexed directory of Next Toppers batches",
+    "url": "https://thescholarverse.in/study/nexttoppers"
+  },
+  {
+    "id": "su-nt-11",
+    "title": "StudyPanda Next Toppers",
+    "platform": "Next Toppers",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "StudyPanda mirror for all Next Toppers classroom recordings",
+    "url": "https://www.studypanda.live/nexttoppers"
+  },
+  {
+    "id": "su-mj-1",
+    "title": "CodeXStudys Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "CodeX Hub",
+    "desc": "Mission Jeet complete batches, DPPs and test discussions",
+    "url": "https://codexstudys.cc.cd/mj/"
+  },
+  {
+    "id": "su-mj-2",
+    "title": "DeltaStudy Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "DeltaStudy",
+    "desc": "DeltaStudy web player for Mission Jeet NEET & JEE batches",
+    "url": "https://deltastudy.fun/missionjeet"
+  },
+  {
+    "id": "su-mj-3",
+    "title": "EduZex Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "EduZex",
+    "desc": "EduZex high-speed streaming server for Mission Jeet",
+    "url": "https://eduzex.is-great.org/mj/"
+  },
+  {
+    "id": "su-mj-4",
+    "title": "Mission Jeet AI Studio",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "AI Studio",
+    "desc": "Mission Jeet batches on AI Studio with chapter indexing",
+    "url": "https://missionjeet.ai.studio/study/batches"
+  },
+  {
+    "id": "su-mj-5",
+    "title": "StudyBison Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyBison",
+    "desc": "StudyBison mirror for Mission Jeet video lectures",
+    "url": "https://mj-studybison.space-z.ai/#/"
+  },
+  {
+    "id": "su-mj-6",
+    "title": "EduVibe Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "EduVibe",
+    "desc": "EduVibe platform portal for Mission Jeet batch enrollment",
+    "url": "https://mj.eduvibe.cc.cd/"
+  },
+  {
+    "id": "su-mj-7",
+    "title": "StreamFiles Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Books",
+    "badge": "PDFs & DPPs",
+    "desc": "Mission Jeet assignment PDFs, class notes and test papers",
+    "url": "https://mj.streamfiles.eu.org/"
+  },
+  {
+    "id": "su-mj-8",
+    "title": "StudyPanda Mission Jeet",
+    "platform": "Mission Jeet",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "StudyPanda full streaming portal for Mission Jeet",
+    "url": "https://www.studypanda.live/missionjeet"
+  },
+  {
+    "id": "sp0",
+    "title": "Unacademy Portal",
+    "platform": "Unacademy",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyUK",
+    "desc": "Unacademy Plus and Iconic batch recordings and notes portal",
+    "url": "http://studyuk.online"
+  },
+  {
+    "id": "su-un-1",
+    "title": "CodeXStudys Unacademy",
+    "platform": "Unacademy",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "CodeX Hub",
+    "desc": "CodeXStudys gateway for Unacademy online batches and educators",
+    "url": "https://codexstudys.cc.cd/un/"
+  },
+  {
+    "id": "su-un-2",
+    "title": "CodeXStudys UN Offline",
+    "platform": "Unacademy",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Kota Offline",
+    "desc": "Unacademy Kota centre offline classroom recordings and sheets",
+    "url": "https://codexstudys.cc.cd/unoffline/"
+  },
+  {
+    "id": "su-un-3",
+    "title": "NextHope Unacademy",
+    "platform": "Unacademy",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "NextHope",
+    "desc": "NextHope mirror for Unacademy Plus top educator lectures",
+    "url": "https://nexthope.cc.cd/unacademy/"
+  },
+  {
+    "id": "su-un-4",
+    "title": "PW Nexus Unacademy Offline",
+    "platform": "Unacademy",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Offline Centre",
+    "desc": "PW Nexus hub for Unacademy offline Kota centre lectures",
+    "url": "https://pwnexus.eu.cc/unacademy-offline"
+  },
+  {
+    "id": "su-un-5",
+    "title": "Unacademy Test CBT",
+    "platform": "Unacademy",
+    "category": "NEET & JEE",
+    "subtag": "Tests",
+    "badge": "CBT Mocks",
+    "desc": "Unacademy simulated CBT mock tests for NEET & JEE",
+    "url": "https://unacademytest.netlify.app/"
+  },
+  {
+    "id": "su-un-6",
+    "title": "Unacademy NEET Offline",
+    "platform": "Unacademy",
+    "category": "NEET",
+    "subtag": "Batches",
+    "badge": "NEET Offline",
+    "desc": "Dedicated portal for Unacademy NEET offline classroom batches",
+    "url": "https://unacademy-neet-offline.vercel.app/"
+  },
+  {
+    "id": "su-un-7",
+    "title": "Unacademy JEE Offline",
+    "platform": "Unacademy",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "JEE Offline",
+    "desc": "Dedicated portal for Unacademy JEE offline classroom batches",
+    "url": "https://unacademy-jee-offline.vercel.app/"
+  },
+  {
+    "id": "su-vb-1",
+    "title": "MTaiirus Vibrant Kota",
+    "platform": "Vibrant",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "Kota Directors",
+    "desc": "Vibrant Academy Kota legendary directors lectures for JEE Advanced",
+    "url": "http://mtaiirus.pages.dev/vb"
+  },
+  {
+    "id": "su-vb-2",
+    "title": "CodeXStudys Vibrant",
+    "platform": "Vibrant",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "CodeX Hub",
+    "desc": "CodeXStudys mirror for Vibrant Academy Kota classroom sheets & videos",
+    "url": "https://codexstudys.cc.cd/vb/"
+  },
+  {
+    "id": "su-vb-3",
+    "title": "DeltaStudy Vibrant",
+    "platform": "Vibrant",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "DeltaStudy",
+    "desc": "DeltaStudy web player for Vibrant Academy video lectures",
+    "url": "https://deltastudy.fun/vibrant"
+  },
+  {
+    "id": "su-vb-4",
+    "title": "StudyPanda Vibrant Live",
+    "platform": "Vibrant",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "StudyPanda mirror for Vibrant Academy Kota batches",
+    "url": "https://studypanda.live/vibrant"
+  },
+  {
+    "id": "su-vb-5",
+    "title": "NextMate Vibrant",
+    "platform": "Vibrant",
+    "category": "JEE",
+    "subtag": "Batches",
+    "badge": "NextMate",
+    "desc": "NextMate streaming portal for Vibrant Academy courses",
+    "url": "https://vibrant.nextmate.site/"
+  },
+  {
+    "id": "su-rwa-1",
+    "title": "RWA EduLearnX Portal",
+    "platform": "RWA",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "Govt Exam",
+    "desc": "Rojgar With Ankit batches for SSC CGL, CHSL, GD and UP Police",
+    "url": "http://rwa-edulearnx.netlify.app/"
+  },
+  {
+    "id": "su-rwa-2",
+    "title": "CodeXStudys RWA",
+    "platform": "RWA",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "CodeX Hub",
+    "desc": "CodeXStudys portal for all RWA competitive exam courses",
+    "url": "https://codexstudys.cc.cd/rwa/"
+  },
+  {
+    "id": "su-rwa-3",
+    "title": "DeltaStudy RWA",
+    "platform": "RWA",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "DeltaStudy",
+    "desc": "DeltaStudy player for Rojgar With Ankit video lessons",
+    "url": "https://deltastudy.fun/rojgarwithankit"
+  },
+  {
+    "id": "su-rwa-4",
+    "title": "Rojgar With Ankit Direct",
+    "platform": "RWA",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "Vercel App",
+    "desc": "Fast web player for RWA daily batches and mock analysis",
+    "url": "https://rojgarwithankitt.vercel.app/"
+  },
+  {
+    "id": "su-rwa-5",
+    "title": "StudyPanda RWA Live",
+    "platform": "RWA",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "StudyPanda portal for RWA SSC and State exam batches",
+    "url": "https://www.studypanda.live/rwa"
+  },
+  {
+    "id": "su-sf-1",
+    "title": "Science & Fun DeltaStudy",
+    "platform": "Science & Fun",
+    "category": "Boards (11-12)",
+    "subtag": "Batches",
+    "badge": "Class 9-12",
+    "desc": "Science & Fun complete board prep batches by Ashu Sir & team",
+    "url": "https://deltastudy.fun/scienceandfun"
+  },
+  {
+    "id": "su-sf-2",
+    "title": "Science & Fun Space-Z",
+    "platform": "Science & Fun",
+    "category": "Boards (11-12)",
+    "subtag": "Batches",
+    "badge": "Space-Z",
+    "desc": "Science & Fun interactive portal with video animations and notes",
+    "url": "https://science-and-fun.space-z.ai/"
+  },
+  {
+    "id": "su-sf-3",
+    "title": "StudyPanda Science & Fun",
+    "platform": "Science & Fun",
+    "category": "Boards (11-12)",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "StudyPanda mirror for Science & Fun Class 9th, 10th, 11th & 12th",
+    "url": "https://www.studypanda.live/scienceandfun"
+  },
+  {
+    "id": "su-kg-1",
+    "title": "Khan Global Studies Hub",
+    "platform": "Khan Global",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "Khan Sir",
+    "desc": "Khan Global Studies batches for UPSC, BPSC, SSC and General Studies",
+    "url": "https://khanglobal.vercel.app/"
+  },
+  {
+    "id": "su-kg-2",
+    "title": "PW Nexus Khan Global",
+    "platform": "Khan Global",
+    "category": "SSC & Govt",
+    "subtag": "Batches",
+    "badge": "PW Nexus",
+    "desc": "PW Nexus mirror for Khan Global Studies recorded lectures",
+    "url": "https://pwnexus.eu.cc/khan-global"
+  },
+  {
+    "id": "su-ac-1",
+    "title": "Apna College NextMate",
+    "platform": "Apna College",
+    "category": "Coding & Tech",
+    "subtag": "Coding",
+    "badge": "Alpha & Delta",
+    "desc": "Apna College complete Java DSA, Alpha, Sigma and Web Dev Delta",
+    "url": "https://apnaclg.nextmate.site/"
+  },
+  {
+    "id": "su-ac-2",
+    "title": "Delta Verse Apna College",
+    "platform": "Apna College",
+    "category": "Coding & Tech",
+    "subtag": "Coding",
+    "badge": "Full Stack",
+    "desc": "Delta Verse full web development and DSA course player",
+    "url": "https://delta-verse.xyz/apnacollege"
+  },
+  {
+    "id": "su-ac-3",
+    "title": "PW Nexus Apna College",
+    "platform": "Apna College",
+    "category": "Coding & Tech",
+    "subtag": "Coding",
+    "badge": "Nexus Mirror",
+    "desc": "PW Nexus mirror for Apna College programming batches",
+    "url": "https://pwnexus.eu.cc/apna-college"
+  },
+  {
+    "id": "jn8",
+    "title": "Marks App (MathonGo)",
+    "platform": "Study Tools",
+    "category": "NEET & JEE",
+    "subtag": "PYQs",
+    "badge": "PYQ App",
+    "desc": "Comprehensive chapterwise PYQ practice app for JEE Main, Adv and NEET",
+    "url": "https://web.getmarks.app/"
+  },
+  {
+    "id": "jn5",
+    "title": "Pikachu CBT Tests",
+    "platform": "Study Tools",
+    "category": "NEET & JEE",
+    "subtag": "Tests",
+    "badge": "CBT Portal",
+    "desc": "Full mock test simulation environment with instant scorecard",
+    "url": "https://pikachuxcbt.vercel.app/"
+  },
+  {
+    "id": "jn7",
+    "title": "Pikachu JEE CBT (PYQs)",
+    "platform": "Study Tools",
+    "category": "JEE",
+    "subtag": "PYQs",
+    "badge": "JEE PYQs",
+    "desc": "Computer-based test simulation strictly for JEE past year questions",
+    "url": "https://pikachu-jee-cbt.vercel.app/"
+  },
+  {
+    "id": "jn6",
+    "title": "PDF to CBT Converter",
+    "platform": "Study Tools",
+    "category": "NEET & JEE",
+    "subtag": "Tests",
+    "badge": "CBT Converter",
+    "desc": "Convert any question paper PDF directly into an interactive CBT quiz",
+    "url": "http://newtcbt.vercel.app"
+  },
+  {
+    "id": "sp1",
+    "title": "StudyPanda Live Multi-Hub",
+    "platform": "Study Tools",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "StudyPanda",
+    "desc": "Multi-platform live batch mirror connecting top coaching institutes",
+    "url": "https://studypanda.live/"
+  },
+  {
+    "id": "jn10",
+    "title": "Delta Study Portal",
+    "platform": "Study Tools",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Reddit Pick",
+    "desc": "Community-curated free study material and batch directory",
+    "url": "https://deltastudy.site"
+  },
+  {
+    "id": "jn11",
+    "title": "Ved Study Hub",
+    "platform": "Study Tools",
+    "category": "NEET & JEE",
+    "subtag": "Batches",
+    "badge": "Free Batches",
+    "desc": "Free batches aggregator with study plans and chapter tracking",
+    "url": "https://vedstudy.site"
+  },
+  {
+    "id": "rd1",
+    "title": "Anna's Archive Library",
+    "platform": "Study Tools",
+    "category": "Free Books",
+    "subtag": "Books",
+    "badge": "Shadow Library",
+    "desc": "Largest open-access library for medical, science and engineering books",
+    "url": "https://annas-archive.org/"
+  },
+  {
+    "id": "rd2",
+    "title": "FMHY Educational Megathread",
+    "platform": "Study Tools",
+    "category": "Productivity",
+    "subtag": "Books",
+    "badge": "Megathread",
+    "desc": "Vetted directory of free educational and study resources",
+    "url": "https://fmhy.net/edupiracy"
+  },
+  {
+    "id": "26",
+    "title": "Perplexity AI Copilot",
+    "platform": "Study Tools",
+    "category": "AI & Study",
+    "subtag": "AI",
+    "badge": "Free Tier",
+    "desc": "AI search engine for deep concept explanations with citations",
+    "url": "https://www.perplexity.ai"
+  },
+  {
+    "id": "cd3",
+    "title": "GitHub Developer Ecosystem",
+    "platform": "Study Tools",
+    "category": "Coding & Tech",
+    "subtag": "Coding",
+    "badge": "Code & Git",
+    "desc": "Open-source code repositories, development tools and learning projects",
+    "url": "https://github.com/"
+  },
+  {
+    "id": "fun1",
+    "title": "Wotaku Wiki Hub",
+    "platform": "Study Tools",
+    "category": "Fun & Media",
+    "subtag": "Community",
+    "badge": "Media Hub",
+    "desc": "Curated entertainment, relaxation and community index",
+    "url": "https://wotaku.wiki/"
+  }
 ];
 let currentTab = 'dashboard', previousTab = 'dashboard', subject = 'Biology';
 let userProgress = StorageModule.get(STORAGE_KEYS.progress, {});
