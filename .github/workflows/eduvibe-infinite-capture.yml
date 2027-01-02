@@ -32,13 +32,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'recon = locate the request gate; collect = generate headers + capture questions'
+        description: 'recon = locate the request gate; collect = generate headers + capture questions; probe = auth bypass discovery'
         required: true
         default: 'recon'
         type: choice
         options:
           - recon
           - collect
+          - probe
       batchId:
         description: 'PW batchId'
         required: false
