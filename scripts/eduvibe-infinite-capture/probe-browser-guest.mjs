@@ -96,12 +96,14 @@ async function main() {
     page.on('response', async (res) => {
       try {
         const ct = res.headers()['content-type'] || '';
-        if (ct.includes('application/json')) {
+        if (ct.includes('application/json') && !res.url().includes('cdn-cgi')) {
           const url = res.url();
-          if (url.includes('auth') || url.includes('bypass') || url.includes('token') || url.includes('session')) {
-            const body = await res.text();
-            if (body && body.length < 5000) {
-              networkTokens.push({ url: url.slice(0, 120), status: res.status(), body: body.slice(0, 300) });
+          const body = await res.text();
+          if (body && body.length < 50000) {
+            const hasToken = body.includes('token') || body.includes('TOKEN') || body.includes('accessToken') || body.includes('jwt') || body.includes('sessionId') || body.includes('userToken');
+            if (hasToken || url.includes('auth') || url.includes('bypass') || url.includes('token') || url.includes('session')) {
+              networkTokens.push({ url: url.slice(0, 120), status: res.status(), hasToken, body: body.slice(0, 500) });
+              if (hasToken) log(`Network response with token: ${url}`);
             }
           }
         }
@@ -224,20 +226,24 @@ async function main() {
     log(`Found ${guestClicks.length} potential guest buttons:`);
     for (const c of guestClicks) log(`  ${c.tag}: "${c.text}" (class: ${c.class})`);
 
-    // Try clicking the first guest-like button
+    // Try clicking the "Guest Access (Bypass)" button specifically
     if (guestClicks.length > 0) {
-      log('Clicking first guest-like button...');
-      await page.evaluate(() => {
-        const els = document.querySelectorAll('button, a, [role="button"], [role="link"], div[role], span');
-        for (const el of els) {
-          const text = (el.textContent || '').trim().toLowerCase();
-          if (/guest|skip|continue|enter|visit|try|start/.test(text) && text.length < 60) {
-            el.click();
-            return text;
+      log('Clicking "Guest Access (Bypass)" button...');
+      const clicked = await page.evaluate(() => {
+        let btn = document.querySelector('.uBTNeD');
+        if (!btn) {
+          const els = document.querySelectorAll('button, a, [role="button"]');
+          for (const el of els) {
+            const text = (el.textContent || '').trim().toLowerCase();
+            if (text.includes('guest') && text.includes('bypass')) { btn = el; break; }
+            if (text === 'guest access') { btn = el; break; }
           }
         }
+        if (btn) { btn.click(); return (btn.textContent || '').trim(); }
+        return null;
       });
-      await new Promise(r => setTimeout(r, 5000));
+      log(`  Clicked: "${clicked}"`);
+      await new Promise(r => setTimeout(r, 8000));
 
       // Re-check localStorage after click
       const lsAfter = await page.evaluate(() => {
@@ -249,10 +255,21 @@ async function main() {
         return result;
       });
       results.localStorageAfterClick = lsAfter;
-      if (lsAfter['TOKEN'] && !results.token) {
+      log(`localStorage after click keys: ${Object.keys(lsAfter).join(', ')}`);
+      if (lsAfter['TOKEN']) {
         results.token = lsAfter['TOKEN'];
         log(`*** TOKEN FOUND after guest click (${results.token.length} chars) ***`);
       }
+
+      // Check if the page changed
+      const afterClick = await page.evaluate(() => ({
+        title: document.title,
+        url: window.location.href,
+        text: document.body?.innerText?.slice(0, 500) || '',
+      }));
+      results.afterClickPage = afterClick;
+      log(`After click: title="${afterClick.title}", url="${afterClick.url}"`);
+      log(`After click text: ${afterClick.text.slice(0, 200)}`);
     }
 
     // Try navigating to the auth page directly to trigger guest bypass
