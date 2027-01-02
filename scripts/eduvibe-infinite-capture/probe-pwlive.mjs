@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Probe http://pwlive.pages.dev — a Cloudflare Pages deployment that may
-// expose the EduVibe app with a different auth path not IP-blocked like
-// auth.penpencil.cc.cd. Investigates page content, guest mode, tokens,
-// and the API endpoints the app calls.
+// Probe http://pw.live — investigate whether this domain exposes the EduVibe
+// app or auth API with a different auth path not IP-blocked like
+// auth.penpencil.cc.cd. Checks page content, guest mode, tokens, and
+// the API endpoints the app calls.
 // Runs in GitHub Actions where Chromium is available.
 
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { gateHeaders } from './header-solver.mjs';
 
-const TARGET = 'http://pwlive.pages.dev';
+const TARGET = 'http://pw.live';
 
 async function main() {
   mkdirSync('eduvibe-recon', { recursive: true });
