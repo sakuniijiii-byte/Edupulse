@@ -50,7 +50,14 @@ async function main() {
       headless: 'new',
       executablePath: chromePath || undefined,
       channel: chromePath ? undefined : 'stable',
-      args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+      args: [
+        '--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage',
+        '--disable-blink-features=AutomationControlled',
+        '--disable-features=IsolateOrigins,site-per-process',
+        '--disable-extensions',
+        '--window-size=1920,1080',
+        '--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      ],
     });
   } catch (e) {
     log(`Browser launch failed: ${e.message}`);
@@ -71,6 +78,14 @@ async function main() {
 
   try {
     const page = await browser.newPage();
+
+    // Remove webdriver flags that Cloudflare uses for bot detection
+    await page.evaluateOnNewDocument(() => {
+      Object.defineProperty(navigator, 'webdriver', { get: () => false });
+      Object.defineProperty(navigator, 'plugins', { get: () => [1, 2, 3] });
+      Object.defineProperty(navigator, 'languages', { get: () => ['en-US', 'en'] });
+      window.chrome = { runtime: {} };
+    });
 
     // Capture all network requests for token leaks
     const networkTokens = [];
@@ -94,12 +109,38 @@ async function main() {
     });
 
     log(`Navigating to ${TARGET_URL}...`);
-    await page.goto(TARGET_URL, { waitUntil: 'networkidle2', timeout: 60000 });
-    log('Page loaded (Cloudflare challenge auto-solved by browser).');
+    await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    log('Page loaded. Waiting for Cloudflare challenge to resolve...');
+
+    // Wait for Cloudflare challenge to complete - poll for the real page
+    let challengeResolved = false;
+    for (let i = 0; i < 12; i++) {
+      await new Promise(r => setTimeout(r, 5000));
+      const title = await page.title();
+      log(`  Poll ${i+1}: title="${title}"`);
+      if (title && title !== 'Just a moment...' && !title.includes('moment')) {
+        log('Cloudflare challenge resolved!');
+        challengeResolved = true;
+        break;
+      }
+    }
+
+    if (!challengeResolved) {
+      log('Cloudflare challenge did not resolve after 60s. Taking screenshot of challenge page.');
+      try {
+        await page.screenshot({ path: 'eduvibe-recon/cf-challenge.png', fullPage: true });
+      } catch (e) {}
+      // Try one more reload with longer wait
+      log('Reloading page and waiting longer...');
+      await page.goto(TARGET_URL, { waitUntil: 'networkidle2', timeout: 90000 });
+      await new Promise(r => setTimeout(r, 30000));
+      const title2 = await page.title();
+      log(`  After reload: title="${title2}"`);
+    }
 
     // Wait for the app to fully initialize
-    log('Waiting for app to initialize (15s)...');
-    await new Promise(r => setTimeout(r, 15000));
+    log('Waiting for app to initialize (10s)...');
+    await new Promise(r => setTimeout(r, 10000));
 
     // Take a screenshot to see what's on the page
     try {
