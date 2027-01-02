@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Probe http://pw.live — investigate whether this domain exposes the EduVibe
-// app or auth API with a different auth path not IP-blocked like
-// auth.penpencil.cc.cd. Checks page content, guest mode, tokens, and
-// the API endpoints the app calls.
+// Probe http://pw.live — extract the PW main app TOKEN from localStorage and
+// test whether it works for the EduVibe practice API on both api.penpencil.co
+// and api.penpencil.cc.cd. Also inspect the PW auth SDK for bypass endpoints.
 // Runs in GitHub Actions where Chromium is available.
 
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { gateHeaders } from './header-solver.mjs';
 
 const TARGET = 'http://pw.live';
+const BATCH = '678b4cf5a3a368218a2b16e7';
 
 async function main() {
   mkdirSync('eduvibe-recon', { recursive: true });
@@ -83,204 +83,234 @@ async function main() {
       window.chrome = { runtime: {} };
     });
 
-    // Capture ALL network requests/responses
+    // Capture network responses
     const networkLog = [];
-    page.on('request', (req) => {
-      const url = req.url();
-      if (url.includes('cdn-cgi')) return;
-      networkLog.push({ type: 'request', method: req.method(), url: url.slice(0, 200) });
-    });
     page.on('response', async (res) => {
       try {
         const ct = res.headers()['content-type'] || '';
         const url = res.url();
-        if (url.includes('cdn-cgi')) return;
+        if (url.includes('cdn-cgi') || url.includes('googleapis') || url.includes('clarity') || url.includes('facebook') || url.includes('googletagmanager') || url.includes('doubleclick') || url.includes('bat.bing')) return;
         if (ct.includes('application/json')) {
           const body = await res.text();
           if (body && body.length < 50000) {
-            const hasToken = body.includes('token') || body.includes('TOKEN') || body.includes('accessToken') || body.includes('jwt') || body.includes('sessionId');
-            networkLog.push({ type: 'response', status: res.status(), url: url.slice(0, 200), ct, hasToken, body: body.slice(0, 1000) });
-            log(`Response [${res.status()}]: ${url} hasToken=${hasToken}`);
-            if (hasToken) log(`  body: ${body.slice(0, 300)}`);
+            const hasToken = body.includes('token') || body.includes('TOKEN') || body.includes('accessToken') || body.includes('jwt');
+            if (hasToken || url.includes('auth') || url.includes('token') || url.includes('bypass') || url.includes('infinite-practice') || url.includes('penpencil')) {
+              networkLog.push({ type: 'response', status: res.status(), url: url.slice(0, 200), hasToken, body: body.slice(0, 1000) });
+              log(`Response [${res.status()}]: ${url} hasToken=${hasToken}`);
+              if (hasToken) log(`  body: ${body.slice(0, 300)}`);
+            }
           }
-        } else {
-          networkLog.push({ type: 'response', status: res.status(), url: url.slice(0, 200), ct });
         }
       } catch {}
     });
 
-    // === STEP 1: Navigate to pwlive.pages.dev ===
+    // === STEP 1: Navigate to pw.live and solve Cloudflare ===
     log(`\n=== STEP 1: Navigate to ${TARGET} ===`);
     await page.goto(TARGET, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
-    // Poll for Cloudflare
-    let cfResolved = false;
     for (let i = 0; i < 12; i++) {
       await new Promise(r => setTimeout(r, 5000));
       const title = await page.title();
       log(`  CF poll ${i+1}: title="${title}"`);
       if (title && title !== 'Just a moment...' && !title.includes('moment') && !title.includes('Attention Required')) {
         log('Cloudflare challenge resolved!');
-        cfResolved = true;
         break;
       }
-    }
-    if (!cfResolved) {
-      log('Cloudflare did not resolve. Checking page content...');
-      const text = await page.evaluate(() => document.body?.innerText?.slice(0, 1000) || '');
-      log(`  Page text: ${text}`);
     }
 
     // Wait for app init
     log('Waiting for app to initialize (10s)...');
     await new Promise(r => setTimeout(r, 10000));
 
-    // === STEP 2: Get page info ===
-    log('\n=== STEP 2: Page info ===');
-    const pageInfo = await page.evaluate(() => {
-      return {
-        title: document.title,
-        url: window.location.href,
-        text: document.body?.innerText?.slice(0, 2000) || '',
-        html: document.body?.innerHTML?.slice(0, 2000) || '',
-        links: Array.from(document.querySelectorAll('a, button')).slice(0, 30).map(el => ({
-          tag: el.tagName,
-          text: (el.textContent || '').trim().slice(0, 80),
-          href: el.href || '',
-        })),
-      };
-    });
-    results.pageInfo = pageInfo;
-    log(`  Title: ${pageInfo.title}`);
-    log(`  URL: ${pageInfo.url}`);
-    log(`  Text: ${pageInfo.text.slice(0, 500)}`);
-    log(`  Links (${pageInfo.links.length}):`);
-    for (const l of pageInfo.links) {
-      log(`    ${l.tag}: "${l.text}" href=${l.href.slice(0, 80)}`);
-    }
-
-    // === STEP 3: Check storage ===
-    log('\n=== STEP 3: Check storage ===');
+    // === STEP 2: Extract TOKEN from localStorage ===
+    log('\n=== STEP 2: Extract TOKEN from localStorage ===');
     const storage = await page.evaluate(() => {
       const ls = {};
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
         ls[k] = localStorage.getItem(k);
       }
-      const ss = {};
-      for (let i = 0; i < sessionStorage.length; i++) {
-        const k = sessionStorage.key(i);
-        ss[k] = sessionStorage.getItem(k);
-      }
-      return { localStorage: ls, sessionStorage: ss };
+      return ls;
     });
-    results.storage = storage;
-    log(`  localStorage: ${Object.keys(storage.localStorage).join(', ') || '(none)'}`);
-    log(`  sessionStorage: ${Object.keys(storage.sessionStorage).join(', ') || '(none)'}`);
+    results.localStorage = storage;
 
-    if (storage.localStorage['TOKEN']) {
-      results.token = storage.localStorage['TOKEN'];
-      log(`*** TOKEN FOUND in localStorage (${results.token.length} chars) ***`);
-    }
+    const pwToken = storage['TOKEN'];
+    const pwRefreshToken = storage['REFRESH_TOKEN'];
+    log(`  TOKEN: ${pwToken ? pwToken.slice(0, 40) + '...' : '(none)'} (${pwToken ? pwToken.length : 0} chars)`);
+    log(`  REFRESH_TOKEN: ${pwRefreshToken ? pwRefreshToken.slice(0, 40) + '...' : '(none)'}`);
+    log(`  AUTH_CONFIG: ${storage['AUTH_CONFIG'] ? storage['AUTH_CONFIG'].slice(0, 200) : '(none)'}`);
 
-    // === STEP 4: Find and click guest/bypass buttons ===
-    log('\n=== STEP 4: Find guest buttons ===');
-    const guestClicks = await page.evaluate(() => {
-      const els = document.querySelectorAll('button, a, [role="button"]');
-      const found = [];
-      for (const el of els) {
-        const text = (el.textContent || '').trim().toLowerCase();
-        if (/guest|skip|bypass|continue|enter|visit|try|start/.test(text) && text.length < 80) {
-          found.push({ tag: el.tagName, text: (el.textContent || '').trim(), class: el.className || '' });
-        }
+    // Try to parse AUTH_CONFIG
+    if (storage['AUTH_CONFIG']) {
+      try {
+        const authConfig = JSON.parse(storage['AUTH_CONFIG']);
+        log(`  AUTH_CONFIG parsed: ${JSON.stringify(authConfig).slice(0, 300)}`);
+        results.authConfig = authConfig;
+      } catch {
+        log(`  AUTH_CONFIG (raw): ${storage['AUTH_CONFIG'].slice(0, 300)}`);
       }
-      return found;
-    });
-    results.guestButtons = guestClicks;
-    log(`Found ${guestClicks.length} potential buttons:`);
-    for (const c of guestClicks) log(`  ${c.tag}: "${c.text}" (class: ${c.class})`);
-
-    // Click guest/bypass button
-    if (guestClicks.length > 0) {
-      log('Clicking guest-like button...');
-      const clicked = await page.evaluate(() => {
-        const els = document.querySelectorAll('button, a, [role="button"]');
-        for (const el of els) {
-          const text = (el.textContent || '').trim().toLowerCase();
-          if (text.includes('guest') && !text.includes('google')) { el.click(); return text; }
-          if (text.includes('bypass')) { el.click(); return text; }
-        }
-        // fallback: first button
-        const btn = document.querySelector('button');
-        if (btn) { btn.click(); return btn.textContent?.trim(); }
-        return null;
-      });
-      log(`  Clicked: "${clicked}"`);
-      await new Promise(r => setTimeout(r, 8000));
-
-      // Re-check storage
-      const lsAfter = await page.evaluate(() => {
-        const result = {};
-        for (let i = 0; i < localStorage.length; i++) {
-          const key = localStorage.key(i);
-          result[key] = localStorage.getItem(key);
-        }
-        return result;
-      });
-      results.localStorageAfterClick = lsAfter;
-      log(`localStorage after click: ${Object.keys(lsAfter).join(', ') || '(none)'}`);
-      if (lsAfter['TOKEN'] && !results.token) {
-        results.token = lsAfter['TOKEN'];
-        log(`*** TOKEN FOUND after click (${results.token.length} chars) ***`);
-      }
-
-      // Check page after click
-      const afterClick = await page.evaluate(() => ({
-        title: document.title,
-        url: window.location.href,
-        text: document.body?.innerText?.slice(0, 500) || '',
-      }));
-      results.afterClickPage = afterClick;
-      log(`After click: title="${afterClick.title}", url="${afterClick.url}"`);
-      log(`After click text: ${afterClick.text.slice(0, 300)}`);
     }
 
-    // === STEP 5: Check what API the app calls ===
-    log('\n=== STEP 5: Network requests summary ===');
-    const apiRequests = networkLog.filter(n => n.type === 'response' && n.url && !n.url.includes('pages.dev/') && !n.url.includes('cdn-cgi'));
-    log(`Total network events: ${networkLog.length}`);
-    log(`API/external responses: ${apiRequests.length}`);
-    for (const r of apiRequests.slice(0, 20)) {
-      log(`  [${r.status}] ${r.url}`);
+    if (pwToken) {
+      results.token = pwToken;
+      log(`*** PW TOKEN FOUND (${pwToken.length} chars) ***`);
     }
 
-    // === STEP 6: Try common auth endpoints on pwlive.pages.dev ===
-    log('\n=== STEP 6: Try auth endpoints on pwlive.pages.dev ===');
-    const authTests = [
-      { path: '/bypass', method: 'POST', body: {} },
-      { path: '/token', method: 'POST', body: {} },
-      { path: '/bypass', method: 'GET' },
-      { path: '/api/bypass', method: 'POST', body: {} },
+    // === STEP 3: Test practice API on api.penpencil.co with PW token ===
+    log('\n=== STEP 3: Test practice API on api.penpencil.co with PW token ===');
+    const apiCoTests = [
+      { url: `https://api.penpencil.co/infinite-practice/subjects?batchId=${BATCH}`, method: 'GET' },
+      { url: `https://api.penpencil.co/infinite-practice/chapters?batchId=${BATCH}&subjectId=iydv16vvyph4i0hajzqbqxk2t`, method: 'GET' },
     ];
 
-    for (const at of authTests) {
+    for (const test of apiCoTests) {
       try {
-        const resp = await page.evaluate(async (path, method, body) => {
+        const resp = await page.evaluate(async (url, method, token) => {
+          try {
+            const r = await fetch(url, {
+              method,
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`,
+              },
+            });
+            const text = await r.text();
+            return { status: r.status, text: text.slice(0, 3000), ct: r.headers.get('content-type') };
+          } catch (e) {
+            return { error: e.message };
+          }
+        }, test.url, test.method, pwToken);
+
+        log(`  GET ${test.url.slice(0, 60)} → ${resp.status || resp.error}`);
+        if (resp.text) log(`    ct: ${resp.ct}, body: ${resp.text.slice(0, 300)}`);
+        results[`apiCo_${test.url.split('/').pop().split('?')[0]}`] = resp;
+      } catch (e) {
+        log(`  api.penpencil.co test error: ${e.message}`);
+      }
+    }
+
+    // === STEP 4: Test practice API on api.penpencil.cc.cd with PW token ===
+    log('\n=== STEP 4: Test practice API on api.penpencil.cc.cd with PW token ===');
+    const apiCcTests = [
+      { url: `https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=${BATCH}`, method: 'GET' },
+      { url: `https://api.penpencil.cc.cd/infinite-practice/chapters?batchId=${BATCH}&subjectId=iydv16vvyph4i0hajzqbqxk2t`, method: 'GET' },
+    ];
+
+    for (const test of apiCcTests) {
+      try {
+        const resp = await page.evaluate(async (url, method, token) => {
+          try {
+            const r = await fetch(url, {
+              method,
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`,
+              },
+            });
+            const text = await r.text();
+            return { status: r.status, text: text.slice(0, 3000), ct: r.headers.get('content-type') };
+          } catch (e) {
+            return { error: e.message };
+          }
+        }, test.url, test.method, pwToken);
+
+        log(`  GET ${test.url.slice(0, 60)} → ${resp.status || resp.error}`);
+        if (resp.text) log(`    ct: ${resp.ct}, body: ${resp.text.slice(0, 300)}`);
+        results[`apiCc_${test.url.split('/').pop().split('?')[0]}`] = resp;
+      } catch (e) {
+        log(`  api.penpencil.cc.cd test error: ${e.message}`);
+      }
+    }
+
+    // === STEP 5: Test with gate headers + PW token ===
+    log('\n=== STEP 5: Test practice API with gate headers + PW token ===');
+    const gateTestUrl = `https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=${BATCH}`;
+    try {
+      const gate = await gateHeaders({ method: 'GET', url: gateTestUrl });
+      log(`  Gate headers: sig=${gate['x-request-signature'].slice(0, 20)}... ts=${gate['x-request-timestamp']} nonce=${gate['x-puzzle-nonce']}`);
+
+      const resp = await page.evaluate(async (url, token, gate) => {
+        try {
+          const r = await fetch(url, {
+            method: 'GET',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`,
+              'x-request-signature': gate['x-request-signature'],
+              'x-request-timestamp': gate['x-request-timestamp'],
+              'x-puzzle-nonce': gate['x-puzzle-nonce'],
+            },
+          });
+          const text = await r.text();
+          return { status: r.status, text: text.slice(0, 3000), ct: r.headers.get('content-type') };
+        } catch (e) {
+          return { error: e.message };
+        }
+      }, gateTestUrl, pwToken, gate);
+
+      log(`  GET ${gateTestUrl.slice(0, 60)} → ${resp.status || resp.error}`);
+      if (resp.text) log(`    ct: ${resp.ct}, body: ${resp.text.slice(0, 300)}`);
+      results.gateTest_subjects = resp;
+
+      if (resp.status === 200) {
+        log('*** PRACTICE API ACCESS SUCCESSFUL WITH PW TOKEN + GATE HEADERS ***');
+      }
+    } catch (e) {
+      log(`  Gate test error: ${e.message}`);
+    }
+
+    // === STEP 6: Check PW auth SDK for API URLs ===
+    log('\n=== STEP 6: Check PW auth SDK for API URLs ===');
+    try {
+      // Fetch the PW auth SDK loader
+      const sdkResp = await fetch('https://static.pw.live/web/sdk/auth-new/prod/pw-auth-sdk-loader.js?version=1.8.1');
+      const sdkText = await sdkResp.text();
+      log(`  Auth SDK: ${sdkText.length} bytes, status ${sdkResp.status}`);
+
+      // Search for API URLs
+      const urls = [...sdkText.matchAll(/https?:\/\/[a-zA-Z0-9.-]+[a-zA-Z0-9/_-]*/g)].map(m => m[0]);
+      const uniqueUrls = [...new Set(urls)].filter(u => u.includes('auth') || u.includes('api') || u.includes('penpencil') || u.includes('bypass') || u.includes('token'));
+      log(`  API URLs in SDK: ${uniqueUrls.join(', ')}`);
+      results.authSdkUrls = uniqueUrls;
+
+      // Search for bypass endpoint
+      const bypassMatch = sdkText.match(/.{0,100}bypass.{0,100}/gi);
+      if (bypassMatch) {
+        log(`  Bypass references: ${bypassMatch.slice(0, 5).join(' | ')}`);
+        results.authSdkBypass = bypassMatch.slice(0, 10);
+      }
+    } catch (e) {
+      log(`  Auth SDK check error: ${e.message}`);
+    }
+
+    // === STEP 7: Try auth SDK endpoints on api.penpencil.co ===
+    log('\n=== STEP 7: Try auth endpoints on api.penpencil.co ===');
+    const coAuthTests = [
+      { path: '/bypass', method: 'POST', body: {} },
+      { path: '/token', method: 'POST', body: {} },
+      { path: '/refresh', method: 'POST', body: { REFRESH_TOKEN: pwRefreshToken } },
+    ];
+
+    for (const at of coAuthTests) {
+      try {
+        const resp = await page.evaluate(async (apiBase, path, method, body, token) => {
           try {
             const opts = { method, headers: { 'Content-Type': 'application/json' } };
             if (body) opts.body = JSON.stringify(body);
-            const r = await fetch(path, opts);
+            if (token) opts.headers['Authorization'] = `Bearer ${token}`;
+            const r = await fetch(apiBase + path, opts);
             const text = await r.text();
             return { status: r.status, text: text.slice(0, 2000), ct: r.headers.get('content-type') };
           } catch (e) {
             return { error: e.message };
           }
-        }, at.path, at.method, at.body);
+        }, 'https://api.penpencil.co', at.path, at.method, at.body, pwToken);
+
         log(`  ${at.method} ${at.path} → ${resp.status || resp.error}`);
         if (resp.text && !resp.text.startsWith('<!doctype') && !resp.text.startsWith('<html')) {
           log(`    ct: ${resp.ct}, body: ${resp.text.slice(0, 200)}`);
         }
-        results[`auth_${at.method}_${at.path}`] = resp;
+        results[`coAuth_${at.method}_${at.path}`] = resp;
 
         if (resp.text) {
           const tokenMatch = resp.text.match(/"token"\s*:\s*"([^"]+)"/);
@@ -294,34 +324,7 @@ async function main() {
       }
     }
 
-    // === STEP 7: Check if the app uses a different API origin ===
-    log('\n=== STEP 7: Check app bundle for API URLs ===');
-    try {
-      // Try to find the app's JS bundle and search for API URLs
-      const scripts = await page.evaluate(() => {
-        return Array.from(document.querySelectorAll('script[src]')).map(s => s.src);
-      });
-      log(`Scripts: ${scripts.join(', ') || '(none)'}`);
-
-      for (const src of scripts) {
-        if (src.includes('pages.dev')) {
-          try {
-            const resp = await fetch(src);
-            const text = await resp.text();
-            const urls = [...text.matchAll(/https?:\/\/[a-zA-Z0-9.-]+[a-zA-Z0-9/_-]*/g)].map(m => m[0]);
-            const uniqueUrls = [...new Set(urls)].filter(u => u.includes('auth') || u.includes('api') || u.includes('penpencil') || u.includes('eduvibe'));
-            if (uniqueUrls.length > 0) {
-              log(`  ${src.slice(0, 80)} → ${uniqueUrls.join(', ')}`);
-              results.bundleUrls = uniqueUrls;
-            }
-          } catch (e) {}
-        }
-      }
-    } catch (e) {
-      log(`Bundle check error: ${e.message}`);
-    }
-
-    results.networkLog = networkLog.slice(0, 100);
+    results.networkLog = networkLog.slice(0, 50);
 
   } catch (e) {
     results.errors.push(e.message);
@@ -337,7 +340,7 @@ function writeResults(results) {
   writeFileSync('eduvibe-recon/probe-pwlive.json', JSON.stringify(results, null, 2));
   if (results.token) {
     writeFileSync('eduvibe-recon/guest-token.txt', results.token);
-    console.log(`\n*** GUEST TOKEN SAVED to eduvibe-recon/guest-token.txt ***`);
+    console.log(`\n*** TOKEN SAVED to eduvibe-recon/guest-token.txt ***`);
   }
   console.log(`\nResults → eduvibe-recon/probe-pwlive.json`);
 }
