@@ -97,8 +97,42 @@ async function main() {
     await page.goto(TARGET_URL, { waitUntil: 'networkidle2', timeout: 60000 });
     log('Page loaded (Cloudflare challenge auto-solved by browser).');
 
-    // Wait a bit for the app to initialize
-    await new Promise(r => setTimeout(r, 5000));
+    // Wait for the app to fully initialize
+    log('Waiting for app to initialize (15s)...');
+    await new Promise(r => setTimeout(r, 15000));
+
+    // Take a screenshot to see what's on the page
+    try {
+      await page.screenshot({ path: 'eduvibe-recon/page-screenshot.png', fullPage: true });
+      log('Screenshot saved to eduvibe-recon/page-screenshot.png');
+    } catch (e) {
+      log(`Screenshot failed: ${e.message}`);
+    }
+
+    // Get the page title and visible text
+    const pageInfo = await page.evaluate(() => {
+      return {
+        title: document.title,
+        url: window.location.href,
+        text: document.body?.innerText?.slice(0, 2000) || '',
+        html: document.body?.innerHTML?.slice(0, 3000) || '',
+        iframes: document.querySelectorAll('iframe').length,
+        links: Array.from(document.querySelectorAll('a, button')).slice(0, 30).map(el => ({
+          tag: el.tagName,
+          text: (el.textContent || '').trim().slice(0, 60),
+          href: el.href || '',
+        })),
+      };
+    });
+    results.pageInfo = pageInfo;
+    log(`Page title: ${pageInfo.title}`);
+    log(`Page URL: ${pageInfo.url}`);
+    log(`Visible text (first 200 chars): ${pageInfo.text.slice(0, 200)}`);
+    log(`Iframes: ${pageInfo.iframes}`);
+    log(`Interactive elements: ${pageInfo.links.length}`);
+    for (const l of pageInfo.links.slice(0, 15)) {
+      log(`  ${l.tag}: "${l.text}" href=${l.href.slice(0, 60)}`);
+    }
 
     // Check localStorage for TOKEN
     log('Checking localStorage for TOKEN...');
