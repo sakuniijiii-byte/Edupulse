@@ -123,6 +123,10 @@ jobs:
       - name: Show network route
         run: curl -sS https://www.cloudflare.com/cdn-cgi/trace | grep -E '^(ip|loc|warp)=' || true
 
+      - name: Install Puppeteer (probe mode only)
+        if: ${{ steps.settings.outputs.mode == 'probe' }}
+        run: npm install puppeteer 2>&1 | tail -5
+
       - name: Capture (recon / collect) / Auth probe
         env:
           CAP_BATCH: ${{ inputs.batchId }}
@@ -135,7 +139,7 @@ jobs:
           EDUVIBE_TOKEN: ${{ inputs.eduvibeToken != '' && inputs.eduvibeToken || secrets.EDUVIBE_TOKEN }}
         run: |
           if [ "${{ steps.settings.outputs.mode }}" = "probe" ]; then
-            node scripts/eduvibe-infinite-capture/probe-auth-bypass.mjs
+            node scripts/eduvibe-infinite-capture/probe-browser-guest.mjs
           else
           node scripts/eduvibe-infinite-capture/actions-fetch.mjs \
             --mode="${{ steps.settings.outputs.mode }}" \
