@@ -163,50 +163,47 @@ async function main() {
     log('\n=== STEP 2b: Try CORS proxies for auth.penpencil.cc.cd/bypass ===');
     const proxies = [
       { name: 'corsproxy.io', url: (target) => `https://corsproxy.io/?url=${encodeURIComponent(target)}` },
-      { name: 'allorigins', url: (target) => `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}` },
+      { name: 'allorigins_raw', url: (target) => `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}` },
+      { name: 'allorigins_get', url: (target) => `https://api.allorigins.win/get?url=${encodeURIComponent(target)}` },
       { name: 'codetabs', url: (target) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}` },
       { name: 'thingproxy', url: (target) => `https://thingproxy.freeboard.io/fetch/${target}` },
+      { name: 'jina_reader', url: (target) => `https://r.jina.ai/${target}` },
+      { name: 'cors_sh', url: (target) => `https://proxy.cors.sh/${target}` },
     ];
     const bypassTarget = 'https://auth.penpencil.cc.cd/bypass';
 
+    // Use Node.js fetch directly — no browser CORS restrictions
     for (const proxy of proxies) {
-      try {
-        log(`Trying ${proxy.name}...`);
-        const resp = await page.evaluate(async (proxyUrl) => {
-          try {
-            const r = await fetch(proxyUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({}),
-            });
-            const text = await r.text();
-            return { status: r.status, text: text.slice(0, 3000), ct: r.headers.get('content-type') };
-          } catch (e) {
-            return { error: e.message };
-          }
-        }, proxy.url(bypassTarget));
+      for (const method of ['POST', 'GET']) {
+        try {
+          log(`Trying ${proxy.name} (${method})...`);
+          const opts = { method, headers: { 'Content-Type': 'application/json' } };
+          if (method === 'POST') opts.body = JSON.stringify({});
 
-        log(`  ${proxy.name} → ${resp.status || resp.error}`);
-        if (resp.text) log(`    ct: ${resp.ct}, body: ${resp.text.slice(0, 300)}`);
-        results[`proxy_${proxy.name}`] = resp;
+          const resp = await fetch(proxy.url(bypassTarget), opts);
+          const text = await resp.text();
+          log(`  ${proxy.name} ${method} → ${resp.status}`);
+          if (text) log(`    ct: ${resp.headers.get('content-type')}, body: ${text.slice(0, 300)}`);
+          results[`proxy_${proxy.name}_${method}`] = { status: resp.status, text: text.slice(0, 3000), ct: resp.headers.get('content-type') };
 
-        if (resp.text) {
-          // Try to extract token from response
-          const tokenMatch = resp.text.match(/"token"\s*:\s*"([^"]+)"/);
-          const authTokenMatch = resp.text.match(/"auth[_-]?token"\s*:\s*"([^"]+)"/);
-          const accessTokenMatch = resp.text.match(/"access[_-]?token"\s*:\s*"([^"]+)"/);
-          const dataTokenMatch = resp.text.match(/"data"\s*:\s*{[^}]*"token"\s*:\s*"([^"]+)"/);
-          let found = tokenMatch || authTokenMatch || accessTokenMatch || dataTokenMatch;
-          if (found && !results.token) {
-            results.token = found[1];
-            log(`*** TOKEN FOUND via ${proxy.name} (${results.token.length} chars) ***`);
-          } else if (!results.token) {
-            log(`  No token in ${proxy.name} response`);
+          if (text) {
+            const tokenMatch = text.match(/"token"\s*:\s*"([^"]+)"/);
+            const authTokenMatch = text.match(/"auth[_-]?token"\s*:\s*"([^"]+)"/);
+            const accessTokenMatch = text.match(/"access[_-]?token"\s*:\s*"([^"]+)"/);
+            const dataTokenMatch = text.match(/"data"\s*:\s*{[^}]*"token"\s*:\s*"([^"]+)"/);
+            let found = tokenMatch || authTokenMatch || accessTokenMatch || dataTokenMatch;
+            if (found && !results.token) {
+              results.token = found[1];
+              log(`*** TOKEN FOUND via ${proxy.name} ${method} (${results.token.length} chars) ***`);
+            }
           }
+          if (results.token) break;
+        } catch (e) {
+          log(`  ${proxy.name} ${method} error: ${e.message}`);
+          results[`proxy_${proxy.name}_${method}`] = { error: e.message };
         }
-      } catch (e) {
-        log(`  ${proxy.name} error: ${e.message}`);
       }
+      if (results.token) break;
     }
 
     // === STEP 2c: Test practice API with gate headers but NO token ===
