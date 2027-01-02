@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Browser probe: use headless Chromium to solve Cloudflare on auth.pw.eduvibe.cc.cd,
-// then make a same-origin POST to /bypass to obtain a guest-mode session token.
-// Also intercepts the practice page's bypass request and rewrites it to the
-// Cloudflare-solvable auth origin to bypass CORS + IP block.
+// Browser probe v3: Use headless Chromium to solve Cloudflare on pw.eduvibe.cc.cd,
+// then test practice API endpoints from the correct Origin. Also try auth endpoints
+// on api.penpencil.cc.cd and intercept the app's bypass call.
 // Runs in GitHub Actions where Chromium is available.
 
 import { writeFileSync, mkdirSync } from 'node:fs';
 
-const AUTH_ORIGIN = 'https://auth.pw.eduvibe.cc.cd';
 const SITE = 'https://pw.eduvibe.cc.cd';
+const AUTH_ORIGIN = 'https://auth.pw.eduvibe.cc.cd';
+const API_ORIGIN = 'https://api.penpencil.cc.cd';
 const BATCH = '678b4cf5a3a368218a2b16e7';
 const TARGET_URL = `${SITE}/infinite-practice?batchId=${BATCH}&epuidrive=1`;
 
@@ -62,7 +62,6 @@ async function main() {
     });
   } catch (e) {
     log(`Launch failed: ${e.message}`);
-    // Retry without executablePath
     try {
       log('Retrying with channel: stable...');
       browser = await puppeteer.default.launch({
@@ -79,7 +78,7 @@ async function main() {
   try {
     const page = await browser.newPage();
 
-    // Remove webdriver flags that Cloudflare uses for bot detection
+    // Remove webdriver flags
     await page.evaluateOnNewDocument(() => {
       Object.defineProperty(navigator, 'webdriver', { get: () => false });
       Object.defineProperty(navigator, 'plugins', { get: () => [1, 2, 3] });
@@ -87,7 +86,7 @@ async function main() {
       window.chrome = { runtime: {} };
     });
 
-    // Capture network responses for token leaks
+    // Capture all JSON responses
     const networkTokens = [];
     page.on('response', async (res) => {
       try {
@@ -96,8 +95,8 @@ async function main() {
         if (ct.includes('application/json') && !url.includes('cdn-cgi')) {
           const body = await res.text();
           if (body && body.length < 50000) {
-            const hasToken = body.includes('token') || body.includes('TOKEN') || body.includes('accessToken') || body.includes('jwt') || body.includes('sessionId') || body.includes('userToken') || body.includes('data.token');
-            if (hasToken || url.includes('bypass') || url.includes('auth') || url.includes('token') || url.includes('session')) {
+            const hasToken = body.includes('token') || body.includes('TOKEN') || body.includes('accessToken') || body.includes('jwt') || body.includes('sessionId') || body.includes('userToken');
+            if (hasToken || url.includes('bypass') || url.includes('auth') || url.includes('token') || url.includes('session') || url.includes('infinite-practice')) {
               networkTokens.push({ url: url.slice(0, 150), status: res.status(), hasToken, body: body.slice(0, 1000) });
               log(`Network response [${res.status()}]: ${url} hasToken=${hasToken}`);
               if (hasToken) log(`  body: ${body.slice(0, 300)}`);
@@ -107,97 +106,26 @@ async function main() {
       } catch {}
     });
 
-    // === STEP 1: Navigate to auth.pw.eduvibe.cc.cd and solve Cloudflare ===
-    log(`\n=== STEP 1: Navigating to ${AUTH_ORIGIN} to solve Cloudflare ===`);
-    log(`Navigating to ${AUTH_ORIGIN}...`);
-    await page.goto(AUTH_ORIGIN, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    // === STEP 1: Navigate to practice page and solve Cloudflare ===
+    log(`\n=== STEP 1: Navigate to ${TARGET_URL} ===`);
+    await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
-    let cfResolved = false;
-    for (let i = 0; i < 15; i++) {
+    for (let i = 0; i < 12; i++) {
       await new Promise(r => setTimeout(r, 5000));
       const title = await page.title();
       log(`  CF poll ${i+1}: title="${title}"`);
-      if (title && title !== 'Just a moment...' && !title.includes('moment') && !title.includes('Attention Required')) {
-        log('Cloudflare challenge resolved on auth origin!');
-        cfResolved = true;
+      if (title && title !== 'Just a moment...' && !title.includes('moment')) {
+        log('Cloudflare challenge resolved!');
         break;
       }
     }
-    if (!cfResolved) {
-      log('Cloudflare did not resolve on auth origin. Checking page content...');
-      const text = await page.evaluate(() => document.body?.innerText?.slice(0, 500) || '');
-      log(`  Page text: ${text}`);
-    }
 
-    // === STEP 2: Try all auth endpoints on auth.pw.eduvibe.cc.cd ===
-    log('\n=== STEP 2: Trying all auth endpoints ===');
-    const bypassResults = [];
+    // Wait for app init
+    log('Waiting for app to initialize (10s)...');
+    await new Promise(r => setTimeout(r, 10000));
 
-    const endpoints = [
-      { path: '/bypass', method: 'POST', body: {} },
-      { path: '/bypass', method: 'POST', body: null },
-      { path: '/token', method: 'POST', body: {} },
-      { path: '/token', method: 'GET' },
-      { path: '/refresh', method: 'POST', body: {} },
-      { path: '/refresh', method: 'GET' },
-      { path: '/count', method: 'GET' },
-      { path: '/count', method: 'POST', body: {} },
-    ];
-
-    for (const ep of endpoints) {
-      try {
-        const label = `${ep.method} ${ep.path}`;
-        const resp = await page.evaluate(async (origin, ep) => {
-          try {
-            const opts = { method: ep.method, headers: { 'Content-Type': 'application/json' } };
-            if (ep.body !== undefined && ep.body !== null) opts.body = JSON.stringify(ep.body);
-            const r = await fetch(origin + ep.path, opts);
-            const text = await r.text();
-            return { status: r.status, text: text.slice(0, 2000) };
-          } catch (e) {
-            return { error: e.message };
-          }
-        }, AUTH_ORIGIN, ep);
-        bypassResults.push({ endpoint: label, result: resp });
-        log(`  ${label} → ${resp.status || resp.error}`);
-        if (resp.text && !resp.text.startsWith('<!doctype') && !resp.text.startsWith('<html')) {
-          log(`    body: ${resp.text.slice(0, 300)}`);
-          // Check for token in response
-          const tokenMatch = resp.text.match(/"token"\s*:\s*"([^"]+)"/);
-          if (tokenMatch && !results.token) {
-            results.token = tokenMatch[1];
-            log(`*** TOKEN FOUND in ${label} response (${results.token.length} chars) ***`);
-          }
-        }
-      } catch (e) {
-        log(`  ${ep.method} ${ep.path} error: ${e.message}`);
-      }
-    }
-
-    results.bypassResults = bypassResults;
-
-    // === STEP 2b: Check if api.penpencil.cc.cd is accessible from browser ===
-    log('\n=== STEP 2b: Testing api.penpencil.cc.cd accessibility ===');
-    try {
-      const apiTest = await page.evaluate(async () => {
-        try {
-          const r = await fetch('https://api.penpencil.cc.cd/', { method: 'GET' });
-          const text = await r.text();
-          return { status: r.status, text: text.slice(0, 500), ct: r.headers.get('content-type') };
-        } catch (e) {
-          return { error: e.message };
-        }
-      });
-      log(`  api.penpencil.cc.cd GET → ${apiTest.status || apiTest.error}`);
-      if (apiTest.text) log(`    ct: ${apiTest.ct}, body: ${apiTest.text.slice(0, 100)}`);
-      results.apiPenpencilTest = apiTest;
-    } catch (e) {
-      log(`  api test error: ${e.message}`);
-    }
-
-    // === STEP 2c: Test practice API endpoints without token ===
-    log('\n=== STEP 2c: Testing practice API without token ===');
-    const BATCH = '678b4cf5a3a368218a2b16e7';
+    // === STEP 2: Test practice API from correct Origin ===
+    log('\n=== STEP 2: Test practice API from correct Origin ===');
     const practiceTests = [
       { path: `/infinite-practice/subjects?batchId=${BATCH}`, method: 'GET' },
       { path: `/infinite-practice/chapters?batchId=${BATCH}&subjectId=iydv16vvyph4i0hajzqbqxk2t`, method: 'GET' },
@@ -209,16 +137,15 @@ async function main() {
           try {
             const r = await fetch(apiBase + pt.path, { method: pt.method, headers: { 'Content-Type': 'application/json' } });
             const text = await r.text();
-            return { status: r.status, text: text.slice(0, 2000), ct: r.headers.get('content-type') };
+            return { status: r.status, text: text.slice(0, 3000), ct: r.headers.get('content-type') };
           } catch (e) {
             return { error: e.message };
           }
-        }, 'https://api.penpencil.cc.cd', pt);
+        }, API_ORIGIN, pt);
         log(`  GET ${pt.path.slice(0, 50)} → ${resp.status || resp.error}`);
         if (resp.text) log(`    ct: ${resp.ct}, body: ${resp.text.slice(0, 300)}`);
         results[`practiceTest_${pt.path.split('?')[0].split('/').pop()}`] = resp;
 
-        // Check for token in response
         if (resp.text) {
           const tokenMatch = resp.text.match(/"token"\s*:\s*"([^"]+)"/);
           if (tokenMatch && !results.token) {
@@ -231,9 +158,49 @@ async function main() {
       }
     }
 
-    // === STEP 3: Check localStorage/sessionStorage on auth page ===
-    log('\n=== STEP 3: Checking storage on auth page ===');
-    const authStorage = await page.evaluate(() => {
+    // === STEP 3: Try auth endpoints on api.penpencil.cc.cd ===
+    log('\n=== STEP 3: Try auth endpoints on api.penpencil.cc.cd ===');
+    const apiAuthTests = [
+      { path: '/bypass', method: 'POST', body: {} },
+      { path: '/token', method: 'POST', body: {} },
+      { path: '/refresh', method: 'POST', body: {} },
+      { path: '/bypass', method: 'GET' },
+    ];
+
+    for (const at of apiAuthTests) {
+      try {
+        const resp = await page.evaluate(async (apiBase, at) => {
+          try {
+            const opts = { method: at.method, headers: { 'Content-Type': 'application/json' } };
+            if (at.body) opts.body = JSON.stringify(at.body);
+            const r = await fetch(apiBase + at.path, opts);
+            const text = await r.text();
+            return { status: r.status, text: text.slice(0, 2000), ct: r.headers.get('content-type') };
+          } catch (e) {
+            return { error: e.message };
+          }
+        }, API_ORIGIN, at);
+        log(`  ${at.method} ${at.path} → ${resp.status || resp.error}`);
+        if (resp.text && !resp.text.startsWith('<!doctype')) {
+          log(`    ct: ${resp.ct}, body: ${resp.text.slice(0, 200)}`);
+        }
+        const label = `apiAuth_${at.method}_${at.path}`;
+        results[label] = resp;
+        if (resp.text) {
+          const tokenMatch = resp.text.match(/"token"\s*:\s*"([^"]+)"/);
+          if (tokenMatch && !results.token) {
+            results.token = tokenMatch[1];
+            log(`*** TOKEN FOUND in ${at.method} ${at.path} response (${results.token.length} chars) ***`);
+          }
+        }
+      } catch (e) {
+        log(`  ${at.method} ${at.path} error: ${e.message}`);
+      }
+    }
+
+    // === STEP 4: Check localStorage on practice page ===
+    log('\n=== STEP 4: Check storage on practice page ===');
+    const storage = await page.evaluate(() => {
       const ls = {};
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
@@ -246,120 +213,98 @@ async function main() {
       }
       return { localStorage: ls, sessionStorage: ss };
     });
-    results.authPageStorage = authStorage;
-    log(`  localStorage keys: ${Object.keys(authStorage.localStorage).join(', ') || '(none)'}`);
-    log(`  sessionStorage keys: ${Object.keys(authStorage.sessionStorage).join(', ') || '(none)'}`);
+    results.practicePageStorage = storage;
+    log(`  localStorage: ${Object.keys(storage.localStorage).join(', ') || '(none)'}`);
+    log(`  sessionStorage: ${Object.keys(storage.sessionStorage).join(', ') || '(none)'}`);
 
-    if (authStorage.localStorage['TOKEN'] && !results.token) {
-      results.token = authStorage.localStorage['TOKEN'];
-      log(`*** TOKEN FOUND in auth localStorage (${results.token.length} chars) ***`);
+    if (storage.localStorage['TOKEN'] && !results.token) {
+      results.token = storage.localStorage['TOKEN'];
+      log(`*** TOKEN FOUND in practice localStorage (${results.token.length} chars) ***`);
     }
 
-    // === STEP 4: Try practice page with request interception ===
-    if (!results.token) {
-      log('\n=== STEP 4: Practice page with URL rewrite interception ===');
+    // === STEP 5: Click Guest Access with URL rewrite ===
+    log('\n=== STEP 5: Click Guest Access with URL rewrite ===');
 
-      // Enable request interception to rewrite bypass URL from penpencil to pw.eduvibe
-      await page.setRequestInterception(true);
-      page.on('request', async (req) => {
-        const url = req.url();
+    // Enable request interception to rewrite bypass URL from penpencil to pw.eduvibe
+    await page.setRequestInterception(true);
+    page.on('request', async (req) => {
+      const url = req.url();
+      if (url.includes('auth.penpencil.cc.cd')) {
+        const newUrl = url.replace('auth.penpencil.cc.cd', 'auth.pw.eduvibe.cc.cd');
+        log(`Rewriting: ${url.slice(0, 80)} → ${newUrl.slice(0, 80)}`);
+        try { await req.continue({ url: newUrl }); return; } catch (e) { log(`Rewrite error: ${e.message}`); }
+      }
+      try { await req.continue(); } catch {}
+    });
 
-        // Rewrite auth.penpencil.cc.cd → auth.pw.eduvibe.cc.cd for bypass calls
-        if (url.includes('auth.penpencil.cc.cd')) {
-          const newUrl = url.replace('auth.penpencil.cc.cd', 'auth.pw.eduvibe.cc.cd');
-          log(`Rewriting request URL: ${url.slice(0, 80)} → ${newUrl.slice(0, 80)}`);
-          try {
-            await req.continue({ url: newUrl });
-            return;
-          } catch (e) {
-            log(`URL rewrite error: ${e.message}`);
-          }
-        }
-        try { await req.continue(); } catch {}
-      });
-
-      // Navigate to practice page
-      log(`Navigating to ${TARGET_URL}...`);
-      await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
-
-      // Poll for Cloudflare
-      for (let i = 0; i < 12; i++) {
-        await new Promise(r => setTimeout(r, 5000));
-        const title = await page.title();
-        log(`  CF poll ${i+1}: title="${title}"`);
-        if (title && title !== 'Just a moment...' && !title.includes('moment')) {
-          log('Cloudflare challenge resolved!');
-          break;
+    // Find and click Guest Access button
+    const guestClicks = await page.evaluate(() => {
+      const els = document.querySelectorAll('button, a, [role="button"]');
+      const found = [];
+      for (const el of els) {
+        const text = (el.textContent || '').trim().toLowerCase();
+        if (text.includes('guest') && !text.includes('google')) {
+          found.push({ tag: el.tagName, text: (el.textContent || '').trim(), class: el.className || '' });
         }
       }
+      return found;
+    });
+    log(`Found ${guestClicks.length} guest buttons`);
 
-      // Wait for app to initialize
-      log('Waiting for app to initialize (10s)...');
-      await new Promise(r => setTimeout(r, 10000));
-
-      // Find and click Guest Access (Bypass) button
-      const guestClicks = await page.evaluate(() => {
-        const els = document.querySelectorAll('button, a, [role="button"]');
-        const found = [];
-        for (const el of els) {
-          const text = (el.textContent || '').trim().toLowerCase();
-          if (text.includes('guest') && !text.includes('google')) {
-            found.push({ tag: el.tagName, text: (el.textContent || '').trim(), class: el.className || '' });
+    if (guestClicks.length > 0) {
+      log('Clicking "Guest Access (Bypass)" button...');
+      const clicked = await page.evaluate(() => {
+        let btn = document.querySelector('.uBTNeD');
+        if (!btn) {
+          const els = document.querySelectorAll('button, a, [role="button"]');
+          for (const el of els) {
+            const text = (el.textContent || '').trim().toLowerCase();
+            if (text.includes('guest') && text.includes('bypass')) { btn = el; break; }
+            if (text === 'guest access') { btn = el; break; }
           }
         }
-        return found;
+        if (btn) { btn.click(); return (btn.textContent || '').trim(); }
+        return null;
       });
-      log(`Found ${guestClicks.length} guest buttons`);
+      log(`  Clicked: "${clicked}"`);
+      await new Promise(r => setTimeout(r, 8000));
 
-      if (guestClicks.length > 0) {
-        log('Clicking "Guest Access (Bypass)" button...');
-        const clicked = await page.evaluate(() => {
-          let btn = document.querySelector('.uBTNeD');
-          if (!btn) {
-            const els = document.querySelectorAll('button, a, [role="button"]');
-            for (const el of els) {
-              const text = (el.textContent || '').trim().toLowerCase();
-              if (text.includes('guest') && text.includes('bypass')) { btn = el; break; }
-              if (text === 'guest access') { btn = el; break; }
-            }
-          }
-          if (btn) { btn.click(); return (btn.textContent || '').trim(); }
-          return null;
-        });
-        log(`  Clicked: "${clicked}"`);
-        await new Promise(r => setTimeout(r, 8000));
-
-        // Check localStorage
-        const lsAfter = await page.evaluate(() => {
-          const result = {};
-          for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            result[key] = localStorage.getItem(key);
-          }
-          return result;
-        });
-        results.localStorageAfterClick = lsAfter;
-        log(`localStorage after click keys: ${Object.keys(lsAfter).join(', ') || '(none)'}`);
-        if (lsAfter['TOKEN']) {
-          results.token = lsAfter['TOKEN'];
-          log(`*** TOKEN FOUND after guest click (${results.token.length} chars) ***`);
+      // Check localStorage
+      const lsAfter = await page.evaluate(() => {
+        const result = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          result[key] = localStorage.getItem(key);
         }
-
-        // Check page after click
-        const afterClick = await page.evaluate(() => ({
-          title: document.title,
-          url: window.location.href,
-          text: document.body?.innerText?.slice(0, 500) || '',
-        }));
-        results.afterClickPage = afterClick;
-        log(`After click: title="${afterClick.title}"`);
-        log(`After click text: ${afterClick.text.slice(0, 200)}`);
+        return result;
+      });
+      results.localStorageAfterClick = lsAfter;
+      log(`localStorage after click: ${Object.keys(lsAfter).join(', ') || '(none)'}`);
+      if (lsAfter['TOKEN']) {
+        results.token = lsAfter['TOKEN'];
+        log(`*** TOKEN FOUND after guest click (${results.token.length} chars) ***`);
       }
 
-      results.networkTokens = networkTokens;
-    } else {
-      results.networkTokens = networkTokens;
+      // Check page after click
+      const afterClick = await page.evaluate(() => ({
+        title: document.title,
+        url: window.location.href,
+        text: document.body?.innerText?.slice(0, 500) || '',
+      }));
+      results.afterClickPage = afterClick;
+      log(`After click: title="${afterClick.title}"`);
+      log(`After click text: ${afterClick.text.slice(0, 200)}`);
+
+      // Also check localStorage for any token-like keys
+      for (const [k, v] of Object.entries(lsAfter)) {
+        if (k.toUpperCase().includes('TOKEN') || k.toUpperCase().includes('AUTH') || k.toUpperCase().includes('SESSION')) {
+          log(`  Token-like key: ${k} = ${String(v).slice(0, 100)}`);
+          if (!results.token) results.token = v;
+        }
+      }
     }
+
+    results.networkTokens = networkTokens;
 
   } catch (e) {
     results.errors.push(e.message);
