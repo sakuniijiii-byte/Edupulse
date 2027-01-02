@@ -1,10 +1,13 @@
 #!/usr/bin/env node
-// Browser probe: use headless Chromium to solve Cloudflare, enter guest mode,
-// and extract a session token from localStorage / network traffic.
+// Browser probe: use headless Chromium to solve Cloudflare on auth.pw.eduvibe.cc.cd,
+// then make a same-origin POST to /bypass to obtain a guest-mode session token.
+// Also intercepts the practice page's bypass request and rewrites it to the
+// Cloudflare-solvable auth origin to bypass CORS + IP block.
 // Runs in GitHub Actions where Chromium is available.
 
 import { writeFileSync, mkdirSync } from 'node:fs';
 
+const AUTH_ORIGIN = 'https://auth.pw.eduvibe.cc.cd';
 const SITE = 'https://pw.eduvibe.cc.cd';
 const BATCH = '678b4cf5a3a368218a2b16e7';
 const TARGET_URL = `${SITE}/infinite-practice?batchId=${BATCH}&epuidrive=1`;
@@ -26,7 +29,6 @@ async function main() {
   let browser;
   try {
     log('Launching headless Chromium (system Chrome)...');
-    // Find Chrome executable
     const { execSync } = await import('node:child_process');
     let chromePath = process.env.CHROME_PATH;
     if (!chromePath) {
@@ -39,7 +41,6 @@ async function main() {
         try { execSync(`test -x ${c}`, { stdio: 'ignore' }); chromePath = c; break; } catch {}
       }
       if (!chromePath) {
-        // Use `which` to find chrome
         try {
           chromePath = execSync('which google-chrome || which google-chrome-stable || which chromium || which chromium-browser', { encoding: 'utf8' }).trim().split('\n')[0];
         } catch {}
@@ -60,13 +61,12 @@ async function main() {
       ],
     });
   } catch (e) {
-    log(`Browser launch failed: ${e.message}`);
-    // Try with channel only
+    log(`Launch failed: ${e.message}`);
+    // Retry without executablePath
     try {
-      log('Retrying with channel=stable...');
+      log('Retrying with channel: stable...');
       browser = await puppeteer.default.launch({
-        headless: 'new',
-        channel: 'stable',
+        headless: 'new', channel: 'stable',
         args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
       });
     } catch (e2) {
@@ -87,300 +87,241 @@ async function main() {
       window.chrome = { runtime: {} };
     });
 
-    // Capture all network requests for token leaks
+    // Capture network responses for token leaks
     const networkTokens = [];
-    const failedRequests = [];
-    const consoleErrors = [];
-
-    // Enable request interception to bypass CORS on the bypass endpoint.
-    // The app at pw.eduvibe.cc.cd makes a cross-origin fetch to auth.penpencil.cc.cd/bypass.
-    // If the auth server doesn't return CORS headers (e.g. Cloudflare challenge HTML),
-    // the browser blocks the response. We inject CORS headers into the preflight response.
-    await page.setRequestInterception(true);
-    page.on('request', async (req) => {
-      const url = req.url();
-
-      // Capture Authorization headers on all requests
-      const auth = req.headers()['authorization'];
-      if (auth) networkTokens.push({ url: url.slice(0, 120), auth: auth.slice(0, 50) });
-
-      // Intercept CORS preflight for the auth domain and respond with proper CORS headers
-      if (url.includes('auth.penpencil.cc.cd') && req.method() === 'OPTIONS') {
-        log(`Intercepting CORS preflight: ${url}`);
-        try {
-          req.respond({
-            status: 204,
-            headers: {
-              'Access-Control-Allow-Origin': 'https://pw.eduvibe.cc.cd',
-              'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
-              'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-              'Access-Control-Max-Age': '86400',
-            },
-          });
-          return;
-        } catch (e) {
-          log(`Preflight intercept error: ${e.message}`);
-        }
-      }
-      req.continue();
-    });
-    page.on('requestfailed', (req) => {
-      const url = req.url();
-      if (url.includes('auth') || url.includes('bypass') || url.includes('token') || url.includes('api')) {
-        failedRequests.push({ url: url.slice(0, 150), failure: req.failure()?.errorText || 'unknown' });
-        log(`Request FAILED: ${url} (${req.failure()?.errorText})`);
-      }
-    });
-    page.on('console', (msg) => {
-      if (msg.type() === 'error') {
-        const text = msg.text();
-        consoleErrors.push(text);
-        log(`Console error: ${text.slice(0, 200)}`);
-      }
-    });
     page.on('response', async (res) => {
       try {
         const ct = res.headers()['content-type'] || '';
-        if (ct.includes('application/json') && !res.url().includes('cdn-cgi')) {
-          const url = res.url();
+        const url = res.url();
+        if (ct.includes('application/json') && !url.includes('cdn-cgi')) {
           const body = await res.text();
           if (body && body.length < 50000) {
-            const hasToken = body.includes('token') || body.includes('TOKEN') || body.includes('accessToken') || body.includes('jwt') || body.includes('sessionId') || body.includes('userToken');
-            if (hasToken || url.includes('auth') || url.includes('bypass') || url.includes('token') || url.includes('session')) {
-              networkTokens.push({ url: url.slice(0, 120), status: res.status(), hasToken, body: body.slice(0, 500) });
-              if (hasToken) log(`Network response with token: ${url}`);
+            const hasToken = body.includes('token') || body.includes('TOKEN') || body.includes('accessToken') || body.includes('jwt') || body.includes('sessionId') || body.includes('userToken') || body.includes('data.token');
+            if (hasToken || url.includes('bypass') || url.includes('auth') || url.includes('token') || url.includes('session')) {
+              networkTokens.push({ url: url.slice(0, 150), status: res.status(), hasToken, body: body.slice(0, 1000) });
+              log(`Network response [${res.status()}]: ${url} hasToken=${hasToken}`);
+              if (hasToken) log(`  body: ${body.slice(0, 300)}`);
             }
           }
         }
       } catch {}
     });
 
-    // FIRST: Navigate to auth.penpencil.cc.cd to solve Cloudflare on the auth origin.
-    // The Guest Access button makes a cross-origin fetch to auth.penpencil.cc.cd/bypass
-    // from pw.eduvibe.cc.cd. If Cloudflare isn't solved on the auth domain, the response
-    // lacks CORS headers and the browser blocks it.
-    log('Pre-solving Cloudflare on auth.penpencil.cc.cd...');
-    try {
-      await page.goto('https://auth.penpencil.cc.cd', { waitUntil: 'domcontentloaded', timeout: 60000 });
-      // Poll for Cloudflare challenge resolution on the auth origin
-      for (let i = 0; i < 12; i++) {
-        await new Promise(r => setTimeout(r, 5000));
-        const title = await page.title();
-        log(`  Auth CF poll ${i+1}: title="${title}"`);
-        if (title && title !== 'Just a moment...' && !title.includes('moment')) {
-          log('Auth origin Cloudflare resolved!');
-          break;
-        }
-      }
-    } catch (e) {
-      log(`Auth origin navigation error: ${e.message}`);
-    }
+    // === STEP 1: Navigate to auth.pw.eduvibe.cc.cd and solve Cloudflare ===
+    log(`\n=== STEP 1: Navigating to ${AUTH_ORIGIN} to solve Cloudflare ===`);
+    log(`Navigating to ${AUTH_ORIGIN}...`);
+    await page.goto(AUTH_ORIGIN, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
-    // Now navigate to the practice page (Cloudflare cookies for auth domain are now stored)
-    log(`Navigating to ${TARGET_URL}...`);
-    await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    log('Page loaded. Waiting for Cloudflare challenge to resolve...');
-
-    // Wait for Cloudflare challenge to complete - poll for the real page
-    let challengeResolved = false;
-    for (let i = 0; i < 12; i++) {
+    let cfResolved = false;
+    for (let i = 0; i < 15; i++) {
       await new Promise(r => setTimeout(r, 5000));
       const title = await page.title();
-      log(`  Poll ${i+1}: title="${title}"`);
-      if (title && title !== 'Just a moment...' && !title.includes('moment')) {
-        log('Cloudflare challenge resolved!');
-        challengeResolved = true;
+      log(`  CF poll ${i+1}: title="${title}"`);
+      if (title && title !== 'Just a moment...' && !title.includes('moment') && !title.includes('Attention Required')) {
+        log('Cloudflare challenge resolved on auth origin!');
+        cfResolved = true;
         break;
       }
     }
-
-    if (!challengeResolved) {
-      log('Cloudflare challenge did not resolve after 60s. Taking screenshot of challenge page.');
-      try {
-        await page.screenshot({ path: 'eduvibe-recon/cf-challenge.png', fullPage: true });
-      } catch (e) {}
-      // Try one more reload with longer wait
-      log('Reloading page and waiting longer...');
-      await page.goto(TARGET_URL, { waitUntil: 'networkidle2', timeout: 90000 });
-      await new Promise(r => setTimeout(r, 30000));
-      const title2 = await page.title();
-      log(`  After reload: title="${title2}"`);
+    if (!cfResolved) {
+      log('Cloudflare did not resolve on auth origin. Checking page content...');
+      const text = await page.evaluate(() => document.body?.innerText?.slice(0, 500) || '');
+      log(`  Page text: ${text}`);
     }
 
-    // Wait for the app to fully initialize
-    log('Waiting for app to initialize (10s)...');
-    await new Promise(r => setTimeout(r, 10000));
+    // === STEP 2: Make same-origin POST to /bypass ===
+    log('\n=== STEP 2: Same-origin POST to /bypass ===');
+    const bypassResults = [];
 
-    // Take a screenshot to see what's on the page
+    // Try POST /bypass
     try {
-      await page.screenshot({ path: 'eduvibe-recon/page-screenshot.png', fullPage: true });
-      log('Screenshot saved to eduvibe-recon/page-screenshot.png');
-    } catch (e) {
-      log(`Screenshot failed: ${e.message}`);
-    }
-
-    // Get the page title and visible text
-    const pageInfo = await page.evaluate(() => {
-      return {
-        title: document.title,
-        url: window.location.href,
-        text: document.body?.innerText?.slice(0, 2000) || '',
-        html: document.body?.innerHTML?.slice(0, 3000) || '',
-        iframes: document.querySelectorAll('iframe').length,
-        links: Array.from(document.querySelectorAll('a, button')).slice(0, 30).map(el => ({
-          tag: el.tagName,
-          text: (el.textContent || '').trim().slice(0, 60),
-          href: el.href || '',
-        })),
-      };
-    });
-    results.pageInfo = pageInfo;
-    log(`Page title: ${pageInfo.title}`);
-    log(`Page URL: ${pageInfo.url}`);
-    log(`Visible text (first 200 chars): ${pageInfo.text.slice(0, 200)}`);
-    log(`Iframes: ${pageInfo.iframes}`);
-    log(`Interactive elements: ${pageInfo.links.length}`);
-    for (const l of pageInfo.links.slice(0, 15)) {
-      log(`  ${l.tag}: "${l.text}" href=${l.href.slice(0, 60)}`);
-    }
-
-    // Check localStorage for TOKEN
-    log('Checking localStorage for TOKEN...');
-    const localStorageData = await page.evaluate(() => {
-      const result = {};
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        result[key] = localStorage.getItem(key);
-      }
-      return result;
-    });
-    results.localStorage = localStorageData;
-    log(`localStorage keys: ${Object.keys(localStorageData).join(', ')}`);
-
-    if (localStorageData['TOKEN']) {
-      results.token = localStorageData['TOKEN'];
-      log(`*** TOKEN FOUND in localStorage (${results.token.length} chars) ***`);
-    }
-
-    // Check sessionStorage too
-    log('Checking sessionStorage...');
-    const sessionStorageData = await page.evaluate(() => {
-      const result = {};
-      for (let i = 0; i < sessionStorage.length; i++) {
-        const key = sessionStorage.key(i);
-        result[key] = sessionStorage.getItem(key);
-      }
-      return result;
-    });
-    results.sessionStorage = sessionStorageData;
-    log(`sessionStorage keys: ${Object.keys(sessionStorageData).join(', ')}`);
-
-    // Try to find and click a "Guest" / "Continue as Guest" / "Skip" button
-    log('Searching for guest/skip/continue buttons...');
-    const guestClicks = await page.evaluate(() => {
-      const candidates = [];
-      document.querySelectorAll('button, a, [role="button"], [role="link"], div[role], span').forEach(el => {
-        const text = (el.textContent || '').trim().toLowerCase();
-        if (text.length > 0 && text.length < 60) {
-          if (/guest|skip|continue|enter|visit|guest mode|anonymous|without login|try|start/.test(text)) {
-            candidates.push({ tag: el.tagName, text: text.slice(0, 50), class: el.className?.toString?.().slice(0, 50) });
-          }
-        }
-      });
-      return candidates.slice(0, 20);
-    });
-    results.guestButtons = guestClicks;
-    log(`Found ${guestClicks.length} potential guest buttons:`);
-    for (const c of guestClicks) log(`  ${c.tag}: "${c.text}" (class: ${c.class})`);
-
-    // Try clicking the "Guest Access (Bypass)" button specifically
-    if (guestClicks.length > 0) {
-      log('Clicking "Guest Access (Bypass)" button...');
-      const clicked = await page.evaluate(() => {
-        let btn = document.querySelector('.uBTNeD');
-        if (!btn) {
-          const els = document.querySelectorAll('button, a, [role="button"]');
-          for (const el of els) {
-            const text = (el.textContent || '').trim().toLowerCase();
-            if (text.includes('guest') && text.includes('bypass')) { btn = el; break; }
-            if (text === 'guest access') { btn = el; break; }
-          }
-        }
-        if (btn) { btn.click(); return (btn.textContent || '').trim(); }
-        return null;
-      });
-      log(`  Clicked: "${clicked}"`);
-      await new Promise(r => setTimeout(r, 8000));
-
-      // Re-check localStorage after click
-      const lsAfter = await page.evaluate(() => {
-        const result = {};
-        for (let i = 0; i < localStorage.length; i++) {
-          const key = localStorage.key(i);
-          result[key] = localStorage.getItem(key);
-        }
-        return result;
-      });
-      results.localStorageAfterClick = lsAfter;
-      log(`localStorage after click keys: ${Object.keys(lsAfter).join(', ')}`);
-      if (lsAfter['TOKEN']) {
-        results.token = lsAfter['TOKEN'];
-        log(`*** TOKEN FOUND after guest click (${results.token.length} chars) ***`);
-      }
-
-      // Check if the page changed
-      const afterClick = await page.evaluate(() => ({
-        title: document.title,
-        url: window.location.href,
-        text: document.body?.innerText?.slice(0, 500) || '',
-      }));
-      results.afterClickPage = afterClick;
-      log(`After click: title="${afterClick.title}", url="${afterClick.url}"`);
-      log(`After click text: ${afterClick.text.slice(0, 200)}`);
-    }
-
-    // Try navigating to the auth page directly to trigger guest bypass
-    if (!results.token) {
-      log('No token yet. Trying auth.pw.eduvibe.cc.cd/bypass via browser...');
-      const authPage = await browser.newPage();
-      authPage.on('response', async (res) => {
+      log('POST /bypass (empty JSON body)...');
+      const resp1 = await page.evaluate(async (origin) => {
         try {
-          const url = res.url();
-          if (url.includes('bypass') || url.includes('token') || url.includes('auth')) {
-            const ct = res.headers()['content-type'] || '';
-            if (ct.includes('json')) {
-              const body = await res.text();
-              if (body) {
-                networkTokens.push({ url: url.slice(0, 120), status: res.status(), body: body.slice(0, 500) });
-              }
+          const r = await fetch(origin + '/bypass', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({}),
+          });
+          const text = await r.text();
+          return { status: r.status, text: text.slice(0, 2000) };
+        } catch (e) {
+          return { error: e.message };
+        }
+      }, AUTH_ORIGIN);
+      bypassResults.push({ method: 'POST', result: resp1 });
+      log(`  POST /bypass → ${resp1.status || resp1.error}`);
+      if (resp1.text) log(`  body: ${resp1.text.slice(0, 300)}`);
+
+      // Check for token in response
+      if (resp1.text) {
+        const tokenMatch = resp1.text.match(/"token"\s*:\s*"([^"]+)"/);
+        if (tokenMatch) {
+          results.token = tokenMatch[1];
+          log(`*** TOKEN FOUND in bypass response (${results.token.length} chars) ***`);
+        }
+        // Check for data.token nested
+        const dataTokenMatch = resp1.text.match(/"data"\s*:\s*{[^}]*"token"\s*:\s*"([^"]+)"/);
+        if (dataTokenMatch && !results.token) {
+          results.token = dataTokenMatch[1];
+          log(`*** TOKEN FOUND (nested data.token) (${results.token.length} chars) ***`);
+        }
+      }
+    } catch (e) {
+      log(`POST /bypass error: ${e.message}`);
+      bypassResults.push({ method: 'POST', error: e.message });
+    }
+
+    // Try GET /bypass
+    try {
+      log('GET /bypass...');
+      const resp2 = await page.evaluate(async (origin) => {
+        try {
+          const r = await fetch(origin + '/bypass', { method: 'GET' });
+          const text = await r.text();
+          return { status: r.status, text: text.slice(0, 2000) };
+        } catch (e) {
+          return { error: e.message };
+        }
+      }, AUTH_ORIGIN);
+      bypassResults.push({ method: 'GET', result: resp2 });
+      log(`  GET /bypass → ${resp2.status || resp2.error}`);
+      if (resp2.text) log(`  body: ${resp2.text.slice(0, 200)}`);
+    } catch (e) {
+      log(`GET /bypass error: ${e.message}`);
+    }
+
+    results.bypassResults = bypassResults;
+
+    // === STEP 3: Check localStorage/sessionStorage on auth page ===
+    log('\n=== STEP 3: Checking storage on auth page ===');
+    const authStorage = await page.evaluate(() => {
+      const ls = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        ls[k] = localStorage.getItem(k);
+      }
+      const ss = {};
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const k = sessionStorage.key(i);
+        ss[k] = sessionStorage.getItem(k);
+      }
+      return { localStorage: ls, sessionStorage: ss };
+    });
+    results.authPageStorage = authStorage;
+    log(`  localStorage keys: ${Object.keys(authStorage.localStorage).join(', ') || '(none)'}`);
+    log(`  sessionStorage keys: ${Object.keys(authStorage.sessionStorage).join(', ') || '(none)'}`);
+
+    if (authStorage.localStorage['TOKEN'] && !results.token) {
+      results.token = authStorage.localStorage['TOKEN'];
+      log(`*** TOKEN FOUND in auth localStorage (${results.token.length} chars) ***`);
+    }
+
+    // === STEP 4: Try practice page with request interception ===
+    if (!results.token) {
+      log('\n=== STEP 4: Practice page with URL rewrite interception ===');
+
+      // Enable request interception to rewrite bypass URL from penpencil to pw.eduvibe
+      await page.setRequestInterception(true);
+      page.on('request', async (req) => {
+        const url = req.url();
+
+        // Rewrite auth.penpencil.cc.cd → auth.pw.eduvibe.cc.cd for bypass calls
+        if (url.includes('auth.penpencil.cc.cd')) {
+          const newUrl = url.replace('auth.penpencil.cc.cd', 'auth.pw.eduvibe.cc.cd');
+          log(`Rewriting request URL: ${url.slice(0, 80)} → ${newUrl.slice(0, 80)}`);
+          try {
+            await req.continue({ url: newUrl });
+            return;
+          } catch (e) {
+            log(`URL rewrite error: ${e.message}`);
+          }
+        }
+        try { await req.continue(); } catch {}
+      });
+
+      // Navigate to practice page
+      log(`Navigating to ${TARGET_URL}...`);
+      await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+
+      // Poll for Cloudflare
+      for (let i = 0; i < 12; i++) {
+        await new Promise(r => setTimeout(r, 5000));
+        const title = await page.title();
+        log(`  CF poll ${i+1}: title="${title}"`);
+        if (title && title !== 'Just a moment...' && !title.includes('moment')) {
+          log('Cloudflare challenge resolved!');
+          break;
+        }
+      }
+
+      // Wait for app to initialize
+      log('Waiting for app to initialize (10s)...');
+      await new Promise(r => setTimeout(r, 10000));
+
+      // Find and click Guest Access (Bypass) button
+      const guestClicks = await page.evaluate(() => {
+        const els = document.querySelectorAll('button, a, [role="button"]');
+        const found = [];
+        for (const el of els) {
+          const text = (el.textContent || '').trim().toLowerCase();
+          if (text.includes('guest') && !text.includes('google')) {
+            found.push({ tag: el.tagName, text: (el.textContent || '').trim(), class: el.className || '' });
+          }
+        }
+        return found;
+      });
+      log(`Found ${guestClicks.length} guest buttons`);
+
+      if (guestClicks.length > 0) {
+        log('Clicking "Guest Access (Bypass)" button...');
+        const clicked = await page.evaluate(() => {
+          let btn = document.querySelector('.uBTNeD');
+          if (!btn) {
+            const els = document.querySelectorAll('button, a, [role="button"]');
+            for (const el of els) {
+              const text = (el.textContent || '').trim().toLowerCase();
+              if (text.includes('guest') && text.includes('bypass')) { btn = el; break; }
+              if (text === 'guest access') { btn = el; break; }
             }
           }
-        } catch {}
-      });
-      await authPage.goto('https://auth.pw.eduvibe.cc.cd/bypass', { waitUntil: 'networkidle2', timeout: 30000 });
-      await new Promise(r => setTimeout(r, 3000));
-      log('Auth page loaded. Checking for token...');
+          if (btn) { btn.click(); return (btn.textContent || '').trim(); }
+          return null;
+        });
+        log(`  Clicked: "${clicked}"`);
+        await new Promise(r => setTimeout(r, 8000));
 
-      const authLs = await authPage.evaluate(() => {
-        const result = {};
-        for (let i = 0; i < localStorage.length; i++) {
-          const key = localStorage.key(i);
-          result[key] = localStorage.getItem(key);
+        // Check localStorage
+        const lsAfter = await page.evaluate(() => {
+          const result = {};
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            result[key] = localStorage.getItem(key);
+          }
+          return result;
+        });
+        results.localStorageAfterClick = lsAfter;
+        log(`localStorage after click keys: ${Object.keys(lsAfter).join(', ') || '(none)'}`);
+        if (lsAfter['TOKEN']) {
+          results.token = lsAfter['TOKEN'];
+          log(`*** TOKEN FOUND after guest click (${results.token.length} chars) ***`);
         }
-        return result;
-      });
-      results.authPageLocalStorage = authLs;
-      if (authLs['TOKEN'] && !results.token) {
-        results.token = authLs['TOKEN'];
-        log(`*** TOKEN FOUND on auth page (${results.token.length} chars) ***`);
-      }
-    }
 
-    results.networkTokens = networkTokens;
-    results.failedRequests = failedRequests;
-    results.consoleErrors = consoleErrors.slice(0, 20);
-    log(`\nNetwork token captures: ${networkTokens.length}`);
-    for (const n of networkTokens.slice(0, 10)) log(`  ${n.url} → ${n.auth || n.body || ''}`);
+        // Check page after click
+        const afterClick = await page.evaluate(() => ({
+          title: document.title,
+          url: window.location.href,
+          text: document.body?.innerText?.slice(0, 500) || '',
+        }));
+        results.afterClickPage = afterClick;
+        log(`After click: title="${afterClick.title}"`);
+        log(`After click text: ${afterClick.text.slice(0, 200)}`);
+      }
+
+      results.networkTokens = networkTokens;
+    } else {
+      results.networkTokens = networkTokens;
+    }
 
   } catch (e) {
     results.errors.push(e.message);
