@@ -89,9 +89,25 @@ async function main() {
 
     // Capture all network requests for token leaks
     const networkTokens = [];
+    const failedRequests = [];
+    const consoleErrors = [];
     page.on('request', (req) => {
       const auth = req.headers()['authorization'];
       if (auth) networkTokens.push({ url: req.url().slice(0, 120), auth: auth.slice(0, 50) });
+    });
+    page.on('requestfailed', (req) => {
+      const url = req.url();
+      if (url.includes('auth') || url.includes('bypass') || url.includes('token') || url.includes('api')) {
+        failedRequests.push({ url: url.slice(0, 150), failure: req.failure()?.errorText || 'unknown' });
+        log(`Request FAILED: ${url} (${req.failure()?.errorText})`);
+      }
+    });
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        const text = msg.text();
+        consoleErrors.push(text);
+        log(`Console error: ${text.slice(0, 200)}`);
+      }
     });
     page.on('response', async (res) => {
       try {
@@ -310,6 +326,8 @@ async function main() {
     }
 
     results.networkTokens = networkTokens;
+    results.failedRequests = failedRequests;
+    results.consoleErrors = consoleErrors.slice(0, 20);
     log(`\nNetwork token captures: ${networkTokens.length}`);
     for (const n of networkTokens.slice(0, 10)) log(`  ${n.url} → ${n.auth || n.body || ''}`);
 
