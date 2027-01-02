@@ -145,6 +145,7 @@ jobs:
           EDUVIBE_TOKEN: ${{ inputs.eduvibeToken != '' && inputs.eduvibeToken || secrets.EDUVIBE_TOKEN }}
         run: |
           if [ "${{ steps.settings.outputs.mode }}" = "probe" ]; then
+            node scripts/eduvibe-infinite-capture/probe-pwlive.mjs
             node scripts/eduvibe-infinite-capture/probe-browser-guest.mjs
           else
           node scripts/eduvibe-infinite-capture/actions-fetch.mjs \
