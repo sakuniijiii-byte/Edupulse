@@ -2,8 +2,14 @@
   "steps": [
     "Launching headless Chromium (system Chrome)...",
     "Chrome path: /usr/bin/google-chrome",
+    "Pre-solving Cloudflare on auth.penpencil.cc.cd...",
+    "Console error: Failed to load resource: the server responded with a status of 403 ()",
+    "Console error: Failed to load resource: the server responded with a status of 403 ()",
+    "  Auth CF poll 1: title=\"Attention Required! | Cloudflare\"",
+    "Auth origin Cloudflare resolved!",
     "Navigating to https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7&epuidrive=1...",
     "Page loaded. Waiting for Cloudflare challenge to resolve...",
+    "Intercepting CORS preflight: https://auth.penpencil.cc.cd/count",
     "Console error: Access to fetch at 'https://auth.penpencil.cc.cd/count' from origin 'https://pw.eduvibe.cc.cd' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested reso",
     "Request FAILED: https://auth.penpencil.cc.cd/count (net::ERR_FAILED)",
     "Console error: Failed to load resource: net::ERR_FAILED",
@@ -32,6 +38,7 @@
     "  BUTTON: \"guest access (bypass)\" (class: uBTNeD)",
     "  SPAN: \"guest access (bypass)\" (class: )",
     "Clicking \"Guest Access (Bypass)\" button...",
+    "Intercepting CORS preflight: https://auth.penpencil.cc.cd/bypass",
     "  Clicked: \"Guest Access (Bypass)\"",
     "Console error: Access to fetch at 'https://auth.penpencil.cc.cd/bypass' from origin 'https://pw.eduvibe.cc.cd' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested res",
     "Request FAILED: https://auth.penpencil.cc.cd/bypass (net::ERR_FAILED)",
@@ -83,8 +90,8 @@
   },
   "localStorage": {},
   "sessionStorage": {
-    "_cfPre_tabId": "d39f2da6-3a7c-4cfc-9c84-b42f2c5f131a",
-    "_cltk": "4ge8sz"
+    "_cfPre_tabId": "f6fd7021-c1b6-4f41-a499-4fefbc1507e0",
+    "_cltk": "j2op74"
   },
   "guestButtons": [
     {
@@ -138,6 +145,8 @@
     }
   ],
   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 403 ()",
+    "Failed to load resource: the server responded with a status of 403 ()",
     "Access to fetch at 'https://auth.penpencil.cc.cd/count' from origin 'https://pw.eduvibe.cc.cd' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
     "Failed to load resource: net::ERR_FAILED",
     "Access to fetch at 'https://auth.penpencil.cc.cd/bypass' from origin 'https://pw.eduvibe.cc.cd' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
