@@ -1,0 +1,718 @@
+{
+  "steps": [
+    "Launching headless Chromium (system Chrome)...",
+    "Chrome path: /usr/bin/google-chrome",
+    "\n=== STEP 1: Navigate to http://pwlive.pages.dev ===",
+    "Response [200]: https://pwlive.pages.dev/manifest.json hasToken=false",
+    "Response [200]: https://status.eduvibe.us.ci/status?_t=1798915957556 hasToken=false",
+    "  CF poll 1: title=\"Physics Wallah — EduVibe | Live Batches, Notes, DPPs & Test Series\"",
+    "Cloudflare challenge resolved!",
+    "Waiting for app to initialize (10s)...",
+    "\n=== STEP 2: Page info ===",
+    "  Title: Physics Wallah — EduVibe | Live Batches, Notes, DPPs & Test Series",
+    "  URL: https://pwlive.pages.dev/",
+    "  Text: 5k+ students already learning!\n★★★★★\nWelcome to PW\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\nSign in to access all batches, DPPs & lectures for FREE\n\nContinue with Google\nOR INSTANT ACCESS\nGuest Access (Bypass)\nDonate PW Access\nCOMMUNITY\nHelp students study paid batches & DPPs for free\nBy continuing, you agree to our Terms of Service\nNeed help signing in?\n© 2027 EduVibe • All Rights Reserved",
+    "  Links (5):",
+    "    BUTTON: \"Continue with Google\" href=",
+    "    BUTTON: \"Guest Access (Bypass)\" href=",
+    "    BUTTON: \"Donate PW AccessCommunityHelp students study paid batches & DPPs for free\" href=",
+    "    BUTTON: \"Terms of Service\" href=",
+    "    BUTTON: \"Need help signing in?\" href=",
+    "\n=== STEP 3: Check storage ===",
+    "  localStorage: (none)",
+    "  sessionStorage: _cltk",
+    "\n=== STEP 4: Find guest buttons ===",
+    "Found 2 potential buttons:",
+    "  BUTTON: \"Continue with Google\" (class: UuX2l2)",
+    "  BUTTON: \"Guest Access (Bypass)\" (class: uBTNeD)",
+    "Clicking guest-like button...",
+    "  Clicked: \"guest access (bypass)\"",
+    "localStorage after click: (none)",
+    "After click: title=\"Physics Wallah — EduVibe | Live Batches, Notes, DPPs & Test Series\", url=\"https://pwlive.pages.dev/\"",
+    "After click text: 5k+ students already learning!\n★★★★★\nWelcome to PW\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\nSign in to access all batches, DPPs & lectures for FREE\n\nFailed to fetch\nContinue with Google\nOR INSTANT ACCESS\nGuest Access (Bypass)\nDonate PW Access\nCOMMUNITY\nHelp students study paid batches & ",
+    "\n=== STEP 5: Network requests summary ===",
+    "Total network events: 103",
+    "API/external responses: 37",
+    "  [200] https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+    "  [200] https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css",
+    "  [200] https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap",
+    "  [200] https://static.cloudflareinsights.com/beacon.min.js",
+    "  [200] https://www.clarity.ms/tag/zblm2nr784",
+    "  [200] https://scripts.clarity.ms/0.8.78/clarity.js",
+    "  [200] https://study.pw.eduvibe.cc.cd/remoteEntry.js?_net=1798915955841",
+    "  [204] https://j.clarity.ms/collect",
+    "  [200] https://auth.pw.eduvibe.cc.cd/remoteEntry.js?_rv=1798915955528",
+    "  [200] https://auth.pw.eduvibe.cc.cd/vendor-0.6f210bac.js",
+    "  [200] https://auth.pw.eduvibe.cc.cd/vendor-4.8a53281a.js",
+    "  [200] https://auth.pw.eduvibe.cc.cd/vendor-6.25e5b96c.js",
+    "  [200] https://auth.pw.eduvibe.cc.cd/security-90b8b4ed.c327beb7.js",
+    "  [200] https://auth.pw.eduvibe.cc.cd/__federation_expose_AuthPage.ab4941cd.chunk.css",
+    "  [200] https://auth.pw.eduvibe.cc.cd/vendor-2.ab6603b4.js",
+    "  [200] https://auth.pw.eduvibe.cc.cd/__federation_expose_AuthPage.04a83254.chunk.js",
+    "  [200] https://auth.pw.eduvibe.cc.cd/vendor-a924b268.3350dad3.js",
+    "  [200] https://auth.pw.eduvibe.cc.cd/vendor-586d0da6.a0ac20ca.js",
+    "  [200] https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "  [200] https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
+    "\n=== STEP 6: Try auth endpoints on pwlive.pages.dev ===",
+    "  POST /bypass → 405",
+    "  POST /token → 405",
+    "  GET /bypass → 200",
+    "    ct: text/html; charset=utf-8, body: \n<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n  <script>\n    (function () {\n      ",
+    "  POST /api/bypass → 405",
+    "\n=== STEP 7: Check app bundle for API URLs ===",
+    "Scripts: https://scripts.clarity.ms/0.8.78/clarity.js, https://www.clarity.ms/tag/zblm2nr784, https://auth.pw.eduvibe.cc.cd/remoteEntry.js?_rv=1798915955528, https://pwlive.pages.dev/assets/index-DuR6L0Wg.js, https://static.cloudflareinsights.com/beacon.min.js",
+    "  https://pwlive.pages.dev/assets/index-DuR6L0Wg.js → https://auth.pw.eduvibe.cc.cd/remoteEntry, https://home.pw.eduvibe.cc.cd/remoteEntry, https://purchase.pw.eduvibe.cc.cd/remoteEntry, https://video.pw.eduvibe.cc.cd/remoteEntry, https://study.pw.eduvibe.cc.cd/remoteEntry, https://community.pw.eduvibe.cc.cd/remoteEntry, https://infinite-practice.pw.eduvibe.cc.cd/remoteEntry, https://library.pw.eduvibe.cc.cd/remoteEntry, https://studymaterial.pw.eduvibe.cc.cd/remoteEntry, https://tracker.pw.eduvibe.cc.cd/remoteEntry, https://catchup.pw.eduvibe.cc.cd/remoteEntry, https://khazana.pw.eduvibe.cc.cd/remoteEntry, https://pi.pw.eduvibe.cc.cd/remoteEntry, https://offline.eduvibe.local/, https://video.penpencil.cc.cd/video-url-details, https://status.eduvibe.us.ci, https://eduvibe.cc.cd"
+  ],
+  "token": null,
+  "errors": [],
+  "pageInfo": {
+    "title": "Physics Wallah — EduVibe | Live Batches, Notes, DPPs & Test Series",
+    "url": "https://pwlive.pages.dev/",
+    "text": "5k+ students already learning!\n★★★★★\nWelcome to PW\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\nSign in to access all batches, DPPs & lectures for FREE\n\nContinue with Google\nOR INSTANT ACCESS\nGuest Access (Bypass)\nDonate PW Access\nCOMMUNITY\nHelp students study paid batches & DPPs for free\nBy continuing, you agree to our Terms of Service\nNeed help signing in?\n© 2027 EduVibe • All Rights Reserved",
+    "html": "\n  <div id=\"root\"><div class=\"App\"><div class=\"background-elements\"><div class=\"orb orb-1\"></div><div class=\"orb orb-2\"></div></div><div class=\"_5t4Bdy\"><div class=\"aHbjZ2\"></div><div class=\"SyKZ46\"><div class=\"VVJvr-\"><div class=\"uc6V9F\"><div class=\"OnJ3-B\"><span class=\"_4D-9fv\">Bharat's #1 Learning Platform</span><span class=\"_-7J4Mp\">★★★★★ 4.9/5</span></div><h1 class=\"_2BG3-b\">Learning That's Smart,<br>Simple &amp; <span class=\"vEWT6c\">100% Free!<svg class=\"_3zO5e7\" viewBox=\"0 0 180 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><path d=\"M3 14C50 4 125 3 177 11\" stroke=\"#EA580C\" stroke-width=\"4.5\" stroke-linecap=\"round\"></path></svg></span></h1><p class=\"HQFt5k\">“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”</p><div class=\"e-nupE\"><img alt=\"EduVibe\" class=\"RZWGCM\" loading=\"eager\" src=\"https://auth.pw.eduvibe.cc.cd/99090f5ccb74239e.webp\"></div></div><div class=\"qLk5QK\"><div class=\"F3t_aw\"><div class=\"_63Mi-T\"><div class=\"Hw_t3p\" aria-live=\"polite\"><span class=\"XaFQA2\"></span><span class=\"Z79ouZ\">5k+ students already learning!</span><span class=\"h2R-mW\">★★★★★</span></div><div class=\"hHOsga\"><img alt=\"Physics Wallah — EduVibe\" class=\"Az0vJe\" loading=\"eager\" src=\"https://auth.pw.eduvibe.cc.cd/78ff847a10f1faca.webp\"></div><h2 class=\"HfQoZe\">Welcome to PW</h2><p class=\"YqiKgo\">“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”</p><p class=\"gmwxzb\">Sign in to access all batches, DPPs &amp; lectures for <strong><em><u>FREE</u></em></strong></p></div><div class=\"Uykxw1\"><div class=\"kEDGzY\"><button type=\"button\" aria-busy=\"false\" class=\"UuX2l2\" aria-label=\"Continue with Google\"><svg class=\"A58d7h\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#4285F4\" d=\"M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z\"></path><path fill=\"#34A853\" d=\"M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 2",
+    "links": [
+      {
+        "tag": "BUTTON",
+        "text": "Continue with Google",
+        "href": ""
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Guest Access (Bypass)",
+        "href": ""
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Donate PW AccessCommunityHelp students study paid batches & DPPs for free",
+        "href": ""
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Terms of Service",
+        "href": ""
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Need help signing in?",
+        "href": ""
+      }
+    ]
+  },
+  "storage": {
+    "localStorage": {},
+    "sessionStorage": {
+      "_cltk": "18v21w6"
+    }
+  },
+  "guestButtons": [
+    {
+      "tag": "BUTTON",
+      "text": "Continue with Google",
+      "class": "UuX2l2"
+    },
+    {
+      "tag": "BUTTON",
+      "text": "Guest Access (Bypass)",
+      "class": "uBTNeD"
+    }
+  ],
+  "localStorageAfterClick": {},
+  "afterClickPage": {
+    "title": "Physics Wallah — EduVibe | Live Batches, Notes, DPPs & Test Series",
+    "url": "https://pwlive.pages.dev/",
+    "text": "5k+ students already learning!\n★★★★★\nWelcome to PW\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\nSign in to access all batches, DPPs & lectures for FREE\n\nFailed to fetch\nContinue with Google\nOR INSTANT ACCESS\nGuest Access (Bypass)\nDonate PW Access\nCOMMUNITY\nHelp students study paid batches & DPPs for free\nBy continuing, you agree to our Terms of Service\nNeed help signing in?\n© 2027 EduVibe • All Rights Reserved"
+  },
+  "auth_POST_/bypass": {
+    "status": 405,
+    "text": "",
+    "ct": null
+  },
+  "auth_POST_/token": {
+    "status": 405,
+    "text": "",
+    "ct": null
+  },
+  "auth_GET_/bypass": {
+    "status": 200,
+    "text": "\n<!doctype html>\n<html lang=\"en\">\n\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\" />\n  <script>\n    (function () {\n      try {\n        var saved = localStorage.getItem('theme');\n        var theme = (saved === 'dark' || saved === 'light')\n          ? saved\n          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');\n        document.documentElement.setAttribute('data-theme', theme);\n        document.documentElement.style.colorScheme = theme;\n      } catch (e) {\n        document.documentElement.setAttribute('data-theme', 'light');\n      }\n    })();\n  </script>\n\n  <title>Physics Wallah — EduVibe | Live Batches, Notes, DPPs &amp; Test Series</title>\n  <meta name=\"description\"\n    content=\"Access Physics Wallah batches, comprehensive study materials, DPP quizzes, lecture notes, video player, and test series on EduVibe for JEE Main, Advanced, NEET, and Board exams.\" />\n  <meta name=\"keywords\"\n    content=\"EduVibe, EduVibe CC, EduVibe PW, PW EduVibe, Edu Vibe, EduVibePW, EduVibe Tracker, Tracker 360, Digital Books EduVibe, EduVibe Books, Books EduVibe, books.eduvibe.cc.cd, Physics Wallah, PW, Alakh Pandey, PW Free, PW Batches Free, Free PW Batches, PW All Batches Free, PW All Batches Free Website, Physics Wallah Free, Physics Wallah Free Courses, PW Free Lectures, PW Free Lectures Website, PW Free Batch, All Batches of PW, PW Batches for Free, PW All Batches Free Access, PW Free Website Physics Wallah, Free PW All Batches, PW Free Batches Website, PW Study Free, PW Live Free, PW Free Study Material, PW Free Videos, Free Study Batches, JEE Free Course, NEET Free Course, IIT JEE Free Batches, NEET Free Batches, Free IIT JEE Preparation, Free NEET Preparation, Free Class 9 Course, Free Class 10 Course, Free Class 11 Course, Free Class 12 Course, Arjuna Batch, Lakshya Batch, Yakeen Batch, Prayas Batch, Udaan Batch, Uday Batch, Parishram Batch, Manz",
+    "ct": "text/html; charset=utf-8"
+  },
+  "auth_POST_/api/bypass": {
+    "status": 405,
+    "text": "",
+    "ct": null
+  },
+  "bundleUrls": [
+    "https://auth.pw.eduvibe.cc.cd/remoteEntry",
+    "https://home.pw.eduvibe.cc.cd/remoteEntry",
+    "https://purchase.pw.eduvibe.cc.cd/remoteEntry",
+    "https://video.pw.eduvibe.cc.cd/remoteEntry",
+    "https://study.pw.eduvibe.cc.cd/remoteEntry",
+    "https://community.pw.eduvibe.cc.cd/remoteEntry",
+    "https://infinite-practice.pw.eduvibe.cc.cd/remoteEntry",
+    "https://library.pw.eduvibe.cc.cd/remoteEntry",
+    "https://studymaterial.pw.eduvibe.cc.cd/remoteEntry",
+    "https://tracker.pw.eduvibe.cc.cd/remoteEntry",
+    "https://catchup.pw.eduvibe.cc.cd/remoteEntry",
+    "https://khazana.pw.eduvibe.cc.cd/remoteEntry",
+    "https://pi.pw.eduvibe.cc.cd/remoteEntry",
+    "https://offline.eduvibe.local/",
+    "https://video.penpencil.cc.cd/video-url-details",
+    "https://status.eduvibe.us.ci",
+    "https://eduvibe.cc.cd"
+  ],
+  "networkLog": [
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "http://pwlive.pages.dev/"
+    },
+    {
+      "type": "response",
+      "status": 307,
+      "url": "http://pwlive.pages.dev/",
+      "ct": ""
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://pwlive.pages.dev/"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://pwlive.pages.dev/",
+      "ct": "text/html; charset=utf-8"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://auth.pw.eduvibe.cc.cd/remoteEntry.js?_rv=1798915955528"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://pwlive.pages.dev/assets/index-DuR6L0Wg.js"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://pwlive.pages.dev/assets/rolldown-runtime-CXHxssQy.js"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://pwlive.pages.dev/assets/vendor-react-CyUat5UQ.js"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://pwlive.pages.dev/assets/vendor-router-DwMFMdGG.js"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://pwlive.pages.dev/assets/vendor-hls-C9zasEeQ.js"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://pwlive.pages.dev/assets/index-Bwyu6maj.css"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://pwlive.pages.dev/manifest.json"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+      "ct": "text/css; charset=utf-8"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://pwlive.pages.dev/assets/rolldown-runtime-CXHxssQy.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://pwlive.pages.dev/assets/vendor-react-CyUat5UQ.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css",
+      "ct": "text/css; charset=utf-8"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://pwlive.pages.dev/assets/index-Bwyu6maj.css",
+      "ct": "text/css; charset=utf-8"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://static.cloudflareinsights.com/beacon.min.js"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap",
+      "ct": "text/css; charset=utf-8"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://pwlive.pages.dev/manifest.json",
+      "ct": "application/json",
+      "hasToken": false,
+      "body": "{\n  \"name\": \"PW\",\n  \"short_name\": \"PW\",\n  \"start_url\": \"/\",\n  \"display\": \"standalone\",\n  \"background_color\": \"#ffffff\",\n  \"theme_color\": \"#5a4bda\",\n  \"icons\": [\n    {\n      \"src\": \"/LOGO-192.webp\",\n      \"sizes\": \"192x192\",\n      \"type\": \"image/webp\",\n      \"purpose\": \"any\"\n    },\n    {\n      \"src\": \"/LOGO-512.webp\",\n      \"sizes\": \"512x512\",\n      \"type\": \"image/webp\",\n      \"purpose\": \"any\"\n    }\n  ]\n}"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://static.cloudflareinsights.com/beacon.min.js",
+      "ct": "text/javascript;charset=UTF-8"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://pwlive.pages.dev/assets/index-DuR6L0Wg.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://pwlive.pages.dev/assets/vendor-router-DwMFMdGG.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://pwlive.pages.dev/assets/vendor-hls-C9zasEeQ.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://www.clarity.ms/tag/zblm2nr784"
+    },
+    {
+      "type": "request",
+      "method": "HEAD",
+      "url": "https://pwlive.pages.dev/manifest.json?_net=1798915955841"
+    },
+    {
+      "type": "request",
+      "method": "HEAD",
+      "url": "https://home.pw.eduvibe.cc.cd/remoteEntry.js?_net=1798915955841"
+    },
+    {
+      "type": "request",
+      "method": "HEAD",
+      "url": "https://study.pw.eduvibe.cc.cd/remoteEntry.js?_net=1798915955841"
+    },
+    {
+      "type": "request",
+      "method": "HEAD",
+      "url": "https://video.pw.eduvibe.cc.cd/remoteEntry.js?_net=1798915955841"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://www.clarity.ms/tag/zblm2nr784",
+      "ct": "application/x-javascript"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://scripts.clarity.ms/0.8.78/clarity.js"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://scripts.clarity.ms/0.8.78/clarity.js",
+      "ct": "application/javascript;charset=utf-8"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://study.pw.eduvibe.cc.cd/remoteEntry.js?_net=1798915955841",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "request",
+      "method": "POST",
+      "url": "https://j.clarity.ms/collect"
+    },
+    {
+      "type": "response",
+      "status": 204,
+      "url": "https://j.clarity.ms/collect",
+      "ct": ""
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://auth.pw.eduvibe.cc.cd/remoteEntry.js?_rv=1798915955528",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-0.6f210bac.js"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-2.ab6603b4.js"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-a924b268.3350dad3.js"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-4.8a53281a.js"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-586d0da6.a0ac20ca.js"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-6.25e5b96c.js"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://auth.pw.eduvibe.cc.cd/security-90b8b4ed.c327beb7.js"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://auth.pw.eduvibe.cc.cd/__federation_expose_AuthPage.ab4941cd.chunk.css"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://auth.pw.eduvibe.cc.cd/__federation_expose_AuthPage.04a83254.chunk.js"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-0.6f210bac.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-4.8a53281a.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-6.25e5b96c.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://auth.pw.eduvibe.cc.cd/security-90b8b4ed.c327beb7.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://auth.pw.eduvibe.cc.cd/__federation_expose_AuthPage.ab4941cd.chunk.css",
+      "ct": "text/css; charset=utf-8"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-2.ab6603b4.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://auth.pw.eduvibe.cc.cd/__federation_expose_AuthPage.04a83254.chunk.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-a924b268.3350dad3.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-586d0da6.a0ac20ca.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "blob:https://pwlive.pages.dev/b4790779-77ad-45c3-a965-753f986f4f25"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://auth.pw.eduvibe.cc.cd/99090f5ccb74239e.webp"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://auth.pw.eduvibe.cc.cd/78ff847a10f1faca.webp"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "blob:https://pwlive.pages.dev/b4790779-77ad-45c3-a965-753f986f4f25",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://auth.penpencil.cc.cd/count"
+    },
+    {
+      "type": "request",
+      "method": "OPTIONS",
+      "url": "https://auth.penpencil.cc.cd/count"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "ct": "font/woff2"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
+      "ct": "font/woff2"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://home.pw.eduvibe.cc.cd/remoteEntry.js?_net=1798915955841",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://auth.pw.eduvibe.cc.cd/78ff847a10f1faca.webp",
+      "ct": "image/webp"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://auth.pw.eduvibe.cc.cd/99090f5ccb74239e.webp",
+      "ct": "image/webp"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://c.clarity.ms/c.gif"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://pwlive.pages.dev/favicon.ico"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://pwlive.pages.dev/LOGO-192.webp"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-XXWPE60GYY"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://status.eduvibe.cc.cd/remoteEntry.js"
+    },
+    {
+      "type": "response",
+      "status": 302,
+      "url": "https://c.clarity.ms/c.gif",
+      "ct": ""
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://c.bing.com/c.gif?ctsa=mr&CtsSyncId=7DDD7B0860984CDCB5DD4E0A9EBFEBE7&RedC=c.clarity.ms&MXFR=3E6CD2CE757462731E76CA8C71746CDD"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://pwlive.pages.dev/favicon.ico",
+      "ct": "image/vnd.microsoft.icon"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://pwlive.pages.dev/favicon.ico"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://pwlive.pages.dev/LOGO-192.webp",
+      "ct": "image/webp"
+    },
+    {
+      "type": "response",
+      "status": 304,
+      "url": "https://pwlive.pages.dev/favicon.ico",
+      "ct": ""
+    },
+    {
+      "type": "response",
+      "status": 302,
+      "url": "https://c.bing.com/c.gif?ctsa=mr&CtsSyncId=7DDD7B0860984CDCB5DD4E0A9EBFEBE7&RedC=c.clarity.ms&MXFR=3E6CD2CE757462731E76CA8C71746CDD",
+      "ct": ""
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://c.clarity.ms/c.gif?ctsa=mr&CtsSyncId=7DDD7B0860984CDCB5DD4E0A9EBFEBE7&MUID=34A6712497C8618D3FA16966968460FB"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://c.clarity.ms/c.gif?ctsa=mr&CtsSyncId=7DDD7B0860984CDCB5DD4E0A9EBFEBE7&MUID=34A6712497C8618D3FA16966968460FB",
+      "ct": "image/gif"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://www.googletagmanager.com/gtag/js?id=G-XXWPE60GYY",
+      "ct": "application/javascript; charset=UTF-8"
+    },
+    {
+      "type": "request",
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XXWPE60GYY&gtm=45je6cg1v9260014849za208zd9260014849xf1&_p=1798915956863&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=604667978.1798915957&frm=0&ngs=1&pscdl=noa"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://video.pw.eduvibe.cc.cd/remoteEntry.js?_net=1798915955841",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "response",
+      "status": 204,
+      "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XXWPE60GYY&gtm=45je6cg1v9260014849za208zd9260014849xf1&_p=1798915956863&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=604667978.1798915957&frm=0&ngs=1&pscdl=noa",
+      "ct": "text/plain"
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://status.eduvibe.cc.cd/remoteEntry.js",
+      "ct": "application/javascript"
+    },
+    {
+      "type": "request",
+      "method": "GET",
+      "url": "https://status.eduvibe.us.ci/status?_t=1798915957556"
+    },
+    {
+      "type": "request",
+      "method": "OPTIONS",
+      "url": "https://status.eduvibe.us.ci/status?_t=1798915957556"
+    },
+    {
+      "type": "request",
+      "method": "POST",
+      "url": "https://j.clarity.ms/collect"
+    },
+    {
+      "type": "response",
+      "status": 204,
+      "url": "https://j.clarity.ms/collect",
+      "ct": ""
+    },
+    {
+      "type": "response",
+      "status": 204,
+      "url": "https://status.eduvibe.us.ci/status?_t=1798915957556",
+      "ct": ""
+    },
+    {
+      "type": "response",
+      "status": 200,
+      "url": "https://status.eduvibe.us.ci/status?_t=1798915957556",
+      "ct": "application/json; charset=utf-8",
+      "hasToken": false,
+      "body": "{\"status\":\"ok\",\"platform\":\"PhysicsWallah\",\"maintenance\":false,\"message\":\"\",\"maintenanceUntil\":null,\"ticket\":\"UGh5c2ljc1dhbGxhaHwxNzk4OTE1OTU4MDQyfDQ1NTJlZjM4NjEzYTVjMDAxMDg5MjBhNzM0MjgyM2U3fGVkMmE1YmFhZDBkMTU3MWF8ODU0N2NjOWI4NWI0fDMzMmVmZmIxMjg2NHwxNzIuMTM0LjIyMC4wLzI0.ldthL01ly6dzKPIB17m8TaH0y8Jsk0GdAseOXekeb3g\",\"keygen\":{\"enabled\":false,\"hasValidPass\":true,\"pass\":\"\",\"expiresAt\":1799002358042,\"authRequired\":true},\"config\":{\"intervalMs\":30000,\"ticketTtlMs\":120000}}"
+    },
+    {
+      "type": "response",
+      "status": 204,
+      "url": "https://auth.penpencil.cc.cd/count",
+      "ct": ""
+    },
+    {
+      "type": "request",
+      "method": "POST",
+      "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XXWPE60GYY&gtm=45je6cg1v9260014849za200zd9260014849xf1&_p=1798915956863&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=604667978.1798915957&frm="
+    },
+    {
+      "type": "response",
+      "status": 204,
+      "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-XXWPE60GYY&gtm=45je6cg1v9260014849za200zd9260014849xf1&_p=1798915956863&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=604667978.1798915957&frm=",
+      "ct": "text/plain"
+    },
+    {
+      "type": "request",
+      "method": "OPTIONS",
+      "url": "https://auth.penpencil.cc.cd/bypass"
+    },
+    {
+      "type": "request",
+      "method": "POST",
+      "url": "https://auth.penpencil.cc.cd/bypass"
+    }
+  ]
+}
