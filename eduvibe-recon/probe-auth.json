@@ -1,0 +1,85 @@
+{
+  "at": "2027-01-02T09:52:24.232Z",
+  "results": [
+    {
+      "label": "GET /bypass",
+      "status": 200,
+      "body": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,interactive-widget=resizes-content\"><title>Physics Wallah - EduVibe</title><meta name=\"agent:instructions\" content=\"Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\"><meta name=\"agent:endpoint\" content=\"https://auth.pw.eduvibe.cc.cd/.well-known/"
+    },
+    {
+      "label": "POST /bypass empty",
+      "status": 405,
+      "body": ""
+    },
+    {
+      "label": "POST /bypass credential",
+      "status": 405,
+      "body": ""
+    },
+    {
+      "label": "POST /bypass type=free",
+      "status": 405,
+      "body": ""
+    },
+    {
+      "label": "POST /bypass mode=anonymous",
+      "status": 405,
+      "body": ""
+    },
+    {
+      "label": "POST /api/auth/token",
+      "status": 405,
+      "body": ""
+    },
+    {
+      "label": "POST /api/login",
+      "status": 405,
+      "body": ""
+    },
+    {
+      "label": "POST /api/auth/login",
+      "status": 405,
+      "body": ""
+    },
+    {
+      "label": "POST /auth/token",
+      "status": 405,
+      "body": ""
+    },
+    {
+      "label": "POST /token",
+      "status": 405,
+      "body": ""
+    },
+    {
+      "label": "POST /api/token",
+      "status": 405,
+      "body": ""
+    },
+    {
+      "label": "GET /remoteEntry.js",
+      "status": 200,
+      "body": "(()=>{var __webpack_modules__={2630(e,t,r){\"use strict\";r.d(t,{R0:()=>m,eS:()=>p,V8:()=>y});var n,o=JSON.parse('{\"domains\":[\"pw.eduvibe.cc.cd\",\"pw.eduvibe.us.ci\",\"pwlive.pages.dev\"]}'),a=g;function i(e,t){return u(e- -965,t)}for(var s=a();;)try{if(-parseInt(i(-542,-545))/1+-parseInt(i(-552,-541))/2+-parseInt(i(-530,-521))/3*(parseInt(i(-529,-538))/4)+-parseInt(i(-538,-524))/5*(parseInt(i(-539,-536))/6)+-parseInt(i(-537,-541))/7+parseInt(i(-534,-545))/8+parseInt(i(-554,-564))/9===326404)break;s.p"
+    },
+    {
+      "label": "GET /bypass?type=free",
+      "status": 200,
+      "body": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,interactive-widget=resizes-content\"><title>Physics Wallah - EduVibe</title><meta name=\"agent:instructions\" content=\"Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\"><meta name=\"agent:endpoint\" content=\"https://auth.pw.eduvibe.cc.cd/.well-known/"
+    },
+    {
+      "label": "GET /bypass?mode=anonymous",
+      "status": 200,
+      "body": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,interactive-widget=resizes-content\"><title>Physics Wallah - EduVibe</title><meta name=\"agent:instructions\" content=\"Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\"><meta name=\"agent:endpoint\" content=\"https://auth.pw.eduvibe.cc.cd/.well-known/"
+    },
+    {
+      "label": "POST /bypass form",
+      "status": 405,
+      "body": ""
+    },
+    {
+      "label": "POST /bypass +gate",
+      "status": 405,
+      "body": ""
+    }
+  ]
+}
