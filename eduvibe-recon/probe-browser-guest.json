@@ -4,6 +4,9 @@
     "Chrome path: /usr/bin/google-chrome",
     "Navigating to https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7&epuidrive=1...",
     "Page loaded. Waiting for Cloudflare challenge to resolve...",
+    "Console error: Access to fetch at 'https://auth.penpencil.cc.cd/count' from origin 'https://pw.eduvibe.cc.cd' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested reso",
+    "Request FAILED: https://auth.penpencil.cc.cd/count (net::ERR_FAILED)",
+    "Console error: Failed to load resource: net::ERR_FAILED",
     "  Poll 1: title=\"Physics Wallah — EduVibe | Live Batches, Notes, DPPs & Test Series\"",
     "Cloudflare challenge resolved!",
     "Waiting for app to initialize (10s)...",
@@ -30,6 +33,9 @@
     "  SPAN: \"guest access (bypass)\" (class: )",
     "Clicking \"Guest Access (Bypass)\" button...",
     "  Clicked: \"Guest Access (Bypass)\"",
+    "Console error: Access to fetch at 'https://auth.penpencil.cc.cd/bypass' from origin 'https://pw.eduvibe.cc.cd' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested res",
+    "Request FAILED: https://auth.penpencil.cc.cd/bypass (net::ERR_FAILED)",
+    "Console error: Failed to load resource: net::ERR_FAILED",
     "localStorage after click keys: ",
     "After click: title=\"Physics Wallah — EduVibe | Live Batches, Notes, DPPs & Test Series\", url=\"https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7&epuidrive=1\"",
     "After click text: 5k+ students already learning!\n★★★★★\nWelcome to PW\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\nSign in to access all batches, DPPs & lectures for FREE\n\nFailed to fetch\nContinue with Google\nOR",
@@ -77,8 +83,8 @@
   },
   "localStorage": {},
   "sessionStorage": {
-    "_cfPre_tabId": "7c3038c5-5e3b-4236-b187-d8bf7fcd7913",
-    "_cltk": "1rug59c"
+    "_cfPre_tabId": "d39f2da6-3a7c-4cfc-9c84-b42f2c5f131a",
+    "_cltk": "4ge8sz"
   },
   "guestButtons": [
     {
@@ -120,5 +126,21 @@
       "status": 200,
       "body": "{\"i\":60,\"n\":false}"
     }
+  ],
+  "failedRequests": [
+    {
+      "url": "https://auth.penpencil.cc.cd/count",
+      "failure": "net::ERR_FAILED"
+    },
+    {
+      "url": "https://auth.penpencil.cc.cd/bypass",
+      "failure": "net::ERR_FAILED"
+    }
+  ],
+  "consoleErrors": [
+    "Access to fetch at 'https://auth.penpencil.cc.cd/count' from origin 'https://pw.eduvibe.cc.cd' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'https://auth.penpencil.cc.cd/bypass' from origin 'https://pw.eduvibe.cc.cd' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED"
   ]
 }
