@@ -1,0 +1,46 @@
+{
+ "at": "2027-01-02T09:41:11.972Z",
+ "chapters": [],
+ "calls": [
+  {
+   "url": "https://auth.pw.eduvibe.cc.cd/bypass",
+   "method": "POST",
+   "status": 405,
+   "cf": "",
+   "err": null,
+   "bodyHead": ""
+  },
+  {
+   "url": "https://auth.penpencil.cc.cd/bypass",
+   "method": "POST",
+   "status": 403,
+   "cf": "",
+   "err": null,
+   "bodyHead": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
+  },
+  {
+   "url": "https://auth.penpencil.co/bypass",
+   "method": "POST",
+   "status": 0,
+   "cf": "",
+   "err": "28 curl: (28) Connection timed out after 12001 milliseconds",
+   "bodyHead": ""
+  },
+  {
+   "url": "https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7",
+   "method": "GET",
+   "status": 401,
+   "cf": "",
+   "err": null,
+   "bodyHead": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}"
+  },
+  {
+   "url": "https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7",
+   "method": "GET",
+   "status": 401,
+   "cf": "",
+   "err": null,
+   "bodyHead": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}"
+  }
+ ]
+}

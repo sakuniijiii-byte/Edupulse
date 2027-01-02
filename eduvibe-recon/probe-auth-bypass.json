@@ -1,0 +1,75 @@
+{
+  "at": "2027-01-02T10:03:46.228Z",
+  "results": [
+    {
+      "label": "GET site (get CF cookies)",
+      "status": 403,
+      "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-s6NTsMHBygwpMUr0k6lCVB&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+      "setCookie": null,
+      "url": "https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7"
+    },
+    {
+      "label": "POST bypass browser-headers",
+      "status": 403,
+      "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-LxHknBMory7JuHpCCpJWKE&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+      "setCookie": null,
+      "url": "https://auth.penpencil.cc.cd/bypass"
+    },
+    {
+      "label": "POST bypass +cf-headers",
+      "status": 403,
+      "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-jCZz8zLPjhhlm3N9R3nJZz&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+      "setCookie": null,
+      "url": "https://auth.penpencil.cc.cd/bypass"
+    },
+    {
+      "label": "GET auth.penpencil /bypass",
+      "status": 403,
+      "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-xTwAwhpESdnl75C7ajErV2&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+      "setCookie": null,
+      "url": "https://auth.penpencil.cc.cd/bypass"
+    },
+    {
+      "label": "POST auth.pw.eduvibe /bypass +headers",
+      "status": 403,
+      "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-eZ4tXUNHve2DxHzNHljco3&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+      "setCookie": null,
+      "url": "https://auth.pw.eduvibe.cc.cd/bypass"
+    },
+    {
+      "label": "POST bypass body {}",
+      "status": 403,
+      "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-N46T1MIhNAEuwMFmJNTlp2&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+      "setCookie": null,
+      "url": "https://auth.penpencil.cc.cd/bypass"
+    },
+    {
+      "label": "OPTIONS bypass",
+      "status": 403,
+      "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-7K8RD23StCnVXTYZ4JbaJe&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+      "setCookie": null,
+      "url": "https://auth.penpencil.cc.cd/bypass"
+    },
+    {
+      "label": "POST /kms/v3/quorum/derive-session-ticket",
+      "status": 403,
+      "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-3xnIp0PzQsnYsiPZKFfwVR&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+      "setCookie": null,
+      "url": "https://auth.penpencil.cc.cd/kms/v3/quorum/derive-session-ticket"
+    },
+    {
+      "label": "POST auth.pw /kms/derive-session-ticket",
+      "status": 403,
+      "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-zJRgw6Tfmhrdns1sts8oS4&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+      "setCookie": null,
+      "url": "https://auth.pw.eduvibe.cc.cd/kms/v3/quorum/derive-session-ticket"
+    },
+    {
+      "label": "GET auth.penpencil root",
+      "status": 403,
+      "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-LqITFpAM6IuksiO6h7lpNf&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s",
+      "setCookie": null,
+      "url": "https://auth.penpencil.cc.cd/"
+    }
+  ]
+}

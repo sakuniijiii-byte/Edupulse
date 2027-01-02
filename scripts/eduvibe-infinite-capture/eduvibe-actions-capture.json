@@ -1,0 +1,133 @@
+{
+ "kind": "eduvibe-infinite-capture",
+ "startedAt": "2027-01-02T09:40:55.353Z",
+ "pageUrl": "https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7&epuidrive=1&epsubj=Botany&epch=3",
+ "via": "github-actions",
+ "note": "Headless capture of the infinite-practice MFE endpoints. start-test bodies contain only first-seen (unique) questions; submit-question bodies are slimmed to options(isCorrect)+solution.",
+ "chapters": [],
+ "calls": [
+  {
+   "via": "actions",
+   "url": "https://auth.pw.eduvibe.cc.cd/bypass",
+   "method": "POST",
+   "status": 405,
+   "contentType": "",
+   "ms": 219,
+   "cfRay": "a738ce16f9c29007-MSP",
+   "cfMitigated": "",
+   "server": "cloudflare",
+   "redirectedTo": "",
+   "reqHeaders": {
+    "content-type": "application/json",
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "x-request-signature": "0bb59fdb3fdfbdd9d467d0eaf9f2a056c4ce2f9e4e81ab188bcfd29c383e0fce",
+    "x-request-timestamp": "1798882855359",
+    "x-puzzle-nonce": "2"
+   },
+   "reqBody": "{}",
+   "error": null,
+   "body": null,
+   "gated": true
+  },
+  {
+   "via": "actions",
+   "url": "https://auth.penpencil.cc.cd/bypass",
+   "method": "POST",
+   "status": 403,
+   "contentType": "text/html; charset=UTF-8",
+   "ms": 1380,
+   "cfRay": "a738ce21bbe53cdb-MSP",
+   "cfMitigated": "",
+   "server": "cloudflare",
+   "redirectedTo": "",
+   "reqHeaders": {
+    "content-type": "application/json",
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "x-request-signature": "75495ee4b44113bfe3a41a36c1e9bfb8bc4a952b820765fcc736de08f5cd6c85",
+    "x-request-timestamp": "1798882855880",
+    "x-puzzle-nonce": "7"
+   },
+   "reqBody": "{}",
+   "error": null,
+   "body": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n<title>Attention Required! | Cloudflare</title>\n<meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" />\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<link rel=\"stylesheet\" id=\"cf_styles-css\" href=\"/cdn-cgi/styles/cf.errors.css\" />\n<!--[if lt IE 9]><link rel=\"stylesheet\" id='cf_styles-ie-css' href=\"/cdn-cgi/styles/cf.errors.ie.css\" /><![endif]-->\n<style>body{margin:0;padding:0}</style>\n\n\n<!--[if gte IE 10]><!-->\n<script>\n  if (!navigator.cookieEnabled) {\n    window.addEventListener('DOMContentLoaded', function () {\n      var cookieEl = document.getElementById('cookie-alert');\n      cookieEl.style.display = 'block';\n    })\n  }\n</script>\n<!--<![endif]-->\n\n</head>\n<body>\n  <div id=\"cf-wrapper\">\n    <div class=\"cf-alert cf-alert-error cf-cookie-error\" id=\"cookie-alert\" data-translate=\"enable_cookies\">Please enable cookies.</div>\n    <div id=\"cf-error-details\" class=\"cf-error-details-wrapper\">\n      <div class=\"cf-wrapper cf-header cf-error-overview\">\n        <h1 data-translate=\"block_headline\">Sorry, you have been blocked</h1>\n        <h2 class=\"cf-subheadline\"><span data-translate=\"unable_to_access\">You are unable to access</span> penpencil.cc.cd</h2>\n      </div><!-- /.header -->\n\n      <div class=\"cf-section cf-highlight\">\n        <div class=\"cf-wrapper\">\n          <div class=\"cf-screenshot-container cf-screenshot-full\">\n            \n              <span class=\"cf-no-screenshot error\"></span>\n            \n          </div>\n        </div>\n      </div><!-- /.captcha-container -->\n\n      <div class=\"cf-section cf-wrapper\">\n        <div class=\"cf-columns two\">\n          <div class=\"cf-column\">\n            <h2 data-translate=\"blocked_why_headline\">Why have I been blocked?</h2>\n\n            <p data-translate=\"blocked_why_detail\">This website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL command or malformed data.</p>\n          </div>\n\n          <div class=\"cf-column\">\n            <h2 data-translate=\"blocked_resolve_headline\">What can I do to resolve this?</h2>\n\n            <p data-translate=\"blocked_resolve_detail\">You can email the site owner to let them know you were blocked. Please include what you were doing when this page came up and the Cloudflare Ray ID found at the bottom of this page.</p>\n          </div>\n        </div>\n      </div><!-- /.section -->\n\n      <div class=\"cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300\">\n    <p class=\"text-13\">\n      <span class=\"cf-footer-item sm:block sm:mb-1\">Cloudflare Ray ID: <strong class=\"font-semibold\">a738ce21bbe53cdb</strong></span>\n      <span class=\"cf-footer-separator sm:hidden\">&bull;</span>\n      <span id=\"cf-footer-item-ip\" class=\"cf-footer-item hidden sm:block sm:mb-1\">\n        Your IP:\n        <button type=\"button\" id=\"cf-footer-ip-reveal\" class=\"cf-footer-ip-reveal-btn\">Click to reveal</button>\n        <span class=\"hidden\" id=\"cf-footer-ip\">172.170.40.105</span>\n        <span class=\"cf-footer-separator sm:hidden\">&bull;</span>\n      </span>\n      <span class=\"cf-footer-item sm:block sm:mb-1\"><span>Performance &amp; security by</span> <a rel=\"noopener noreferrer\" href=\"https://www.cloudflare.com/5xx-error-landing\" id=\"brand_link\" target=\"_blank\">Cloudflare</a></span>\n      \n    </p>\n    <script>(function(){function d(){var b=a.getElementById(\"cf-footer-item-ip\"),c=a.getElementById(\"cf-footer-ip-reveal\");b&&\"classList\"in b&&(b.classList.remove(\"hidden\"),c.addEventListener(\"click\",function(){c.classList.add(\"hidden\");a.getElementById(\"cf-footer-ip\").classList.remove(\"hidden\")}))}var a=document;document.addEventListener&&a.addEventListener(\"DOMContentLoaded\",d)})();</script>\n  </div><!-- /.error-footer -->\n\n    </div><!-- /#cf-error-details -->\n  </div><!-- /#cf-wrapper -->\n\n  <script>\n    window._cf_translation = {};\n    \n    \n  </script>\n<script>window.__CF$cv$params={r:'a738ce21bbe53cdb',t:'MTc5ODg4Mjg1Nw==',u:'01a2d5c61123713f96378498cfae540b',ut:'ChkkeC7eEvy_ynU5-Jr4WbBSxI_W8ffUMyGzGbtFEzlCTlodb7J-2gvtgZOWjraiOgKTZjSlE-dWCQgYwTKxU8R5jYeIY35WDS8iTGuXO60PJGT6yyKa42f_BpIDdkAF2y_8m-vB7eUeraEShRj1KFnlTIpuNM7RKhxwETdmQbka_s1SvN_iH6HRAviUb_uJlQ',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a738ce21bbe53cdb',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>\n</html>",
+   "gated": true
+  },
+  {
+   "via": "actions",
+   "url": "https://auth.penpencil.co/bypass",
+   "method": "POST",
+   "status": 0,
+   "contentType": "",
+   "ms": 12054,
+   "cfRay": "",
+   "cfMitigated": "",
+   "server": "",
+   "redirectedTo": "",
+   "reqHeaders": {
+    "content-type": "application/json",
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "x-request-signature": "bc6a0c5bf03ad5864bb74ea1786406990fd294abd1773f841a59db5aaa3ae177",
+    "x-request-timestamp": "1798882857560",
+    "x-puzzle-nonce": "18"
+   },
+   "reqBody": "{}",
+   "error": "28 curl: (28) Connection timed out after 12001 milliseconds",
+   "body": null,
+   "gated": true
+  },
+  {
+   "via": "actions",
+   "url": "https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7",
+   "method": "GET",
+   "status": 401,
+   "contentType": "application/json; charset=utf-8",
+   "ms": 1139,
+   "cfRay": "a738ce72cbbb9007-MSP",
+   "cfMitigated": "",
+   "server": "cloudflare",
+   "redirectedTo": "",
+   "reqHeaders": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "x-request-signature": "30a59f11d72699973becc2ea2e21b1f496b811b58b3182ac8a4890d7e9724b6a",
+    "x-request-timestamp": "1798882869916",
+    "x-puzzle-nonce": "11"
+   },
+   "reqBody": null,
+   "error": null,
+   "body": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
+   "gated": true
+  },
+  {
+   "via": "actions",
+   "url": "https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7",
+   "method": "GET",
+   "status": 401,
+   "contentType": "application/json; charset=utf-8",
+   "ms": 313,
+   "cfRay": "a738ce7a2b498605-MSP",
+   "cfMitigated": "",
+   "server": "cloudflare",
+   "redirectedTo": "",
+   "reqHeaders": {
+    "client-id": "5eb393ee95fab7468a79d189",
+    "client-type": "WEB",
+    "client-version": "300",
+    "x-request-signature": "58e3b858fb10a5ad5c1fa1562257cf1974904f272b5158bdeeee4b614ff58f0e",
+    "x-request-timestamp": "1798882871357",
+    "x-puzzle-nonce": "11"
+   },
+   "reqBody": null,
+   "error": null,
+   "body": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
+   "gated": true
+  }
+ ]
+}
