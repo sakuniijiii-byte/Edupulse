@@ -125,6 +125,78 @@ async function main() {
     log('Waiting for app to initialize (10s)...');
     await new Promise(r => setTimeout(r, 10000));
 
+    // === STEP 1b: Check auth SPA remoteEntry.js for different authApiUrl ===
+    log('\n=== STEP 1b: Check auth.pw.eduvibe.cc.cd remoteEntry.js for authApiUrl ===');
+    try {
+      // Fetch the auth SPA's remoteEntry.js and search for authApiUrl
+      const remoteEntry = await fetch(`${AUTH_ORIGIN}/remoteEntry.js`);
+      const remoteText = await remoteEntry.text();
+      log(`  remoteEntry.js: ${remoteText.length} bytes, status ${remoteEntry.status}`);
+
+      // Search for authApiUrl
+      const authApiMatch = remoteText.match(/authApiUrl[^,}]{1,100}/);
+      if (authApiMatch) {
+        log(`  authApiUrl found: ${authApiMatch[0]}`);
+        results.authSpaAuthApiUrl = authApiMatch[0];
+      } else {
+        log('  authApiUrl NOT found in remoteEntry.js');
+      }
+
+      // Search for all URLs in the bundle
+      const urls = [...remoteText.matchAll(/https?:\/\/[a-zA-Z0-9.-]+[a-zA-Z0-9/_-]*/g)].map(m => m[0]);
+      const uniqueUrls = [...new Set(urls)].filter(u => u.includes('auth') || u.includes('penpencil') || u.includes('eduvibe'));
+      log(`  URLs in bundle: ${uniqueUrls.join(', ')}`);
+      results.authSpaUrls = uniqueUrls;
+    } catch (e) {
+      log(`  remoteEntry.js fetch error: ${e.message}`);
+    }
+
+    // === STEP 1c: Try KMS session-ticket endpoint ===
+    log('\n=== STEP 1c: Try KMS derive-session-ticket endpoint ===');
+    const kmsTests = [
+      { url: `${SITE}/kms/v3/quorum/derive-session-ticket`, method: 'POST' },
+      { url: `${SITE}/kms/v3/quorum/derive-session-ticket`, method: 'GET' },
+      { url: `${API_ORIGIN}/kms/v3/quorum/derive-session-ticket`, method: 'POST' },
+      { url: `${API_ORIGIN}/kms/v3/quorum/derive-session-ticket`, method: 'GET' },
+    ];
+
+    for (const kms of kmsTests) {
+      try {
+        const resp = await page.evaluate(async (kms) => {
+          try {
+            const r = await fetch(kms.url, {
+              method: kms.method,
+              headers: { 'Content-Type': 'application/json' },
+              body: kms.method === 'POST' ? JSON.stringify({}) : undefined,
+            });
+            const text = await r.text();
+            return { status: r.status, text: text.slice(0, 2000), ct: r.headers.get('content-type') };
+          } catch (e) {
+            return { error: e.message };
+          }
+        }, kms);
+        log(`  ${kms.method} ${kms.url.slice(0, 50)} → ${resp.status || resp.error}`);
+        if (resp.text && !resp.text.startsWith('<!doctype')) {
+          log(`    ct: ${resp.ct}, body: ${resp.text.slice(0, 300)}`);
+        }
+        const label = `kms_${kms.method}_${kms.url.includes('eduvibe') ? 'site' : 'api'}`;
+        results[label] = resp;
+
+        if (resp.text) {
+          const tokenMatch = resp.text.match(/"token"\s*:\s*"([^"]+)"/);
+          const ticketMatch = resp.text.match(/"ticket"\s*:\s*"([^"]+)"/);
+          const sessionMatch = resp.text.match(/"session[_-]?ticket"\s*:\s*"([^"]+)"/);
+          let found = tokenMatch || ticketMatch || sessionMatch;
+          if (found && !results.token) {
+            results.token = found[1];
+            log(`*** TOKEN/TICKET FOUND via KMS endpoint (${results.token.length} chars) ***`);
+          }
+        }
+      } catch (e) {
+        log(`  KMS test error: ${e.message}`);
+      }
+    }
+
     // === STEP 2: Test practice API from correct Origin ===
     log('\n=== STEP 2: Test practice API from correct Origin ===');
     const practiceTests = [
