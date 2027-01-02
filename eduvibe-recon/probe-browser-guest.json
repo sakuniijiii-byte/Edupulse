@@ -13,17 +13,26 @@
     "  body: {\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
     "  GET /infinite-practice/chapters?batchId=678b4cf5a3a368 → 401",
     "    ct: application/json; charset=utf-8, body: {\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
-    "\n=== STEP 2b: Test practice API with gate headers, no token ===",
-    "Generating gate headers for https://api.penpencil.cc.cd/infinite-practice/subjects?batch...",
+    "\n=== STEP 2b: Try CORS proxies for auth.penpencil.cc.cd/bypass ===",
+    "Trying corsproxy.io...",
     "Network response [401]: https://api.penpencil.cc.cd/infinite-practice/chapters?batchId=678b4cf5a3a368218a2b16e7&subjectId=iydv16vvyph4i0hajzqbqxk2t hasToken=true",
     "  body: {\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
-    "  Gate headers: sig=861844863d18f5c8947c... ts=1798889930905 nonce=10",
+    "  corsproxy.io → Failed to fetch",
+    "Trying allorigins...",
+    "  allorigins → Failed to fetch",
+    "Trying codetabs...",
+    "  codetabs → Failed to fetch",
+    "Trying thingproxy...",
+    "  thingproxy → Failed to fetch",
+    "\n=== STEP 2c: Test practice API with gate headers, no token ===",
+    "Generating gate headers for https://api.penpencil.cc.cd/infinite-practice/subjects?batch...",
+    "  Gate headers: sig=271caf1714baff94c30b... ts=1798890433777 nonce=26",
     "  GET https://api.penpencil.cc.cd/infinite-practice/subj → 401",
     "    ct: application/json; charset=utf-8, body: {\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
     "Generating gate headers for https://api.penpencil.cc.cd/infinite-practice/chapters?batch...",
+    "  Gate headers: sig=62c457650cf7e57e6af7... ts=1798890434029 nonce=9",
     "Network response [401]: https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7 hasToken=true",
     "  body: {\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
-    "  Gate headers: sig=547896188e18872e5283... ts=1798889931143 nonce=17",
     "  GET https://api.penpencil.cc.cd/infinite-practice/chap → 401",
     "    ct: application/json; charset=utf-8, body: {\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
     "\n=== STEP 3: Try auth endpoints on api.penpencil.cc.cd ===",
@@ -69,6 +78,18 @@
     "text": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
     "ct": "application/json; charset=utf-8"
   },
+  "proxy_corsproxy.io": {
+    "error": "Failed to fetch"
+  },
+  "proxy_allorigins": {
+    "error": "Failed to fetch"
+  },
+  "proxy_codetabs": {
+    "error": "Failed to fetch"
+  },
+  "proxy_thingproxy": {
+    "error": "Failed to fetch"
+  },
   "gateTest_subjects": {
     "status": 401,
     "text": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
@@ -102,8 +123,8 @@
   "practicePageStorage": {
     "localStorage": {},
     "sessionStorage": {
-      "_cfPre_tabId": "8c3a6d87-125a-4b77-ad1d-7e6244592a4e",
-      "_cltk": "1dfb118"
+      "_cfPre_tabId": "55b09389-5767-4a56-8245-d8122c33eaeb",
+      "_cltk": "1uea37a"
     }
   },
   "localStorageAfterClick": {},
