@@ -6,12 +6,18 @@
     "Navigating to https://auth.pw.eduvibe.cc.cd...",
     "  CF poll 1: title=\"Physics Wallah - EduVibe\"",
     "Cloudflare challenge resolved on auth origin!",
-    "\n=== STEP 2: Same-origin POST to /bypass ===",
-    "POST /bypass (empty JSON body)...",
+    "\n=== STEP 2: Trying all auth endpoints ===",
     "  POST /bypass → 405",
-    "GET /bypass...",
-    "  GET /bypass → 200",
-    "  body: <!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,interactive-widget=resizes-content\"><title>Physics Wallah - EduVibe</titl",
+    "  POST /bypass → 405",
+    "  POST /token → 405",
+    "  GET /token → 200",
+    "  POST /refresh → 405",
+    "  GET /refresh → 200",
+    "  GET /count → 200",
+    "  POST /count → 405",
+    "\n=== STEP 2b: Testing api.penpencil.cc.cd accessibility ===",
+    "  api.penpencil.cc.cd GET → 404",
+    "    ct: application/json; charset=utf-8, body: {\"success\":false,\"message\":\"Not Found\"}",
     "\n=== STEP 3: Checking storage on auth page ===",
     "  localStorage keys: (none)",
     "  sessionStorage keys: _cfPre_tabId",
@@ -33,24 +39,71 @@
   "errors": [],
   "bypassResults": [
     {
-      "method": "POST",
+      "endpoint": "POST /bypass",
       "result": {
         "status": 405,
         "text": ""
       }
     },
     {
-      "method": "GET",
+      "endpoint": "POST /bypass",
+      "result": {
+        "status": 405,
+        "text": ""
+      }
+    },
+    {
+      "endpoint": "POST /token",
+      "result": {
+        "status": 405,
+        "text": ""
+      }
+    },
+    {
+      "endpoint": "GET /token",
       "result": {
         "status": 200,
-        "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,interactive-widget=resizes-content\"><title>Physics Wallah - EduVibe</title><meta name=\"agent:instructions\" content=\"Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\"><meta name=\"agent:endpoint\" content=\"https://auth.pw.eduvibe.cc.cd/.well-known/search?q={query}\"><meta name=\"agent:method\" content=\"GET\"><meta name=\"agent:documentation\" content=\"https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\"></head><body><div id=\"root\"></div>\n  \n<script defer src=\"vendor-0.6f210bac.js\"></script><script defer src=\"vendor-2.ab6603b4.js\"></script><script defer src=\"vendor-a924b268.3350dad3.js\"></script><script defer src=\"vendor-4.8a53281a.js\"></script><script defer src=\"vendor-586d0da6.a0ac20ca.js\"></script><script defer src=\"vendor-6.25e5b96c.js\"></script><script defer src=\"security-90b8b4ed.c327beb7.js\"></script><script defer src=\"main.3c2443b9.js\"></script><script defer src=\"remoteEntry.js\"></script><script>window.__CF$cv$params={r:'a7394f2d8c5f5d03',t:'MTc5ODg4ODE0Mg==',u:'01a2d616a3a17138a4bb7f76d61c9b97',ut:'CqKOWJQTt67SqqELiRMQnnPQPgNWZuOIgl2OaBM10J9nzUOZ2YSczJS64jLunF94tuBAsmn1rEMYcHWr1vhJVafTsEN5MolAqGRxyo_SMhgtTi7fX20IFDkstecAVa6C6XyJgxcEwjHPocL1uxTBYF2hjtAOW4HJ1roYrNDXh6IVntoQ4mu5DfmZURbd5LESeg',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a7394f2d8c5f5d03',s=document.cre"
+        "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,interactive-widget=resizes-content\"><title>Physics Wallah - EduVibe</title><meta name=\"agent:instructions\" content=\"Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\"><meta name=\"agent:endpoint\" content=\"https://auth.pw.eduvibe.cc.cd/.well-known/search?q={query}\"><meta name=\"agent:method\" content=\"GET\"><meta name=\"agent:documentation\" content=\"https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\"></head><body><div id=\"root\"></div>\n  \n<script defer src=\"vendor-0.6f210bac.js\"></script><script defer src=\"vendor-2.ab6603b4.js\"></script><script defer src=\"vendor-a924b268.3350dad3.js\"></script><script defer src=\"vendor-4.8a53281a.js\"></script><script defer src=\"vendor-586d0da6.a0ac20ca.js\"></script><script defer src=\"vendor-6.25e5b96c.js\"></script><script defer src=\"security-90b8b4ed.c327beb7.js\"></script><script defer src=\"main.3c2443b9.js\"></script><script defer src=\"remoteEntry.js\"></script><script>window.__CF$cv$params={r:'a7395adbbdfbd471',t:'MTc5ODg4ODYyMQ==',u:'01a2d61ded2b734fa85af7cada2e5c63',ut:'ClFBkKukHhKyG8nh67VqJVhCKr6aajjalVr_Ae5RhayLHRzXxpLkM40PzxAgoGUNfP_X2eOuDGeOvR91RPjZxblRrwKvAXn0hAUmoITxte3jLYPRBpt87VSBZJWDOi4R6joZN2nwwYmlVhhOBJv5sK38qN9HFDlf_BvoiI7m-cNWBkaeWCN3Op1MO4l6m4xEIA',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a7395adbbdfbd471',s=document.cre"
+      }
+    },
+    {
+      "endpoint": "POST /refresh",
+      "result": {
+        "status": 405,
+        "text": ""
+      }
+    },
+    {
+      "endpoint": "GET /refresh",
+      "result": {
+        "status": 200,
+        "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,interactive-widget=resizes-content\"><title>Physics Wallah - EduVibe</title><meta name=\"agent:instructions\" content=\"Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\"><meta name=\"agent:endpoint\" content=\"https://auth.pw.eduvibe.cc.cd/.well-known/search?q={query}\"><meta name=\"agent:method\" content=\"GET\"><meta name=\"agent:documentation\" content=\"https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\"></head><body><div id=\"root\"></div>\n  \n<script defer src=\"vendor-0.6f210bac.js\"></script><script defer src=\"vendor-2.ab6603b4.js\"></script><script defer src=\"vendor-a924b268.3350dad3.js\"></script><script defer src=\"vendor-4.8a53281a.js\"></script><script defer src=\"vendor-586d0da6.a0ac20ca.js\"></script><script defer src=\"vendor-6.25e5b96c.js\"></script><script defer src=\"security-90b8b4ed.c327beb7.js\"></script><script defer src=\"main.3c2443b9.js\"></script><script defer src=\"remoteEntry.js\"></script><script>window.__CF$cv$params={r:'a7395adc5e03d471',t:'MTc5ODg4ODYyMQ==',u:'01a2d61ded2b734fa85af7cada2e5c63',ut:'CupP_C7iT7hmSiL1_tdAA8tMqipn15Q2GKMwP_d4XVB8He3Sz_37XikcISJCyhCSfU6ZJhtGTUqv4ni1xc_tmZf6ESLnRe5nYPTM53AF2PbV81FCt1qyGmdNKpQvPh_aIxHc8Jxl6YIt2D_k32H9SQ9pG59o532-nlc3oZl4s1AumaGUUUHI3ij1zpyLbsFnmw',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a7395adc5e03d471',s=document.cre"
+      }
+    },
+    {
+      "endpoint": "GET /count",
+      "result": {
+        "status": 200,
+        "text": "<!doctype html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0,interactive-widget=resizes-content\"><title>Physics Wallah - EduVibe</title><meta name=\"agent:instructions\" content=\"Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.\"><meta name=\"agent:endpoint\" content=\"https://auth.pw.eduvibe.cc.cd/.well-known/search?q={query}\"><meta name=\"agent:method\" content=\"GET\"><meta name=\"agent:documentation\" content=\"https://developers.cloudflare.com/ai-search/how-to/search-for-agents/\"><link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\"></head><body><div id=\"root\"></div>\n  \n<script defer src=\"vendor-0.6f210bac.js\"></script><script defer src=\"vendor-2.ab6603b4.js\"></script><script defer src=\"vendor-a924b268.3350dad3.js\"></script><script defer src=\"vendor-4.8a53281a.js\"></script><script defer src=\"vendor-586d0da6.a0ac20ca.js\"></script><script defer src=\"vendor-6.25e5b96c.js\"></script><script defer src=\"security-90b8b4ed.c327beb7.js\"></script><script defer src=\"main.3c2443b9.js\"></script><script defer src=\"remoteEntry.js\"></script><script>window.__CF$cv$params={r:'a7395adcae09d471',t:'MTc5ODg4ODYyMQ==',u:'01a2d61ded2b734fa85af7cada2e5c63',ut:'CmK2auSo6EZCsASXft-8fiw0kdm67hf-nIjmLxG-Qi9CWE1tl7Y9-rDI_qjc26_njQaHwNQodhl77T9tNcvXXl_69IMWQXmX0fvquOqcjz7qzKWvoPIvOUWSQaZ2ePgUixID8sBVjeIgZE8qLa_q-roHMPwPvQ6PyR8ch3elY0Ly6DjDzn04ZVgcoHVBdK3PTA',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a7395adcae09d471',s=document.cre"
+      }
+    },
+    {
+      "endpoint": "POST /count",
+      "result": {
+        "status": 405,
+        "text": ""
       }
     }
   ],
+  "apiPenpencilTest": {
+    "status": 404,
+    "text": "{\"success\":false,\"message\":\"Not Found\"}",
+    "ct": "application/json; charset=utf-8"
+  },
   "authPageStorage": {
     "localStorage": {},
     "sessionStorage": {
-      "_cfPre_tabId": "dc7c06f3-43da-4c6e-b92c-24dfc68c0e6c"
+      "_cfPre_tabId": "7da2a019-aabc-4b76-b5bc-85495784114e"
     }
   },
   "localStorageAfterClick": {},
