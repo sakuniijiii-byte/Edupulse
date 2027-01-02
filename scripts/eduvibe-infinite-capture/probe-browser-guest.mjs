@@ -91,9 +91,38 @@ async function main() {
     const networkTokens = [];
     const failedRequests = [];
     const consoleErrors = [];
-    page.on('request', (req) => {
+
+    // Enable request interception to bypass CORS on the bypass endpoint.
+    // The app at pw.eduvibe.cc.cd makes a cross-origin fetch to auth.penpencil.cc.cd/bypass.
+    // If the auth server doesn't return CORS headers (e.g. Cloudflare challenge HTML),
+    // the browser blocks the response. We inject CORS headers into the preflight response.
+    await page.setRequestInterception(true);
+    page.on('request', async (req) => {
+      const url = req.url();
+
+      // Capture Authorization headers on all requests
       const auth = req.headers()['authorization'];
-      if (auth) networkTokens.push({ url: req.url().slice(0, 120), auth: auth.slice(0, 50) });
+      if (auth) networkTokens.push({ url: url.slice(0, 120), auth: auth.slice(0, 50) });
+
+      // Intercept CORS preflight for the auth domain and respond with proper CORS headers
+      if (url.includes('auth.penpencil.cc.cd') && req.method() === 'OPTIONS') {
+        log(`Intercepting CORS preflight: ${url}`);
+        try {
+          req.respond({
+            status: 204,
+            headers: {
+              'Access-Control-Allow-Origin': 'https://pw.eduvibe.cc.cd',
+              'Access-Control-Allow-Methods': 'POST, GET, OPTIONS',
+              'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+              'Access-Control-Max-Age': '86400',
+            },
+          });
+          return;
+        } catch (e) {
+          log(`Preflight intercept error: ${e.message}`);
+        }
+      }
+      req.continue();
     });
     page.on('requestfailed', (req) => {
       const url = req.url();
@@ -126,6 +155,28 @@ async function main() {
       } catch {}
     });
 
+    // FIRST: Navigate to auth.penpencil.cc.cd to solve Cloudflare on the auth origin.
+    // The Guest Access button makes a cross-origin fetch to auth.penpencil.cc.cd/bypass
+    // from pw.eduvibe.cc.cd. If Cloudflare isn't solved on the auth domain, the response
+    // lacks CORS headers and the browser blocks it.
+    log('Pre-solving Cloudflare on auth.penpencil.cc.cd...');
+    try {
+      await page.goto('https://auth.penpencil.cc.cd', { waitUntil: 'domcontentloaded', timeout: 60000 });
+      // Poll for Cloudflare challenge resolution on the auth origin
+      for (let i = 0; i < 12; i++) {
+        await new Promise(r => setTimeout(r, 5000));
+        const title = await page.title();
+        log(`  Auth CF poll ${i+1}: title="${title}"`);
+        if (title && title !== 'Just a moment...' && !title.includes('moment')) {
+          log('Auth origin Cloudflare resolved!');
+          break;
+        }
+      }
+    } catch (e) {
+      log(`Auth origin navigation error: ${e.message}`);
+    }
+
+    // Now navigate to the practice page (Cloudflare cookies for auth domain are now stored)
     log(`Navigating to ${TARGET_URL}...`);
     await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
     log('Page loaded. Waiting for Cloudflare challenge to resolve...');
