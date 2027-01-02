@@ -195,6 +195,42 @@ async function main() {
       log(`  api test error: ${e.message}`);
     }
 
+    // === STEP 2c: Test practice API endpoints without token ===
+    log('\n=== STEP 2c: Testing practice API without token ===');
+    const BATCH = '678b4cf5a3a368218a2b16e7';
+    const practiceTests = [
+      { path: `/infinite-practice/subjects?batchId=${BATCH}`, method: 'GET' },
+      { path: `/infinite-practice/chapters?batchId=${BATCH}&subjectId=iydv16vvyph4i0hajzqbqxk2t`, method: 'GET' },
+    ];
+
+    for (const pt of practiceTests) {
+      try {
+        const resp = await page.evaluate(async (apiBase, pt) => {
+          try {
+            const r = await fetch(apiBase + pt.path, { method: pt.method, headers: { 'Content-Type': 'application/json' } });
+            const text = await r.text();
+            return { status: r.status, text: text.slice(0, 2000), ct: r.headers.get('content-type') };
+          } catch (e) {
+            return { error: e.message };
+          }
+        }, 'https://api.penpencil.cc.cd', pt);
+        log(`  GET ${pt.path.slice(0, 50)} → ${resp.status || resp.error}`);
+        if (resp.text) log(`    ct: ${resp.ct}, body: ${resp.text.slice(0, 300)}`);
+        results[`practiceTest_${pt.path.split('?')[0].split('/').pop()}`] = resp;
+
+        // Check for token in response
+        if (resp.text) {
+          const tokenMatch = resp.text.match(/"token"\s*:\s*"([^"]+)"/);
+          if (tokenMatch && !results.token) {
+            results.token = tokenMatch[1];
+            log(`*** TOKEN FOUND in practice API response (${results.token.length} chars) ***`);
+          }
+        }
+      } catch (e) {
+        log(`  practice test error: ${e.message}`);
+      }
+    }
+
     // === STEP 3: Check localStorage/sessionStorage on auth page ===
     log('\n=== STEP 3: Checking storage on auth page ===');
     const authStorage = await page.evaluate(() => {
