@@ -129,69 +129,71 @@ async function main() {
       log(`  Page text: ${text}`);
     }
 
-    // === STEP 2: Make same-origin POST to /bypass ===
-    log('\n=== STEP 2: Same-origin POST to /bypass ===');
+    // === STEP 2: Try all auth endpoints on auth.pw.eduvibe.cc.cd ===
+    log('\n=== STEP 2: Trying all auth endpoints ===');
     const bypassResults = [];
 
-    // Try POST /bypass
-    try {
-      log('POST /bypass (empty JSON body)...');
-      const resp1 = await page.evaluate(async (origin) => {
-        try {
-          const r = await fetch(origin + '/bypass', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({}),
-          });
-          const text = await r.text();
-          return { status: r.status, text: text.slice(0, 2000) };
-        } catch (e) {
-          return { error: e.message };
-        }
-      }, AUTH_ORIGIN);
-      bypassResults.push({ method: 'POST', result: resp1 });
-      log(`  POST /bypass → ${resp1.status || resp1.error}`);
-      if (resp1.text) log(`  body: ${resp1.text.slice(0, 300)}`);
+    const endpoints = [
+      { path: '/bypass', method: 'POST', body: {} },
+      { path: '/bypass', method: 'POST', body: null },
+      { path: '/token', method: 'POST', body: {} },
+      { path: '/token', method: 'GET' },
+      { path: '/refresh', method: 'POST', body: {} },
+      { path: '/refresh', method: 'GET' },
+      { path: '/count', method: 'GET' },
+      { path: '/count', method: 'POST', body: {} },
+    ];
 
-      // Check for token in response
-      if (resp1.text) {
-        const tokenMatch = resp1.text.match(/"token"\s*:\s*"([^"]+)"/);
-        if (tokenMatch) {
-          results.token = tokenMatch[1];
-          log(`*** TOKEN FOUND in bypass response (${results.token.length} chars) ***`);
+    for (const ep of endpoints) {
+      try {
+        const label = `${ep.method} ${ep.path}`;
+        const resp = await page.evaluate(async (origin, ep) => {
+          try {
+            const opts = { method: ep.method, headers: { 'Content-Type': 'application/json' } };
+            if (ep.body !== undefined && ep.body !== null) opts.body = JSON.stringify(ep.body);
+            const r = await fetch(origin + ep.path, opts);
+            const text = await r.text();
+            return { status: r.status, text: text.slice(0, 2000) };
+          } catch (e) {
+            return { error: e.message };
+          }
+        }, AUTH_ORIGIN, ep);
+        bypassResults.push({ endpoint: label, result: resp });
+        log(`  ${label} → ${resp.status || resp.error}`);
+        if (resp.text && !resp.text.startsWith('<!doctype') && !resp.text.startsWith('<html')) {
+          log(`    body: ${resp.text.slice(0, 300)}`);
+          // Check for token in response
+          const tokenMatch = resp.text.match(/"token"\s*:\s*"([^"]+)"/);
+          if (tokenMatch && !results.token) {
+            results.token = tokenMatch[1];
+            log(`*** TOKEN FOUND in ${label} response (${results.token.length} chars) ***`);
+          }
         }
-        // Check for data.token nested
-        const dataTokenMatch = resp1.text.match(/"data"\s*:\s*{[^}]*"token"\s*:\s*"([^"]+)"/);
-        if (dataTokenMatch && !results.token) {
-          results.token = dataTokenMatch[1];
-          log(`*** TOKEN FOUND (nested data.token) (${results.token.length} chars) ***`);
-        }
+      } catch (e) {
+        log(`  ${ep.method} ${ep.path} error: ${e.message}`);
       }
-    } catch (e) {
-      log(`POST /bypass error: ${e.message}`);
-      bypassResults.push({ method: 'POST', error: e.message });
-    }
-
-    // Try GET /bypass
-    try {
-      log('GET /bypass...');
-      const resp2 = await page.evaluate(async (origin) => {
-        try {
-          const r = await fetch(origin + '/bypass', { method: 'GET' });
-          const text = await r.text();
-          return { status: r.status, text: text.slice(0, 2000) };
-        } catch (e) {
-          return { error: e.message };
-        }
-      }, AUTH_ORIGIN);
-      bypassResults.push({ method: 'GET', result: resp2 });
-      log(`  GET /bypass → ${resp2.status || resp2.error}`);
-      if (resp2.text) log(`  body: ${resp2.text.slice(0, 200)}`);
-    } catch (e) {
-      log(`GET /bypass error: ${e.message}`);
     }
 
     results.bypassResults = bypassResults;
+
+    // === STEP 2b: Check if api.penpencil.cc.cd is accessible from browser ===
+    log('\n=== STEP 2b: Testing api.penpencil.cc.cd accessibility ===');
+    try {
+      const apiTest = await page.evaluate(async () => {
+        try {
+          const r = await fetch('https://api.penpencil.cc.cd/', { method: 'GET' });
+          const text = await r.text();
+          return { status: r.status, text: text.slice(0, 500), ct: r.headers.get('content-type') };
+        } catch (e) {
+          return { error: e.message };
+        }
+      });
+      log(`  api.penpencil.cc.cd GET → ${apiTest.status || apiTest.error}`);
+      if (apiTest.text) log(`    ct: ${apiTest.ct}, body: ${apiTest.text.slice(0, 100)}`);
+      results.apiPenpencilTest = apiTest;
+    } catch (e) {
+      log(`  api test error: ${e.message}`);
+    }
 
     // === STEP 3: Check localStorage/sessionStorage on auth page ===
     log('\n=== STEP 3: Checking storage on auth page ===');
