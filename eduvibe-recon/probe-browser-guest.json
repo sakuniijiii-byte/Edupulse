@@ -1,10 +1,31 @@
 {
   "steps": [
     "Launching headless Chromium (system Chrome)...",
-    "Browser launch failed: An `executablePath` or `channel` must be specified for `puppeteer-core`",
-    "Retrying without executablePath...",
-    "Retry failed: An `executablePath` or `channel` must be specified for `puppeteer-core`"
+    "Chrome path: /usr/bin/google-chrome",
+    "Navigating to https://pw.eduvibe.cc.cd/infinite-practice?batchId=678b4cf5a3a368218a2b16e7&epuidrive=1...",
+    "Page loaded (Cloudflare challenge auto-solved by browser).",
+    "Checking localStorage for TOKEN...",
+    "localStorage keys: ",
+    "Checking sessionStorage...",
+    "sessionStorage keys: ",
+    "Searching for guest/skip/continue buttons...",
+    "Found 0 potential guest buttons:",
+    "No token yet. Trying auth.pw.eduvibe.cc.cd/bypass via browser...",
+    "Auth page loaded. Checking for token...",
+    "\nNetwork token captures: 1",
+    "  https://auth.pw.eduvibe.cc.cd/cdn-cgi/speculation → {\"tag\":\"cf-speed-brain\",\"prefetch\":[{\"eagerness\":\"conservative\",\"source\":\"document\",\"where\":{\"and\":[{\"href_matches\":\"/*\",\"relative_to\":\"document\"}]}}]}"
   ],
   "token": null,
-  "errors": []
+  "errors": [],
+  "localStorage": {},
+  "sessionStorage": {},
+  "guestButtons": [],
+  "authPageLocalStorage": {},
+  "networkTokens": [
+    {
+      "url": "https://auth.pw.eduvibe.cc.cd/cdn-cgi/speculation",
+      "status": 200,
+      "body": "{\"tag\":\"cf-speed-brain\",\"prefetch\":[{\"eagerness\":\"conservative\",\"source\":\"document\",\"where\":{\"and\":[{\"href_matches\":\"/*\",\"relative_to\":\"document\"}]}}]}"
+    }
+  ]
 }
