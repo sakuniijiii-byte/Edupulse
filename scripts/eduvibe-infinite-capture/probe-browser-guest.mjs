@@ -26,18 +26,40 @@ async function main() {
   let browser;
   try {
     log('Launching headless Chromium (system Chrome)...');
+    // Find Chrome executable
+    const { execSync } = await import('node:child_process');
+    let chromePath = process.env.CHROME_PATH;
+    if (!chromePath) {
+      const candidates = [
+        '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable',
+        '/usr/bin/chromium', '/usr/bin/chromium-browser',
+        '/usr/local/bin/chrome', '/opt/google/chrome/chrome',
+      ];
+      for (const c of candidates) {
+        try { execSync(`test -x ${c}`, { stdio: 'ignore' }); chromePath = c; break; } catch {}
+      }
+      if (!chromePath) {
+        // Use `which` to find chrome
+        try {
+          chromePath = execSync('which google-chrome || which google-chrome-stable || which chromium || which chromium-browser', { encoding: 'utf8' }).trim().split('\n')[0];
+        } catch {}
+      }
+    }
+    log(`Chrome path: ${chromePath || '(not found, using channel)'}`);
     browser = await puppeteer.default.launch({
       headless: 'new',
-      executablePath: process.env.CHROME_PATH || undefined,
+      executablePath: chromePath || undefined,
+      channel: chromePath ? undefined : 'stable',
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
     });
   } catch (e) {
     log(`Browser launch failed: ${e.message}`);
-    // Try without explicit path
+    // Try with channel only
     try {
-      log('Retrying without executablePath...');
+      log('Retrying with channel=stable...');
       browser = await puppeteer.default.launch({
         headless: 'new',
+        channel: 'stable',
         args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
       });
     } catch (e2) {
