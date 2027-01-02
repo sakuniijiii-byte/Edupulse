@@ -122,7 +122,7 @@ jobs:
       - name: Show network route
         run: curl -sS https://www.cloudflare.com/cdn-cgi/trace | grep -E '^(ip|loc|warp)=' || true
 
-      - name: Capture (recon / collect)
+      - name: Capture (recon / collect) / Auth probe
         env:
           CAP_BATCH: ${{ inputs.batchId }}
           CAP_SUBJECT: ${{ inputs.subject }}
@@ -133,6 +133,9 @@ jobs:
           # the dispatched eduvibeToken input; falls back to the repo secret.
           EDUVIBE_TOKEN: ${{ inputs.eduvibeToken != '' && inputs.eduvibeToken || secrets.EDUVIBE_TOKEN }}
         run: |
+          if [ "${{ steps.settings.outputs.mode }}" = "probe" ]; then
+            node scripts/eduvibe-infinite-capture/probe-auth.mjs
+          else
           node scripts/eduvibe-infinite-capture/actions-fetch.mjs \
             --mode="${{ steps.settings.outputs.mode }}" \
             --batch="${CAP_BATCH:-678b4cf5a3a368218a2b16e7}" \
@@ -142,6 +145,7 @@ jobs:
             --sets="${CAP_SETS:-60}" \
             --max-minutes="${CAP_MAX_MINUTES:-265}" \
             --conc="${CAP_CONC:-6}"
+          fi
 
       - name: Import capture into Practice banks
         # Offline: turns the capture into data/<subject>-<chapter>-eduvibe.json
