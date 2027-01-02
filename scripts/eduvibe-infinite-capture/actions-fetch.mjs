@@ -41,7 +41,7 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const PW_HEADERS = { 'client-id': '5eb393ee95fab7468a79d189', 'client-type': 'WEB', 'client-version': '300' };
 const EXAM_CATEGORY = 'vckzned6mqjlkub8wsfh605rp';
 const API_BASES = ['https://api.penpencil.cc.cd', 'https://api.penpencil.co'];
-const AUTH_BASES = ['https://auth.penpencil.cc.cd', 'https://auth.penpencil.co'];
+const AUTH_BASES = ['https://auth.pw.eduvibe.cc.cd', 'https://auth.penpencil.cc.cd', 'https://auth.penpencil.co'];
 const DELAY_MS = 500;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
