@@ -13,6 +13,19 @@
     "  body: {\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
     "  GET /infinite-practice/chapters?batchId=678b4cf5a3a368 → 401",
     "    ct: application/json; charset=utf-8, body: {\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
+    "\n=== STEP 2b: Test practice API with gate headers, no token ===",
+    "Generating gate headers for https://api.penpencil.cc.cd/infinite-practice/subjects?batch...",
+    "Network response [401]: https://api.penpencil.cc.cd/infinite-practice/chapters?batchId=678b4cf5a3a368218a2b16e7&subjectId=iydv16vvyph4i0hajzqbqxk2t hasToken=true",
+    "  body: {\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
+    "  Gate headers: sig=861844863d18f5c8947c... ts=1798889930905 nonce=10",
+    "  GET https://api.penpencil.cc.cd/infinite-practice/subj → 401",
+    "    ct: application/json; charset=utf-8, body: {\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
+    "Generating gate headers for https://api.penpencil.cc.cd/infinite-practice/chapters?batch...",
+    "Network response [401]: https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7 hasToken=true",
+    "  body: {\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
+    "  Gate headers: sig=547896188e18872e5283... ts=1798889931143 nonce=17",
+    "  GET https://api.penpencil.cc.cd/infinite-practice/chap → 401",
+    "    ct: application/json; charset=utf-8, body: {\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
     "\n=== STEP 3: Try auth endpoints on api.penpencil.cc.cd ===",
     "Network response [401]: https://api.penpencil.cc.cd/infinite-practice/chapters?batchId=678b4cf5a3a368218a2b16e7&subjectId=iydv16vvyph4i0hajzqbqxk2t hasToken=true",
     "  body: {\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
@@ -56,6 +69,16 @@
     "text": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
     "ct": "application/json; charset=utf-8"
   },
+  "gateTest_subjects": {
+    "status": 401,
+    "text": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
+    "ct": "application/json; charset=utf-8"
+  },
+  "gateTest_chapters": {
+    "status": 401,
+    "text": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
+    "ct": "application/json; charset=utf-8"
+  },
   "apiAuth_POST_/bypass": {
     "status": 401,
     "text": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}",
@@ -79,8 +102,8 @@
   "practicePageStorage": {
     "localStorage": {},
     "sessionStorage": {
-      "_cfPre_tabId": "dca58a9c-84eb-4fc2-8196-0656388b9f7d",
-      "_cltk": "1s2xiuv"
+      "_cfPre_tabId": "8c3a6d87-125a-4b77-ad1d-7e6244592a4e",
+      "_cltk": "1dfb118"
     }
   },
   "localStorageAfterClick": {},
@@ -90,6 +113,18 @@
     "text": "5k+ students already learning!\n★★★★★\nWelcome to PW\n\n“Padh Lo Chahe Kahin Se, Selection Hoga Yahin Se!”\n\nSign in to access all batches, DPPs & lectures for FREE\n\nFailed to fetch\nContinue with Google\nOR INSTANT ACCESS\nGuest Access (Bypass)\nDonate PW Access\nCOMMUNITY\nHelp students study paid batches & DPPs for free\nBy continuing, you agree to our Terms of Service\nNeed help signing in?\n© 2027 EduVibe • All Rights Reserved"
   },
   "networkTokens": [
+    {
+      "url": "https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7",
+      "status": 401,
+      "hasToken": true,
+      "body": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}"
+    },
+    {
+      "url": "https://api.penpencil.cc.cd/infinite-practice/chapters?batchId=678b4cf5a3a368218a2b16e7&subjectId=iydv16vvyph4i0hajzqbqxk2t",
+      "status": 401,
+      "hasToken": true,
+      "body": "{\"success\":false,\"error\":\"Authentication required. No token provided.\",\"code\":\"AUTH_REQUIRED\"}"
+    },
     {
       "url": "https://api.penpencil.cc.cd/infinite-practice/subjects?batchId=678b4cf5a3a368218a2b16e7",
       "status": 401,
