@@ -16,24 +16,35 @@ async function main() {
 
   let puppeteer;
   try {
-    puppeteer = await import('puppeteer');
+    puppeteer = await import('puppeteer-core');
   } catch (e) {
-    log(`Puppeteer not installed: ${e.message}`);
+    log(`puppeteer-core not installed: ${e.message}`);
     writeResults(results);
     process.exit(1);
   }
 
   let browser;
   try {
-    log('Launching headless Chromium...');
+    log('Launching headless Chromium (system Chrome)...');
     browser = await puppeteer.default.launch({
       headless: 'new',
+      executablePath: process.env.CHROME_PATH || undefined,
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
     });
   } catch (e) {
     log(`Browser launch failed: ${e.message}`);
-    writeResults(results);
-    process.exit(1);
+    // Try without explicit path
+    try {
+      log('Retrying without executablePath...');
+      browser = await puppeteer.default.launch({
+        headless: 'new',
+        args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+      });
+    } catch (e2) {
+      log(`Retry failed: ${e2.message}`);
+      writeResults(results);
+      process.exit(1);
+    }
   }
 
   try {

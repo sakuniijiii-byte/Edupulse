@@ -125,7 +125,13 @@ jobs:
 
       - name: Install Puppeteer (probe mode only)
         if: ${{ steps.settings.outputs.mode == 'probe' }}
-        run: npm install puppeteer 2>&1 | tail -5
+        uses: browser-actions/setup-chrome@v1
+        with:
+          channel: stable
+
+      - name: Install puppeteer-core (probe mode only)
+        if: ${{ steps.settings.outputs.mode == 'probe' }}
+        run: npm install puppeteer-core 2>&1 | tail -5
 
       - name: Capture (recon / collect) / Auth probe
         env:
