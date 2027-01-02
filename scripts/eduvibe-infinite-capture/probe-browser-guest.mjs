@@ -5,6 +5,7 @@
 // Runs in GitHub Actions where Chromium is available.
 
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { gateHeaders } from './header-solver.mjs';
 
 const SITE = 'https://pw.eduvibe.cc.cd';
 const AUTH_ORIGIN = 'https://auth.pw.eduvibe.cc.cd';
@@ -155,6 +156,55 @@ async function main() {
         }
       } catch (e) {
         log(`  practice test error: ${e.message}`);
+      }
+    }
+
+    // === STEP 2b: Test practice API with gate headers but NO token ===
+    log('\n=== STEP 2b: Test practice API with gate headers, no token ===');
+    const gateTestUrls = [
+      { url: `${API_ORIGIN}/infinite-practice/subjects?batchId=${BATCH}`, method: 'GET' },
+      { url: `${API_ORIGIN}/infinite-practice/chapters?batchId=${BATCH}&subjectId=iydv16vvyph4i0hajzqbqxk2t`, method: 'GET' },
+    ];
+
+    for (const gt of gateTestUrls) {
+      try {
+        log(`Generating gate headers for ${gt.url.slice(0, 60)}...`);
+        const gate = await gateHeaders({ method: gt.method, url: gt.url });
+        log(`  Gate headers: sig=${gate['x-request-signature'].slice(0, 20)}... ts=${gate['x-request-timestamp']} nonce=${gate['x-puzzle-nonce']}`);
+
+        const resp = await page.evaluate(async (apiBase, path, gate) => {
+          try {
+            const r = await fetch(apiBase + path, {
+              method: 'GET',
+              headers: {
+                'Content-Type': 'application/json',
+                'x-request-signature': gate['x-request-signature'],
+                'x-request-timestamp': gate['x-request-timestamp'],
+                'x-puzzle-nonce': gate['x-puzzle-nonce'],
+              },
+            });
+            const text = await r.text();
+            return { status: r.status, text: text.slice(0, 3000), ct: r.headers.get('content-type') };
+          } catch (e) {
+            return { error: e.message };
+          }
+        }, API_ORIGIN, gt.url.replace(API_ORIGIN, ''), gate);
+
+        log(`  GET ${gt.url.slice(0, 50)} → ${resp.status || resp.error}`);
+        if (resp.text) log(`    ct: ${resp.ct}, body: ${resp.text.slice(0, 400)}`);
+        const label = `gateTest_${gt.url.split('?')[0].split('/').pop()}`;
+        results[label] = resp;
+
+        if (resp.text) {
+          const tokenMatch = resp.text.match(/"token"\s*:\s*"([^"]+)"/);
+          if (tokenMatch && !results.token) {
+            results.token = tokenMatch[1];
+            log(`*** TOKEN FOUND in gate-header response (${results.token.length} chars) ***`);
+          }
+        }
+      } catch (e) {
+        log(`  gate test error: ${e.message}`);
+        results.gateTestError = e.message;
       }
     }
 
