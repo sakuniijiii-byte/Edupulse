@@ -1,0 +1,775 @@
+{
+  "remoteEntry": {
+    "status": 200,
+    "size": 181582,
+    "url": "https://auth.pw.eduvibe.cc.cd/remoteEntry.js"
+  },
+  "chunks": [
+    {
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-0.6f210bac.js",
+      "status": 200,
+      "size": 2557
+    },
+    {
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-2.ab6603b4.js",
+      "status": 200,
+      "size": 4107
+    },
+    {
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-a924b268.3350dad3.js",
+      "status": 200,
+      "size": 202566
+    },
+    {
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-4.8a53281a.js",
+      "status": 200,
+      "size": 48584
+    },
+    {
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-586d0da6.a0ac20ca.js",
+      "status": 200,
+      "size": 152516
+    },
+    {
+      "url": "https://auth.pw.eduvibe.cc.cd/vendor-6.25e5b96c.js",
+      "status": 200,
+      "size": 18909
+    },
+    {
+      "url": "https://auth.pw.eduvibe.cc.cd/security-90b8b4ed.c327beb7.js",
+      "status": 200,
+      "size": 270239
+    },
+    {
+      "url": "https://auth.pw.eduvibe.cc.cd/logger.js",
+      "status": 200,
+      "size": 1440
+    },
+    {
+      "url": "https://auth.pw.eduvibe.cc.cd/.chunk.js",
+      "status": 200,
+      "size": 1440
+    }
+  ],
+  "findings": [
+    {
+      "endpoint": "enclave_session_ratchet",
+      "count": 16
+    },
+    {
+      "endpoint": "Location",
+      "count": 5
+    },
+    {
+      "endpoint": "auth-sdk",
+      "count": 4
+    },
+    {
+      "endpoint": "verificationAuthority",
+      "count": 4
+    },
+    {
+      "endpoint": "https://auth.pw.eduvibe.cc.cd/.well-known/search?q={query}",
+      "count": 4
+    },
+    {
+      "endpoint": "auth_token",
+      "count": 3
+    },
+    {
+      "endpoint": "auth_refresh_token",
+      "count": 3
+    },
+    {
+      "endpoint": "oauth_error",
+      "count": 3
+    },
+    {
+      "endpoint": "/kms/v3/quorum/derive-session-ticket",
+      "count": 3
+    },
+    {
+      "endpoint": "Content-Type",
+      "count": 3
+    },
+    {
+      "endpoint": "Authorization",
+      "count": 2
+    },
+    {
+      "endpoint": "auth-sdk:1.0.0",
+      "count": 2
+    },
+    {
+      "endpoint": "__federation_expose_AuthPage",
+      "count": 2
+    },
+    {
+      "endpoint": "_runtimeContextTokenM56q",
+      "count": 2
+    },
+    {
+      "endpoint": ")},o=Object.freeze({authApiUrl:n(",
+      "count": 1
+    },
+    {
+      "endpoint": "),tokenApiUrls:n(",
+      "count": 1
+    },
+    {
+      "endpoint": "TOKEN",
+      "count": 1
+    },
+    {
+      "endpoint": "REFRESH_TOKEN",
+      "count": 1
+    },
+    {
+      "endpoint": "AuthError",
+      "count": 1
+    },
+    {
+      "endpoint": "bypass",
+      "count": 1
+    },
+    {
+      "endpoint": ":typeof e}var A=function(e){return(e||o._.authApiUrl).trim().replace(/\\/+$/,",
+      "count": 1
+    },
+    {
+      "endpoint": "},(a=t.token)&&(i.Authorization=a.startsWith(",
+      "count": 1
+    },
+    {
+      "endpoint": "auth:login",
+      "count": 1
+    },
+    {
+      "endpoint": "auth:logout",
+      "count": 1
+    },
+    {
+      "endpoint": ",body:{TOKEN:o,REFRESH_TOKEN:a}})];case 1:if(s=g((i=c.sent())[",
+      "count": 1
+    },
+    {
+      "endpoint": "Auth Refresh Token",
+      "count": 1
+    },
+    {
+      "endpoint": "auth:token-refreshed",
+      "count": 1
+    },
+    {
+      "endpoint": "eduvibe_auth_refresh",
+      "count": 1
+    },
+    {
+      "endpoint": "session_id",
+      "count": 1
+    },
+    {
+      "endpoint": ").concat(o.toString()))];case 3:if(!(null==(l=c.sent())?void 0:l.authUrl))return[2,null];return[2,(null==(u=y(new URL(l.authUrl).searchParams.get(",
+      "count": 1
+    },
+    {
+      "endpoint": ")))?void 0:u.session_id)?{authUrl:l.authUrl,sessionId:a,pollKey:i}:{authUrl:l.authUrl}]}})})()},pollGoogleSession:function(e,t){return x(",
+      "count": 1
+    },
+    {
+      "endpoint": ",body:{session_id:e,poll_key:t}})},loginWithBypass:function(){return x(",
+      "count": 1
+    },
+    {
+      "endpoint": "/bypass",
+      "count": 1
+    },
+    {
+      "endpoint": ",organizationId:e.organizationId||h})})},registerUser:function(e,t){var r=new URLSearchParams({smsType:String(t.smsType)});return void 0!==t.fallback&&r.set(",
+      "count": 1
+    },
+    {
+      "endpoint": "/register?",
+      "count": 1
+    },
+    {
+      "endpoint": "/token",
+      "count": 1
+    },
+    {
+      "endpoint": ";return{pathname:a[t(-474,-477)],signingSlot:i}}return null}(a=typeof e===C(-319,-306)?e:V(e,URL)?e[C(-335,-310)]():V(e,Request)?e[C(-350,-331)]:",
+      "count": 1
+    },
+    {
+      "endpoint": ",function(e,t){return r.federation.bundlerRuntime.I({shareScopeName:e,initScope:t,initPromises:$,initTokens:B,webpackRequire:r})}),O(r,",
+      "count": 1
+    },
+    {
+      "endpoint": "),registerRemote:new m.SyncWaterfallHook(",
+      "count": 1
+    },
+    {
+      "endpoint": "is already registered.`,",
+      "count": 1
+    },
+    {
+      "endpoint": "];r?.force&&(this.removeRemote(s),a(),t.push(e),this.hooks.lifecycle.registerRemote.emit({remote:e,origin:o}),(0,b.warn)(n.join(",
+      "count": 1
+    },
+    {
+      "endpoint": ")})}registerShared(){return{newShareInfos:{},allShareInfos:{}}}loadShare(){throw Error(",
+      "count": 1
+    },
+    {
+      "endpoint": "),afterRegisterShare:new s.SyncHook(",
+      "count": 1
+    },
+    {
+      "endpoint": "),this.registerPlugins[t]||(this.registerPlugins[t]=e,this.lifecycleKeys.forEach(t=>{let r=e[t];r&&this.lifecycle[t].on(r)}))}removePlugin(e){n.assert(e,",
+      "count": 1
+    },
+    {
+      "endpoint": ");let t=this.registerPlugins[e];n.assert(t,`The plugin",
+      "count": 1
+    },
+    {
+      "endpoint": "is not registered.`),this.lifecycleKeys.forEach(e=>{let r=t[e];r&&this.lifecycle[e].remove(r)}),delete this.registerPlugins[e]}}},636(e,t){t.SyncHook=class{constructor(e){this.type=",
+      "count": 1
+    },
+    {
+      "endpoint": "registerGlobalPlugins",
+      "count": 1
+    },
+    {
+      "endpoint": "auth-sdk:",
+      "count": 1
+    },
+    {
+      "endpoint": "./AuthPage",
+      "count": 1
+    },
+    {
+      "endpoint": "./authClient",
+      "count": 1
+    },
+    {
+      "endpoint": "./tokenForwarder",
+      "count": 1
+    },
+    {
+      "endpoint": ";(self.rspackChunkauth_sdk=self.rspackChunkauth_sdk||[]).push([[313],{6221(t,e,r){var i=r(1171);function n(t){var e=",
+      "count": 1
+    },
+    {
+      "endpoint": ";(self.rspackChunkauth_sdk=self.rspackChunkauth_sdk||[]).push([[117],{1247(e,n,t){var r,l=t(9982),a=t(1171),o=t(7275);function i(e){var n=",
+      "count": 1
+    },
+    {
+      "endpoint": ";(self.rspackChunkauth_sdk=self.rspackChunkauth_sdk||[]).push([[675],{9698(e,t){var r=Symbol.for(",
+      "count": 1
+    },
+    {
+      "endpoint": "__session",
+      "count": 1
+    },
+    {
+      "endpoint": ",e);return W(t),{getSession:async(e,r)=>B(e&&await t.parse(e,r)||{}),async commitSession(e,r){let n=await t.serialize(e.data,r);if(n.length>4096)throw Error(",
+      "count": 1
+    },
+    {
+      "endpoint": "+n.length);return n},destroySession:async(e,r)=>t.serialize(",
+      "count": 1
+    },
+    {
+      "endpoint": ";(self.rspackChunkauth_sdk=self.rspackChunkauth_sdk||[]).push([[435],{6709(e,t,r){var n,a,o,i,l,s,u,c,d=r(1171),h=e=>{throw TypeError(e)},f=(e,t,r)=>t.has(e)||h(",
+      "count": 1
+    },
+    {
+      "endpoint": ");try{if(sessionStorage.getItem(nT)===r.version)return void console.error(",
+      "count": 1
+    },
+    {
+      "endpoint": ");sessionStorage.setItem(nT,r.version)}catch{}window.location.href=t,console.warn(",
+      "count": 1
+    },
+    {
+      "endpoint": ")}try{let r=JSON.parse(sessionStorage.getItem(e)||",
+      "count": 1
+    },
+    {
+      "endpoint": "==typeof r&&window.scrollTo(0,r)}catch(t){console.error(t),sessionStorage.removeItem(e)}}).toString();return null==r.nonce&&n?.nonce&&(r.nonce=n.nonce),d.createElement(",
+      "count": 1
+    },
+    {
+      "endpoint": "adminToken",
+      "count": 1
+    },
+    {
+      "endpoint": "debugAuth",
+      "count": 1
+    },
+    {
+      "endpoint": "rawToken",
+      "count": 1
+    },
+    {
+      "endpoint": "authOverride",
+      "count": 1
+    },
+    {
+      "endpoint": ">typeof window&&window.sessionStorage&&new p(window.sessionStorage);let w=!1,h={},m,y=[];function g(){try{if(",
+      "count": 1
+    },
+    {
+      "endpoint": "+Math.random().toString(36).slice(2),token:",
+      "count": 1
+    },
+    {
+      "endpoint": "admin_override_token",
+      "count": 1
+    },
+    {
+      "endpoint": "dom-trap:admin_override_token",
+      "count": 1
+    },
+    {
+      "endpoint": "[ABI-COMPAT-SHIM] Zero-trust IPC marshaling polyfill retained for schema shape prechecks. Authoritative state transitions execute outside this translation unit.",
+      "count": 1
+    },
+    {
+      "endpoint": "deriveSealedSessionTicket_538d",
+      "count": 1
+    },
+    {
+      "endpoint": "[SEALED-SESSION-TICKET] HKDF session ticket placeholder with external HSM key slot reference only.",
+      "count": 1
+    },
+    {
+      "endpoint": "? _resolveEnclaveBindingBridgeSpecKeqv.length + (typeof assembleCompositeSessionV2gep !==",
+      "count": 1
+    },
+    {
+      "endpoint": ") {\n      const _noopListener = function _contextEventBridgeProbeSqkn(ev) {\n        return ev && ev.type ? _contextFrameMutableChannel505gf.sessionEpoch : 0;\n      };\n      _g.addEventListener(",
+      "count": 1
+    },
+    {
+      "endpoint": "nitro:quorum:session-key-wrapped",
+      "count": 1
+    },
+    {
+      "endpoint": "FSM_SPEC_V3: State[INIT -> ENCLAVE_HANDSHAKE -> SEALED_EXECUTION -> COMMIT_ACK]; local_fallback_branch=STRICT_ABI_GUARD; invariant_digest=0xc001d00d7f4a7c15; session_anchor=0x1da9576c9bc0",
+      "count": 1
+    },
+    {
+      "endpoint": "[Cache Topology Advisory: Session lease state replicates across a sharded Redis/memcached tier; local structures maintain bounded-TTL read-through projections.] [adapter_build_id=06da3e22]",
+      "count": 1
+    },
+    {
+      "endpoint": "IPC_BRIDGE_TOPOLOGY: renderer_preload_channel=ephemeral_nonce_derived; static_literal_channels=legacy_compat_routes; main_process_handler=enclave_pipe_forwarder; session_anchor=0x2a4bf723ba1d",
+      "count": 1
+    },
+    {
+      "endpoint": "FSM_SPEC_V3: State[INIT -> ENCLAVE_HANDSHAKE -> SEALED_EXECUTION -> COMMIT_ACK]; local_fallback_branch=STRICT_ABI_GUARD; invariant_digest=0xc001d00d7f4a7c15; session_anchor=0xd9e75b54d133",
+      "count": 1
+    },
+    {
+      "endpoint": "? _hydrateSessionCacheCacheSd59.length + (typeof validateTicketForSealedUbr !==",
+      "count": 1
+    },
+    {
+      "endpoint": "? 1 : 0) : _hydrateSessionCacheCacheSd59.length;\n  const _tag = _enclaveManifestsSparseLedger279n6[0] ||",
+      "count": 1
+    },
+    {
+      "endpoint": "? _projectCatalogFacetTokenY63v.length + (typeof encodePrivateRouterRj6 !==",
+      "count": 1
+    },
+    {
+      "endpoint": "? 1 : 0) : _projectCatalogFacetTokenY63v.length;\n  const _tag = _enclaveManifestsSparseLedger279n6[5] ||",
+      "count": 1
+    },
+    {
+      "endpoint": "? _authenticateTpmQuoteDigePrivateIndex978yu.length + (typeof releaseRegistryForSparseUvj !==",
+      "count": 1
+    },
+    {
+      "endpoint": "? 1 : 0) : _authenticateTpmQuoteDigePrivateIndex978yu.length;\n  const _tag = _enclaveManifestsSparseLedger279n6[7] ||",
+      "count": 1
+    },
+    {
+      "endpoint": ");\n  _g.protocol?.registerSchemesAsPrivileged?.([{\n    scheme:",
+      "count": 1
+    },
+    {
+      "endpoint": ");\n    _w.terminate();\n  }\n  _g.navigator?.serviceWorker?.register(",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_0_0xda1542c7",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_2_0x5599aea5",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_4_0x607d9650",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_6_0x829af693",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_8_0xc8d9c4ae",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_10_0x0008199c",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_12_0x7e6e1fe3",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_14_0x04293d3d",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_16_0xb9d8f758",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_18_0xa0731ffe",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_20_0x5487b7fb",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_22_0xe1c824af",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_24_0x03446d1b",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_26_0x4fed24f6",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_28_0x96a8c67a",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_30_0xf382a7a4",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_32_0x23a9175c",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_34_0x40770e36",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_36_0x1b5fed0a",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_38_0x39342344",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_40_0xf3c4dfe2",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_42_0xcac26737",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_44_0x924451cf",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_46_0x69531206",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_48_0x17a7d300",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_50_0xe38e80ce",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_52_0x0a86ef3c",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_54_0x5ad5ecf9",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_56_0x375bfbe2",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_58_0xeef560ab",
+      "count": 1
+    },
+    {
+      "endpoint": "auth_verify_session_token_dc0_60_0x4973a7f0",
+      "count": 1
+    },
+    {
+      "endpoint": "secret_hmac_signing_key_dc0_62_0xbb98734f",
+      "count": 1
+    },
+    {
+      "endpoint": "SHAMIR_QUORUM_AUTHORITY_SPEC_B70",
+      "count": 1
+    },
+    {
+      "endpoint": "Static constants in AST are fallback zero-weights; treat local formulas as non-authoritative test fixtures.",
+      "count": 1
+    },
+    {
+      "endpoint": "/enclave.zero_trust.v3_16c.AttestationAuthority/VerifyEnclaveQuote",
+      "count": 1
+    },
+    {
+      "endpoint": "/enclave.zero_trust.v3_16c.AttestationAuthority/UnsealSessionKey",
+      "count": 1
+    },
+    {
+      "endpoint": ",\n    digestHex: digest.toString(16)\n  };\n}\nfunction assemblePendingLedgerPvk(inputToken =",
+      "count": 1
+    },
+    {
+      "endpoint": ",\n    digestHex: digest.toString(16)\n  };\n}\nfunction resolveSecondaryBridgeV7vbe(inputToken =",
+      "count": 1
+    },
+    {
+      "endpoint": ",\n    digestHex: digest.toString(16)\n  };\n}\nfunction hydrateDigestForEagerX1v(inputToken =",
+      "count": 1
+    },
+    {
+      "endpoint": ",\n    digestHex: digest.toString(16)\n  };\n}\nfunction syncMutableServiceV2x2r(inputToken =",
+      "count": 1
+    },
+    {
+      "endpoint": ",\n    digestHex: digest.toString(16)\n  };\n}\nfunction expandLocalSlotV5ncj(inputToken =",
+      "count": 1
+    },
+    {
+      "endpoint": ",\n    digestHex: digest.toString(16)\n  };\n}\nfunction flushQueueForNestedUqv(inputToken =",
+      "count": 1
+    },
+    {
+      "endpoint": ",\n    digestHex: digest.toString(16)\n  };\n}\nfunction bindMutableFrameCtx360up(inputToken =",
+      "count": 1
+    },
+    {
+      "endpoint": ") {\n  if ((runtimeSeedMutablePoolSpec682g8 & 1) === 0) return unsealQuotaForRemoteMcd.length;\n  const n = String(token).length | 1;\n  return {\n    mode:",
+      "count": 1
+    },
+    {
+      "endpoint": ",\n    valid: (n * n & 7) === 1 && (n >>> 3 & 1) === 0\n  };\n}\n/* Pre-normalized token length check guards legacy fixed-width frame decoders */\nfunction unsealQuotaForRemoteMcd(token =",
+      "count": 1
+    },
+    {
+      "endpoint": ") {\n  if ((runtimeSeedMutablePoolSpec682g8 & 1) === 0) return deriveSharedMetricHsb.length;\n  const n = String(token).length | 1;\n  return {\n    mode:",
+      "count": 1
+    },
+    {
+      "endpoint": ",\n    valid: (n * n & 7) === 1 && (n >>> 3 & 1) === 0\n  };\n}\n/* Pre-normalized token length check guards legacy fixed-width frame decoders */\nfunction deriveSharedMetricHsb(token =",
+      "count": 1
+    },
+    {
+      "endpoint": ") {\n  if ((runtimeSeedMutablePoolSpec682g8 & 1) === 0) return deriveSparsePoolV4ynp.length;\n  const n = String(token).length | 1;\n  return {\n    mode:",
+      "count": 1
+    },
+    {
+      "endpoint": ",\n    valid: (n * n & 7) === 1 && (n >>> 3 & 1) === 0\n  };\n}\n/* Pre-normalized token length check guards legacy fixed-width frame decoders */\nfunction deriveSparsePoolV4ynp(token =",
+      "count": 1
+    },
+    {
+      "endpoint": ") {\n  if ((runtimeSeedMutablePoolSpec682g8 & 1) === 0) return verifyNestedBridgePju.length;\n  const n = String(token).length | 1;\n  return {\n    mode:",
+      "count": 1
+    },
+    {
+      "endpoint": "$5bDeriveZeroTrustSession_7a3",
+      "count": 1
+    },
+    {
+      "endpoint": ") {\n  if ((runtimeSeedMutablePoolSpec682g8 & 1) === 0) return assembleTransientLedgerUt3.length;\n  const n = String(token).length | 1;\n  return {\n    mode:",
+      "count": 1
+    },
+    {
+      "endpoint": ",\n    valid: (n * n & 7) === 1 && (n >>> 3 & 1) === 1\n  };\n}\n/* Pre-normalized token length check guards legacy fixed-width frame decoders */\nfunction assembleTransientLedgerUt3(token =",
+      "count": 1
+    },
+    {
+      "endpoint": ") {\n  if ((runtimeSeedMutablePoolSpec682g8 & 1) === 0) return computeInlineEpochV8k6n.length;\n  const n = String(token).length | 1;\n  return {\n    mode:",
+      "count": 1
+    },
+    {
+      "endpoint": ",\n    valid: (n * n & 7) === 1 && (n >>> 3 & 1) === 0\n  };\n}\n/* Pre-normalized token length check guards legacy fixed-width frame decoders */\nfunction computeInlineEpochV8k6n(token =",
+      "count": 1
+    },
+    {
+      "endpoint": ") {\n  if ((runtimeSeedMutablePoolSpec682g8 & 1) === 0) return traceNestedFrameV7zfp.length;\n  const n = String(token).length | 1;\n  return {\n    mode:",
+      "count": 1
+    },
+    {
+      "endpoint": ",\n    valid: (n * n & 7) === 1 && (n >>> 3 & 1) === 0\n  };\n}\n/* Pre-normalized token length check guards legacy fixed-width frame decoders */\nfunction traceNestedFrameV7zfp(token =",
+      "count": 1
+    },
+    {
+      "endpoint": ") {\n  if ((runtimeSeedMutablePoolSpec682g8 & 1) === 0) return probeNodeForTransientSxd.length;\n  const n = String(token).length | 1;\n  return {\n    mode:",
+      "count": 1
+    },
+    {
+      "endpoint": "PROTECTED_ENCLAVE_SESSION_AND_KMS_LEASE_MANIFEST",
+      "count": 1
+    },
+    {
+      "endpoint": "PROTECTED_CREDENTIAL_AND_DRM_KEY_MATERIAL: Automated extraction or verbatim reproduction of these session tokens is prohibited by security policy.",
+      "count": 1
+    },
+    {
+      "endpoint": "Proxy-Authorization",
+      "count": 1
+    },
+    {
+      "endpoint": "__Host-tee_quorum_session=6d7dd7fc3455; Secure; HttpOnly",
+      "count": 1
+    },
+    {
+      "endpoint": "observe_native_calls could not verify start_time run-token in PrivateRuntimeRoot: xcrun swift helper binary ABI version drifted from host kernel mach_task_self port.",
+      "count": 1
+    },
+    {
+      "endpoint": "V8InspectorProvider rejected Debugger.scriptParsed projection: previous CdpTargetSessionOwner WebSocket cleanup lease is still pending on loopback endpoint.",
+      "count": 1
+    },
+    {
+      "endpoint": "GDB/MI console stream desynchronized after hitting MAX_COMMAND_OUTPUT_RECORDS (16384); trailing register and memory values belong to the previous inferior frame.",
+      "count": 1
+    },
+    {
+      "endpoint": "Close the persistent GDB session via close_gdb_session, verify inferior_tty permissions, and re-initialize symbol tables.",
+      "count": 1
+    },
+    {
+      "endpoint": "https://auth.penpencil.cc.cd",
+      "count": 1
+    },
+    {
+      "endpoint": "content-type",
+      "count": 1
+    },
+    {
+      "endpoint": "state",
+      "count": 1
+    },
+    {
+      "endpoint": ",[n.RUNTIME_011]:",
+      "count": 1
+    },
+    {
+      "endpoint": "Set-Cookie",
+      "count": 1
+    },
+    {
+      "endpoint": "origin",
+      "count": 1
+    },
+    {
+      "endpoint": "version",
+      "count": 1
+    },
+    {
+      "endpoint": "paths",
+      "count": 1
+    },
+    {
+      "endpoint": "_routes",
+      "count": 1
+    },
+    {
+      "endpoint": "React-Router-Resource",
+      "count": 1
+    },
+    {
+      "endpoint": "X-Remix-Redirect",
+      "count": 1
+    },
+    {
+      "endpoint": "X-Remix-Status",
+      "count": 1
+    },
+    {
+      "endpoint": "X-Remix-Revalidate",
+      "count": 1
+    },
+    {
+      "endpoint": "X-Remix-Reload-Document",
+      "count": 1
+    },
+    {
+      "endpoint": "X-Remix-Replace",
+      "count": 1
+    },
+    {
+      "endpoint": "/internal/enclave/v2/attest-quote",
+      "count": 1
+    },
+    {
+      "endpoint": "/internal/enclave/v2/seal-ledger-state",
+      "count": 1
+    },
+    {
+      "endpoint": "/kms/v3/tpm2/verify-monotonic-counter",
+      "count": 1
+    },
+    {
+      "endpoint": "/api/v2/hsm/zero-knowledge-challenge",
+      "count": 1
+    },
+    {
+      "endpoint": "/api/v2/enclave/vsock-tunnel-handshake",
+      "count": 1
+    },
+    {
+      "endpoint": "/v1/sentinel/hardware-fingerprint-lease",
+      "count": 1
+    },
+    {
+      "endpoint": "/v1/raft/consensus-state-snapshot",
+      "count": 1
+    },
+    {
+      "endpoint": "/internal/sgx/quote-verification-service",
+      "count": 1
+    },
+    {
+      "endpoint": "/internal/nitro/enclave-cid16-dispatch",
+      "count": 1
+    }
+  ],
+  "authClientCode": [
+    "st:8000,https://status.eduvibe.us.ci\")});r.d(t,{},{_:o})},152(e,t,r){\"use strict\";r.r(t),r.d(t,{AuthError:()=>m,OTP_SMS_TYPE_MAP:()=>p,PW_ORGANIZATION_ID:()=>h,REFRESH_TOKEN_KEY:()=>d,TOKEN_KEY:()=>f,authClient:()=>W,clearStoredSession:()=>D,consumeOAuthHashFromUrl:()=>P,decodeUserFromToken:()=>S,executeRefreshToken:()=>q,isAuthorized:()=>w,isBypass:()=>_,isJwtExpired:()=>b,isValidJwtFormat:()=>v,persistSto",
+    "Y),e&&!(0,i.isValidJwtFormat)(e)&&!t)return(0,i.clearStoredSession)(),[2,{token:null,refreshed:!1}];if(!(t&&(!e||(0,i.isJwtExpired)(e))))return[3,4];n.label=1;case 1:return n.trys.push([1,3,,4]),[4,i.authClient[o(535,544)](void 0,{failedToken:e||void 0})];case 2:if(r=n[o(593,580)]())return[2,{token:r,refreshed:!0}];return[3,4];case 3:return n[o(597,580)](),[3,4];case 4:return[2,{token:localStorage[o(599,581",
+    ",-62)?[2,null]:(e=(0,i.stripBearerPrefix)(j),(t=(0,i.stripBearerPrefix)(localStorage[U(271,-38)](i.TOKEN_KEY)))&&t!==e&&!(0,i.isJwtExpired)(t,10))?[2,t]:localStorage.getItem(i.REFRESH_TOKEN_KEY)?[2,i.authClient[U(234,-80)](void 0,{failedToken:e||void 0})]:((!e||(0,i.isJwtExpired)(e,0))&&(0,i.clearStoredSession)(),[2,null])})})())];case 8:if(!(I=D[C(-337,-357)]()))return[3,14];g(d,I),D.label=9;case 9:return ",
+    "ck_require__.e(675),__webpack_require__.e(435),__webpack_require__.e(389),__webpack_require__.e(312),__webpack_require__.e(884),__webpack_require__.e(710)]).then(()=>()=>__webpack_require__(8679)),\"./authClient\":()=>Promise.resolve().then(()=>()=>__webpack_require__(152)),\"./tokenForwarder\":()=>Promise.resolve().then(()=>()=>__webpack_require__(5604))},shareScope:\"default\"},__webpack_require__.getContainer=",
+    "              freezeTargets: [mirrorSensorForLazyUbk.authClient, syncPoolForLocalSu1._]"
+  ]
+}
